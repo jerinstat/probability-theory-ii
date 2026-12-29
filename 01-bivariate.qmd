@@ -8,8 +8,8 @@
 |---|------------------------|----------|----------|
 | Video 1 | Two dimensional random variables; joint pmf and joint pdf | [Watch video](https://drive.google.com/file/d/1gGKUEVNXZbaXovT9exGFDDUNL1_ksLXl/view) | [Slides (PDF)](https://drive.google.com/file/d/1439DjGbPyNFHqLZYVB7h87QdM1o1YL_c/view) |
 | Video 2 | The joint distribution function | [Watch video](https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/view) | [Slides (PDF)](https://drive.google.com/file/d/1ejUoWJIJbJKq-yRjebeN_RuYjY5EIv1T/view) |
-| Video 3 | Marginal and conditional distributions | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1psPRe7w14zCx7lGKJFixzuS1gOH527Md/view) |
-| Video 4 | Independence of random variables, solved problems | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1omnZQSK8BNrf4P2yQELPDbe8DydGbkFq/view) |
+| Video 3 | Marginal and conditional distributions | [Watch video](https://drive.google.com/file/d/1AiM6ftu6kOfk1as54NYq6TXzN0GsfZdb/view) | [Slides (PDF)](https://drive.google.com/file/d/1psPRe7w14zCx7lGKJFixzuS1gOH527Md/view) |
+| Video 4 | Independence of random variables, solved problems | [Watch video](https://drive.google.com/file/d/1DLHuS4X2-12YnJ__T1pwrgOQS3A0QUTw/view) | [Slides (PDF)](https://drive.google.com/file/d/1omnZQSK8BNrf4P2yQELPDbe8DydGbkFq/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 1: Two dimensional random variables; joint pmf and joint pdf**
@@ -19,6 +19,14 @@
 **Video 2: The joint distribution function**
 
 <iframe src="https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 3: Marginal and conditional distributions**
+
+<iframe src="https://drive.google.com/file/d/1AiM6ftu6kOfk1as54NYq6TXzN0GsfZdb/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 4: Independence of random variables, solved problems**
+
+<iframe src="https://drive.google.com/file/d/1DLHuS4X2-12YnJ__T1pwrgOQS3A0QUTw/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 :::
 :::
