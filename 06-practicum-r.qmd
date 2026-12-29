@@ -1,0 +1,559 @@
+# Practicum with R {#sec-practicum}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| Video 12 | Practicum with R, Part 1: RStudio, skewness and kurtosis | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1CNcx5Zg0kLqcjlkneL-mzm30sRo2rfuM/view) |
+| Video 13 | Practicum with R, Part 2: distributions and probabilities | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1uRViVf2lFXV6wouGph2rXPRA0DHtW5_w/view) |
+
+::: {.content-visible when-format="html"}
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## About the practicum
+
+The practicum carries 30 hours. As the syllabus says, problems are done in R from the following units, together with one additional problem decided by the teacher-in-charge:
+
+::: center
+| Unit | Topic                                       |
+|:----:|:--------------------------------------------|
+|  1   | Measures of skewness                        |
+|  2   | Measures of kurtosis                        |
+|  3   | Obtain the probability distribution         |
+|  4   | Plot the probability distribution           |
+|  5   | Obtain the cumulative distribution function |
+|  6   | Plot the cumulative distribution function   |
+|  7   | Obtain any one discrete probability         |
+|  8   | Obtain any one continuous probability       |
+:::
+
+The additional problem in this book (Section 6.12) works with a bivariate distribution, linking the practicum to Modules I and II.
+
+All the work uses **RStudio** with base R only; no extra packages are needed. Every piece of code in this chapter was run in R, and the output shown below each block (marked with `##`) is exactly what you will see. For the record book, write the aim, the R code, the output and a short interpretation for each problem.
+
+## Getting started in RStudio
+
+RStudio has four panes: the **Source** editor (top left), where you type and save scripts; the **Console** (bottom left), where commands run; the **Environment** (top right), which lists the objects you have created; and the **Plots/Help** pane (bottom right). Type code in a script (File $\to$ New File $\to$ R Script) and press `Ctrl+Enter` to run the current line.
+
+```r
+# Data are stored in vectors, created with c()
+marks <- c(45, 52, 38, 61, 70, 55, 48, 66, 59, 42, 73, 50, 57, 64, 47)
+length(marks)       # number of observations
+sum(marks)
+mean(marks)
+median(marks)
+sort(marks)
+```
+
+```{.text .r-output}
+## [1] 15
+## [1] 827
+## [1] 55.13333
+## [1] 55
+##  [1] 38 42 45 47 48 50 52 55 57 59 61 64 66 70 73
+```
+
+A frequency distribution is entered as two vectors, the values and their frequencies. The function `rep()` repeats each value as many times as its frequency.
+
+```r
+x <- c(0, 1, 2, 3, 4, 5)        # number of defectives
+f <- c(8, 15, 12, 9, 4, 2)      # frequencies
+N <- sum(f)
+N
+data <- rep(x, f)               # the 50 individual observations
+mean(data)
+weighted.mean(x, f)             # same answer, from the table
+```
+
+```{.text .r-output}
+## [1] 50
+## [1] 1.84
+## [1] 1.84
+```
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Divisor.** The built-in `var()` and `sd()` divide by $n-1$. The moment measures of skewness and kurtosis use moments with divisor $n$, $m_r=\frac1n\sum(x_i-\bar x)^r$. So in this chapter we write a small function `moment()` for central moments rather than using `var()`.
+
+:::
+
+## Unit 1: Measures of skewness
+
+Skewness measures the lack of symmetry of a distribution. We use three coefficients:
+
+-   **Karl Pearson's coefficient:** $S_k=\dfrac{\text{Mean}-\text{Mode}}{\text{SD}}$, or, when the mode is ill-defined, $S_k=\dfrac{3(\text{Mean}-\text{Median})}{\text{SD}}$.
+
+-   **Bowley's coefficient:** $S_k=\dfrac{Q_3+Q_1-2Q_2}{Q_3-Q_1}$, based on the quartiles.
+
+-   **Moment coefficient:** $\beta_1=\dfrac{m_3^2}{m_2^3}$ and $\gamma_1=\dfrac{m_3}{m_2^{3/2}}$, where $m_r$ is the $r$-th central moment. $\gamma_1$ is positive, zero or negative for positive skewness, symmetry or negative skewness.
+
+**Problem 1.** Compute the coefficients of skewness for the marks of 15 students: 45, 52, 38, 61, 70, 55, 48, 66, 59, 42, 73, 50, 57, 64, 47.
+
+```r
+moment <- function(x, r) mean((x - mean(x))^r)   # r-th central moment, divisor n
+n  <- length(marks)
+m2 <- moment(marks, 2); m3 <- moment(marks, 3)
+s  <- sqrt(m2)                                    # standard deviation
+# Karl Pearson (using the median)
+sk_pearson <- 3 * (mean(marks) - median(marks)) / s
+# Bowley (quartiles)
+q <- quantile(marks, c(0.25, 0.5, 0.75))
+q
+sk_bowley <- (q[3] + q[1] - 2 * q[2]) / (q[3] - q[1])
+# Moment coefficients
+beta1  <- m3^2 / m2^3
+gamma1 <- m3 / m2^1.5
+round(c(Pearson = sk_pearson, Bowley = unname(sk_bowley),
+        beta1 = beta1, gamma1 = gamma1), 4)
+```
+
+```{.text .r-output}
+##  25
+## 47.5 55.0 62.5 
+## Pearson  Bowley   beta1  gamma1 
+##  0.0398  0.0000  0.0146  0.1208 
+```
+
+*Interpretation.* All three coefficients are close to zero, so the marks are very nearly symmetric; the moment coefficient $\gamma_1$ shows a very slight skewness.
+
+**Problem 2.** Find the moment coefficient of skewness for the frequency distribution of defectives given above ($x$: 0--5; $f$: 8, 15, 12, 9, 4, 2).
+
+```r
+moment <- function(x, r) mean((x - mean(x))^r)
+m2 <- moment(data, 2); m3 <- moment(data, 3)
+c(mean = mean(data), m2 = m2, m3 = m3)
+beta1  <- m3^2 / m2^3
+gamma1 <- m3 / m2^1.5
+round(c(beta1 = beta1, gamma1 = gamma1), 4)
+```
+
+```{.text .r-output}
+##     mean       m2       m3 
+## 1.840000 1.774400 1.175808 
+##  beta1 gamma1 
+## 0.2475 0.4975 
+```
+
+*Interpretation.* $\gamma_1>0$: the distribution is positively skewed, with a longer tail to the right (a few lots have many defectives).
+
+## Unit 2: Measures of kurtosis
+
+Kurtosis measures the peakedness of a distribution relative to the normal curve: $$\beta_2=\frac{m_4}{m_2^2},\qquad\gamma_2=\beta_2-3 .$$ The distribution is **mesokurtic** if $\beta_2=3$ (like the normal), **leptokurtic** (more peaked) if $\beta_2>3$, and **platykurtic** (flatter) if $\beta_2<3$.
+
+**Problem 3.** Compute $\beta_2$ and $\gamma_2$ for the marks data and for the frequency distribution of defectives, and comment.
+
+```r
+moment <- function(x, r) mean((x - mean(x))^r)
+kurt <- function(x) {
+  b2 <- moment(x, 4) / moment(x, 2)^2
+  c(beta2 = b2, gamma2 = b2 - 3)
+}
+round(kurt(marks), 4)
+round(kurt(data), 4)
+```
+
+```{.text .r-output}
+##   beta2  gamma2 
+##  2.0118 -0.9882 
+##   beta2  gamma2 
+##  2.5534 -0.4466 
+```
+
+*Interpretation.* For the marks, $\beta_2<3$: the distribution is **platykurtic**, flatter than the normal curve. For the defectives, $\beta_2$ is also a little below 3, so it is slightly platykurtic.
+
+## R functions for probability distributions
+
+For every standard distribution R has four functions, named by a prefix and the distribution's name:
+
+::: center
+| Prefix | Gives                                      |
+|:------:|:-------------------------------------------|
+|  `d`   | the pmf $P(X=x)$, or the pdf $f(x)$        |
+|  `p`   | the distribution function $F(x)=P(X\le x)$ |
+|  `q`   | the quantile: the $x$ with $F(x)=p$        |
+|  `r`   | random numbers from the distribution       |
+
+\qquad
+
+| Distribution      | R name and parameters       |
+|:------------------|:----------------------------|
+| Binomial          | `binom(x, size=n, prob=p)`  |
+| Poisson           | `pois(x, lambda)`           |
+| Geometric         | `geom(x, prob=p)`           |
+| Negative binomial | `nbinom(x, size=k, prob=p)` |
+| Hypergeometric    | `hyper(x, M, N-M, n)`       |
+| Rectangular       | `unif(x, min=a, max=b)`     |
+| Gamma             | `gamma(x, shape=p, rate=m)` |
+| Beta (first kind) | `beta(x, m, n)`             |
+:::
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Geometric and negative binomial in R count failures.** `dgeom(x, p)` is $q^xp$, $x=0,1,\dots$, and `dnbinom(x, k, p)` is $\binom{x+k-1}{x}p^kq^x$, the forms used in Chapter 3. If a problem counts *trials*, subtract: $P(\text{first success on trial } y)$ is `dgeom(y-1, p)`, and $P(k\text{-th success on trial } y)$ is `dnbinom(y-k, k, p)`. R has no built-in discrete uniform; we use `rep(1/n, n)`.
+
+:::
+
+## Unit 3: Obtain the probability distribution
+
+**Problem 4.** Obtain the probability distribution of (a) $X\sim B(6,0.3)$, (b) the discrete uniform distribution on $1,\dots,6$, (c) the geometric distribution with $p=0.4$ for $x=0,\dots,6$, (d) the hypergeometric distribution of the number of red balls when 3 balls are drawn from 10 red and 5 blue.
+
+```r
+x <- 0:6
+px <- dbinom(x, size = 6, prob = 0.3)
+round(data.frame(x, px), 4)
+sum(px)                               # total probability
+```
+
+```{.text .r-output}
+##   x     px
+## 1 0 0.1176
+## 2 1 0.3025
+## 3 2 0.3241
+## 4 3 0.1852
+## 5 4 0.0595
+## 6 5 0.0102
+## 7 6 0.0007
+## [1] 1
+```
+
+```r
+x  <- 1:6
+px <- rep(1/6, 6)                     # discrete uniform
+data.frame(x, px = round(px, 4))
+c(mean = sum(x * px), variance = sum(x^2 * px) - sum(x * px)^2)
+```
+
+```{.text .r-output}
+##   x     px
+## 1 1 0.1667
+## 2 2 0.1667
+## 3 3 0.1667
+## 4 4 0.1667
+## 5 5 0.1667
+## 6 6 0.1667
+##     mean variance 
+## 3.500000 2.916667 
+```
+
+```r
+x <- 0:6
+round(data.frame(x, geometric = dgeom(x, prob = 0.4)), 4)
+```
+
+```{.text .r-output}
+##   x geometric
+## 1 0    0.4000
+## 2 1    0.2400
+## 3 2    0.1440
+## 4 3    0.0864
+## 5 4    0.0518
+## 6 5    0.0311
+## 7 6    0.0187
+```
+
+```r
+x <- 0:3
+px <- dhyper(x, m = 10, n = 5, k = 3)   # m = red, n = blue, k = drawn
+data.frame(x, px = round(px, 4))
+sum(x * px)                             # mean = 3*10/15
+```
+
+```{.text .r-output}
+##   x     px
+## 1 0 0.0220
+## 2 1 0.2198
+## 3 2 0.4945
+## 4 3 0.2637
+## [1] 2
+```
+
+**Problem 5.** Obtain the probability distribution of the number of heads $X$ when four coins are tossed, by listing the 16 outcomes.
+
+```r
+outcomes <- expand.grid(c1 = 0:1, c2 = 0:1, c3 = 0:1, c4 = 0:1)  # 1 = head
+heads <- rowSums(outcomes)
+table(heads) / nrow(outcomes)
+```
+
+```{.text .r-output}
+## heads
+##      0      1      2      3      4 
+## 0.0625 0.2500 0.3750 0.2500 0.0625 
+```
+
+## Unit 4: Plot the probability distribution
+
+A discrete distribution is plotted as vertical lines (`type = "h"`) or bars; a continuous density as a curve with `curve()`.
+
+**Problem 6.** Plot the pmf of $B(10,0.3)$ and of the geometric distribution with $p=0.3$.
+
+```r
+par(mfrow = c(1, 2))
+x <- 0:10
+plot(x, dbinom(x, 10, 0.3), type = "h", lwd = 4, col = "navy",
+     xlab = "x", ylab = "P(X = x)", main = "Binomial B(10, 0.3)")
+plot(x, dgeom(x, 0.3), type = "h", lwd = 4, col = "darkred",
+     xlab = "x (failures)", ylab = "P(X = x)", main = "Geometric, p = 0.3")
+```
+
+![](images/pmf.png){width="95%"}
+
+**Problem 7.** Locate the probability curves of the gamma distribution for shape $p=1,2,4$ (rate $m=1$), and of the beta distribution of the first kind for $(m,n)=(2,5),(2,2),(5,2)$.
+
+```r
+par(mfrow = c(1, 2))
+curve(dgamma(x, shape = 1, rate = 1), 0, 10, lwd = 2, col = "navy",
+      ylab = "f(x)", main = "Gamma densities (m = 1)")
+curve(dgamma(x, shape = 2, rate = 1), add = TRUE, lwd = 2, col = "darkred")
+curve(dgamma(x, shape = 4, rate = 1), add = TRUE, lwd = 2, col = "darkgreen")
+legend("topright", c("p = 1", "p = 2", "p = 4"), lwd = 2,
+       col = c("navy", "darkred", "darkgreen"), bty = "n")
+curve(dbeta(x, 2, 5), 0, 1, lwd = 2, col = "navy", ylim = c(0, 2.6),
+      ylab = "f(x)", main = "Beta (first kind) densities")
+curve(dbeta(x, 2, 2), add = TRUE, lwd = 2, col = "darkred")
+curve(dbeta(x, 5, 2), add = TRUE, lwd = 2, col = "darkgreen")
+legend("top", c("(2, 5)", "(2, 2)", "(5, 2)"), lwd = 2,
+       col = c("navy", "darkred", "darkgreen"), bty = "n")
+```
+
+![](images/curves.png){width="95%"}
+
+*Interpretation.* The gamma curve with $p=1$ is the exponential; as $p$ increases the curve moves right and becomes more symmetric. The beta curve is skewed right when $m<n$, symmetric when $m=n$, and skewed left when $m>n$.
+
+**Problem 8.** Draw the rectangular density $U(2,6)$ and mark its mean.
+
+```r
+curve(dunif(x, 2, 6), 0, 8, n = 801, lwd = 2, col = "navy",
+      ylab = "f(x)", main = "Rectangular distribution U(2, 6)")
+abline(v = (2 + 6) / 2, lty = 2, col = "darkred")
+text(4.6, 0.27, "mean = 4", col = "darkred")
+```
+
+![](images/unif.png){width="60%"}
+
+## Unit 5: Obtain the cumulative distribution function
+
+For a discrete distribution, $F(x)$ is the running total of the probabilities, `cumsum()`; the `p`-functions give it directly.
+
+**Problem 9.** Obtain the distribution function of $B(6,0.3)$ and of the negative binomial distribution with $k=2$, $p=0.5$ (for $x=0,\dots,6$).
+
+```r
+x <- 0:6
+Fx_binom <- cumsum(dbinom(x, 6, 0.3))
+round(data.frame(x, F_binomial = Fx_binom, check = pbinom(x, 6, 0.3),
+                 F_negbinom = pnbinom(x, size = 2, prob = 0.5)), 4)
+```
+
+```{.text .r-output}
+##   x F_binomial  check F_negbinom
+## 1 0     0.1176 0.1176     0.2500
+## 2 1     0.4202 0.4202     0.5000
+## 3 2     0.7443 0.7443     0.6875
+## 4 3     0.9295 0.9295     0.8125
+## 5 4     0.9891 0.9891     0.8906
+## 6 5     0.9993 0.9993     0.9375
+## 7 6     1.0000 1.0000     0.9648
+```
+
+**Problem 10.** Obtain the distribution function of the frequency distribution of defectives (relative cumulative frequencies).
+
+```r
+Fx <- cumsum(f) / N
+data.frame(x, f, cum_f = cumsum(f), F = round(Fx, 2))
+```
+
+```{.text .r-output}
+##   x  f cum_f    F
+## 1 0  8     8 0.16
+## 2 1 15    23 0.46
+## 3 2 12    35 0.70
+## 4 3  9    44 0.88
+## 5 4  4    48 0.96
+## 6 5  2    50 1.00
+```
+
+**Problem 11.** For $X\sim G(2,3)$ (rate $m=2$, shape $p=3$), find $F(x)$ at $x=0.5,1,1.5,2,3$.
+
+```r
+x <- c(0.5, 1, 1.5, 2, 3)
+round(data.frame(x, F = pgamma(x, shape = 3, rate = 2)), 4)
+```
+
+```{.text .r-output}
+##     x      F
+## 1 0.5 0.0803
+## 2 1.0 0.3233
+## 3 1.5 0.5768
+## 4 2.0 0.7619
+## 5 3.0 0.9380
+```
+
+## Unit 6: Plot the cumulative distribution function
+
+The distribution function of a discrete variable is a step function; that of a continuous variable is a smooth S-shaped curve rising from 0 to 1.
+
+```r
+par(mfrow = c(1, 2))
+x <- 0:6
+plot(stepfun(x, c(0, pbinom(x, 6, 0.3))), verticals = FALSE, pch = 19,
+     col = "navy", xlab = "x", ylab = "F(x)", main = "CDF of B(6, 0.3)")
+curve(pgamma(x, shape = 3, rate = 2), 0, 5, lwd = 2, col = "navy",
+      ylab = "F(x)", main = "CDF of gamma G(2, 3)")
+curve(pbeta(x, 2, 3), 0, 1, add = TRUE, lwd = 2, lty = 2, col = "darkred")
+legend("bottomright", c("Gamma G(2, 3)", "Beta (2, 3) on (0, 1)"),
+       lty = c(1, 2), col = c("navy", "darkred"), lwd = 2, bty = "n")
+```
+
+![](images/cdf.png){width="95%"}
+
+## Unit 7: Obtain a discrete probability
+
+**Problem 12.** Using R, verify the following answers from Chapter 3.
+
+1.  A student passes an examination with probability $0.25$ at each attempt: the probability that he passes on the 4th attempt.
+
+2.  $p=0.4$: the probability that the 5th success occurs on the 8th trial.
+
+3.  10 red and 5 blue balls, 3 drawn: the probability of exactly 2 red.
+
+4.  20 items with 6 defective, sample of 5: the probability of exactly 2 defective.
+
+5.  A fair die is thrown until a six appears: the probability that more than 3 throws are needed.
+
+```r
+a <- dgeom(4 - 1, prob = 0.25)              # 3 failures, then success
+b <- dnbinom(8 - 5, size = 5, prob = 0.4)   # 3 failures before 5th success
+c <- dhyper(2, m = 10, n = 5, k = 3)
+d <- dhyper(2, m = 6, n = 14, k = 5)
+e <- 1 - pgeom(2, prob = 1/6)               # P(at least 3 failures)
+round(c(a = a, b = b, c = c, d = d, e = e), 4)
+```
+
+```{.text .r-output}
+##      a      b      c      d      e 
+## 0.1055 0.0774 0.4945 0.3522 0.5787 
+```
+
+## Unit 8: Obtain a continuous probability
+
+**Problem 13.** Find, using R:
+
+1.  $P(|X|<1)$ for $X\sim U(-2,2)$;
+
+2.  $P(X<\frac12)$ for $X\sim\beta_1(2,3)$;
+
+3.  $P(1<X<2)$ for $X\sim G(2,3)$;
+
+4.  the probability that the largest of 5 observations from $U(0,1)$ is less than $0.8$;
+
+5.  the median of $\gamma(4)$, using a `q`-function.
+
+```r
+a <- punif(1, -2, 2) - punif(-1, -2, 2)
+b <- pbeta(0.5, 2, 3)
+c <- pgamma(2, shape = 3, rate = 2) - pgamma(1, shape = 3, rate = 2)
+d <- punif(0.8)^5                     # F(x)^n for the maximum
+e <- qgamma(0.5, shape = 4)           # median of gamma(4)
+round(c(a = a, b = b, c = c, d = d, e = e), 4)
+```
+
+```{.text .r-output}
+##      a      b      c      d      e 
+## 0.5000 0.6875 0.4386 0.3277 3.6721 
+```
+
+*Interpretation.* (a) and (b) agree with the hand calculations in Chapter 4 ($\frac12$ and $\frac{11}{16}=0.6875$), and (d) with Chapter 5 ($0.8^5=0.3277$). The median of $\gamma(4)$ is a little less than its mean 4, because the distribution is skewed to the right.
+
+## Additional problem: a bivariate distribution
+
+**Problem 14.** The joint pmf of $(X,Y)$ is $f(x,y)=\dfrac{x+2y}{18}$, $x=1,2$; $y=1,2$. Using R, obtain the joint probability table, the marginal distributions, $E(X)$, $E(Y)$, $\operatorname{Cov}(X,Y)$, $\rho_{XY}$ and $V(X\mid Y=2)$, and check whether $X$ and $Y$ are independent.
+
+```r
+x <- 1:2; y <- 1:2
+P <- outer(x, y, function(x, y) (x + 2*y) / 18)   # rows: x, columns: y
+dimnames(P) <- list(x = x, y = y)
+P * 18                                     # table in eighteenths
+fx <- rowSums(P); fy <- colSums(P)         # marginal distributions
+fx * 18; fy * 18
+EX <- sum(x * fx); EY <- sum(y * fy)
+EXY <- sum(outer(x, y) * P)
+VX <- sum(x^2 * fx) - EX^2; VY <- sum(y^2 * fy) - EY^2
+covXY <- EXY - EX * EY
+rho   <- covXY / sqrt(VX * VY)
+round(c(EX = EX, EY = EY, cov = covXY, rho = rho), 4)
+# independence: compare f(x,y) with f1(x) f2(y)
+all.equal(P, outer(fx, fy), check.attributes = FALSE)
+# conditional distribution of X given Y = 2
+cond <- P[, "2"] / fy["2"]
+cond * 11
+VX_given_Y2 <- sum(x^2 * cond) - sum(x * cond)^2
+VX_given_Y2; 30/121
+```
+
+```{.text .r-output}
+##    y
+## x   1 2
+##   1 3 5
+##   2 4 6
+##  1  2 
+##  8 10 
+##  1  2 
+##  7 11 
+##      EX      EY     cov     rho 
+##  1.5556  1.6111 -0.0062 -0.0255 
+## [1] "Mean relative difference: 0.02469136"
+## 1 2 
+## 5 6 
+## [1] 0.2479339
+## [1] 0.2479339
+```
+
+*Interpretation.* The results agree with Example 2.2: $\operatorname{Cov}(X,Y)=-\frac1{162}$, $\rho=-0.0255$ and $V(X\mid Y=2)=\frac{30}{121}$. `all.equal` reports a difference between $f(x,y)$ and $f_1(x)f_2(y)$, so $X$ and $Y$ are not independent.
+
+**Problem 15.** The heights (cm) and weights (kg) of 8 students are given below. Find the covariance and the correlation coefficient, and draw a scatter diagram.
+
+```r
+height <- c(152, 158, 160, 163, 165, 168, 171, 175)
+weight <- c(48, 52, 51, 56, 58, 57, 63, 66)
+n <- length(height)
+cov_n <- mean((height - mean(height)) * (weight - mean(weight)))  # divisor n
+r <- cov_n / (sqrt(mean((height - mean(height))^2)) *
+              sqrt(mean((weight - mean(weight))^2)))
+round(c(covariance = cov_n, r = r, r_builtin = cor(height, weight)), 4)
+plot(height, weight, pch = 19, col = "navy", xlab = "Height (cm)",
+     ylab = "Weight (kg)", main = "Scatter diagram")
+abline(lm(weight ~ height), col = "darkred", lty = 2)
+```
+
+```{.text .r-output}
+## covariance          r  r_builtin 
+##    38.1250     0.9692     0.9692 
+```
+
+![](images/scatter.png){width="60%"}
+
+*Interpretation.* $r\approx0.97$: there is a very high positive correlation between height and weight. The built-in `cor()` gives the same value, because the divisors $n$ or $n-1$ cancel in the ratio.
+
+## Practicum exercises {.unnumbered}
+
+1.  The daily wages (Rs.) of 12 workers are 420, 380, 510, 450, 600, 390, 470, 820, 430, 410, 560, 440. Compute Karl Pearson's, Bowley's and the moment coefficients of skewness, and $\beta_2$. Comment.
+
+2.  Obtain and plot the probability distribution and the distribution function of the Poisson distribution with $\lambda=2.5$ for $x=0,\dots,10$.
+
+3.  Obtain and plot the probability distribution of the hypergeometric distribution with $N=20$, $M=6$, $n=5$. Verify its mean and variance.
+
+4.  Plot the densities of $\beta_1(1,1)$, $\beta_1(3,3)$ and $\beta_1(0.5,0.5)$ on one graph and comment on their shapes.
+
+5.  Plot the distribution function of the rectangular distribution $U(0,10)$ and find $P(3<X<8)$.
+
+6.  Draw the gamma densities $G(1,2)$, $G(2,2)$ and $G(0.5,2)$, and find $P(X>3)$ for each.
+
+7.  For the joint pmf $f(x,y)=\frac{x+y}{21}$, $x=1,2,3$; $y=1,2$, use R to obtain the marginal distributions, $\rho_{XY}$, $E(X\mid Y=2)$ and $V(X\mid Y=2)$. (Answers: $\rho=-0.0346$, $\frac{13}{6}$, $\frac{23}{36}$.)
+
+8.  Using `dnbinom`, find the probability that the 3rd success occurs on the 6th trial when $p=0.5$, and verify it from the formula.
+
+

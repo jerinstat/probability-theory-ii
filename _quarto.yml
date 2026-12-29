@@ -1,0 +1,71 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Probability Theory II"
+  subtitle: "Bivariate Distributions, Expectation and Standard Distributions"
+  author: "Dr. Jerin Paul"
+  date: "December 2026"
+  output-file: "Probability-Theory-II"
+  site-url: https://jerinstat.github.io/probability-theory-ii/
+  repo-url: https://github.com/jerinstat/probability-theory-ii
+  repo-actions: [source, issue]
+  downloads: [pdf]
+  chapters:
+    - index.qmd
+    - part: "Module I: Two Dimensional Random Variables"
+      chapters:
+        - 01-bivariate.qmd
+    - part: "Module II: Bivariate Expectation"
+      chapters:
+        - 02-expectation.qmd
+    - part: "Module III: Standard Distributions"
+      chapters:
+        - 03-discrete.qmd
+        - 04-continuous.qmd
+        - 05-order-statistics.qmd
+    - part: "Module V: Practicum"
+      chapters:
+        - 06-practicum-r.qmd
+
+format:
+  html:
+    theme: cosmo
+    number-sections: true
+    html-math-method: mathjax
+    toc-depth: 3
+    css: mobile-math.css
+    include-after-body: mobile-math.html
+  pdf:
+    documentclass: scrbook
+    classoption: [oneside, 11pt]
+    pdf-engine: pdflatex
+    number-sections: true
+    toc-depth: 2
+    geometry: [a4paper, margin=2.3cm]
+    colorlinks: true
+    template-partials:
+      - partials/before-body.tex
+      - partials/after-body.tex
+    include-in-header:
+      text: |
+        \usepackage{amsmath,amssymb,mathtools}
+        \newcommand{\Cov}{\operatorname{Cov}}
+        \usepackage{lmodern}
+        \usepackage{tikz}
+        \definecolor{coverNavy}{HTML}{1F3A5F}
+        \definecolor{coverGold}{HTML}{C9A227}
+        \usepackage{etoolbox}
+        \newif\ifshowlogo \showlogofalse
+        \AddToHook{shipout/foreground}{\ifshowlogo\put(\dimexpr\paperwidth-1.75cm\relax,-\dimexpr\paperheight-0.6cm\relax){\includegraphics[height=1.05cm]{images/vimala-logo.png}}\fi}
+        \makeatletter
+        \patchcmd{\scr@startchapter}{\if@openright\cleardoublepage\else\clearpage\fi}{\par\vspace{1.5\baselineskip}}{}{}
+        \makeatother
+        \RedeclareSectionCommand[beforeskip=0.5\baselineskip,afterskip=1.2\baselineskip]{chapter}
+        \RedeclareSectionCommand[style=section,beforeskip=2\baselineskip,afterskip=1\baselineskip,font=\color{coverNavy}\sffamily\bfseries\LARGE]{part}
+        \renewcommand*{\partformat}{}
+        \usepackage{needspace}
+        \pretocmd{\part}{\clearpage}{}{}
+        \pretocmd{\chapter}{\needspace{10\baselineskip}}{}{}
+

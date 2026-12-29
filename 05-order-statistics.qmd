@@ -1,0 +1,121 @@
+# Order Statistics {#sec-order}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| Video 11 | Order statistics | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1DT5nomIXn3KPz8Zy-IqsU3gpoCciwACe/view) |
+
+::: {.content-visible when-format="html"}
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## Definition
+
+Let $X_1,X_2,\dots,X_n$ be a random sample of size $n$ from a continuous distribution with pdf $f(x)$ and distribution function $F(x)$. That is, the $X_i$ are independent and each has distribution function $F$. Arrange the observed values in increasing order of magnitude: $$X_{(1)}\le X_{(2)}\le\cdots\le X_{(n)} .$$
+
+::: {.callout-note}
+## Definition: Order statistics
+
+$X_{(r)}$, the $r$-th smallest value in the sample, is called the **$r$-th order statistic** $(r=1,2,\dots,n)$. In particular $$X_{(1)}=\min(X_1,\dots,X_n)\quad\text{(the smallest observation)},$$$$X_{(n)}=\max(X_1,\dots,X_n)\quad\text{(the largest)}.$$
+
+:::
+
+The order statistics are themselves random variables, because their values change from sample to sample. Many common statistics are built from them:
+
+-   the **sample range** $X_{(n)}-X_{(1)}$;
+
+-   the **sample median**, $X_{(k+1)}$ when $n=2k+1$ is odd;
+
+-   the minimum and maximum themselves, for example the lifetime of a series system (which fails when its first component fails) is $X_{(1)}$, and that of a parallel system is $X_{(n)}$.
+
+**Example 5.1.** A sample of size 5 gives the values $7.2,\ 3.1,\ 5.6,\ 9.0,\ 4.4$. Then $X_{(1)}=3.1$, $X_{(2)}=4.4$, $X_{(3)}=5.6$ (the sample median), $X_{(4)}=7.2$, $X_{(5)}=9.0$, and the range is $9.0-3.1=5.9$.
+
+## Distribution function of a single order statistic
+
+::: {.callout-important}
+## Theorem: Distribution function of $X_{(r)}$
+
+The distribution function of the $r$-th order statistic is $$F_r(x)=P(X_{(r)}\le x)=\sum_{j=r}^{n}\binom nj[F(x)]^j[1-F(x)]^{n-j}.$$
+
+:::
+
+*Proof.* Fix $x$. Each observation $X_i$ is either $\le x$ (with probability $F(x)$) or $>x$ (with probability $1-F(x)$), independently of the others. So the number $N_x$ of observations that are $\le x$ is a binomial variable with parameters $n$ and $F(x)$.
+
+Now the $r$-th smallest value is $\le x$ exactly when *at least $r$* of the observations are $\le x$. Hence $$F_r(x)=P(N_x\ge r)=\sum_{j=r}^{n}\binom nj[F(x)]^j[1-F(x)]^{n-j}.$$
+
+::: {.callout-important}
+## Largest and smallest observations
+
+**Largest** ($r=n$): only the term $j=n$ remains, so $$F_n(x)=P(X_{(n)}\le x)=[F(x)]^n,\qquad f_n(x)=n[F(x)]^{n-1}f(x).$$ (Directly: the maximum is $\le x$ if and only if all $n$ observations are $\le x$.)
+
+**Smallest** ($r=1$): the sum from $j=1$ to $n$ is $1$ minus the term $j=0$, so $$F_1(x)=P(X_{(1)}\le x)=1-[1-F(x)]^n,\qquad f_1(x)=n[1-F(x)]^{n-1}f(x).$$ (Directly: the minimum is $>x$ if and only if all $n$ observations are $>x$.)
+
+:::
+
+::: {.callout-important}
+## Density of $X_{(r)}$
+
+Differentiating $F_r(x)$ gives the pdf of the $r$-th order statistic: $$f_r(x)=\frac{n!}{(r-1)!\,(n-r)!}\,[F(x)]^{r-1}\,[1-F(x)]^{n-r}\,f(x).$$ This has a simple meaning: $r-1$ observations fall below $x$, one falls at $x$, and $n-r$ fall above $x$; the factor $\frac{n!}{(r-1)!\,1!\,(n-r)!}$ counts the ways of choosing which is which.
+
+:::
+
+## Examples
+
+**Example 5.2.** $X_1,\dots,X_n$ is a random sample from the rectangular distribution $U(0,1)$. Find the distribution of the largest and the smallest observation, and their means.
+
+*Solution.* Here $f(x)=1$ and $F(x)=x$, $0<x<1$.
+
+Largest: $F_n(x)=x^n$, $f_n(x)=nx^{n-1}$, $0<x<1$, and $E(X_{(n)})=\int_0^1nx^n\,dx=\dfrac{n}{n+1}$.
+
+Smallest: $F_1(x)=1-(1-x)^n$, $f_1(x)=n(1-x)^{n-1}$, $0<x<1$, and $E(X_{(1)})=\int_0^1nx(1-x)^{n-1}\,dx=nB(2,n)=\dfrac{1}{n+1}$.
+
+In general $f_r(x)=\frac{n!}{(r-1)!(n-r)!}x^{r-1}(1-x)^{n-r}$, which is the beta distribution $\beta_1(r,\,n-r+1)$, so $E(X_{(r)})=\dfrac{r}{n+1}$. The $n$ order statistics divide $(0,1)$, on average, into $n+1$ equal parts.
+
+**Example 5.3.** A sample of 5 observations is taken from $U(0,1)$. Find the probability that (a) the largest observation is less than $0.8$, (b) the smallest observation exceeds $0.2$, (c) the sample median is less than $0.5$ (take $n=3$ for this part).
+
+*Solution.* \(a\) $P(X_{(5)}<0.8)=(0.8)^5=0.3277$.\
+(b) $P(X_{(1)}>0.2)=[1-F(0.2)]^5=(0.8)^5=0.3277$.\
+(c) For $n=3$ the median is $X_{(2)}$: $P(X_{(2)}\le0.5)=\sum_{j=2}^{3}\binom3j(0.5)^j(0.5)^{3-j}=\frac{3+1}{8}=0.5$, as expected by symmetry. Its pdf is $f_2(x)=\frac{3!}{1!\,1!}x(1-x)=6x(1-x)$, $0<x<1$.
+
+**Example 5.4.** A series system has three independent components whose lifetimes are exponential with mean 100 hours, $f(x)=\frac1{100}e^{-x/100}$, $x>0$. Find the distribution of the system lifetime and the probability that the system survives 50 hours.
+
+*Solution.* A series system fails as soon as its first component fails, so its lifetime is $X_{(1)}$. Here $1-F(x)=e^{-x/100}$, so $$P(X_{(1)}>x)=[1-F(x)]^3=e^{-3x/100},\qquad f_1(x)=\frac{3}{100}e^{-3x/100},\ x>0 .$$ The minimum is again exponential, with mean $\frac{100}{3}=33.3$ hours. $P(X_{(1)}>50)=e^{-1.5}=0.2231$.
+
+**Example 5.5.** For a random sample of size $n$ from a distribution with pdf $f(x)=2x$, $0<x<1$, find the pdf of the largest observation and its mean.
+
+*Solution.* $F(x)=x^2$, so $F_n(x)=x^{2n}$ and $f_n(x)=2nx^{2n-1}$, $0<x<1$. Then $E(X_{(n)})=\int_0^12nx^{2n}\,dx=\dfrac{2n}{2n+1}$.
+
+::: {.callout-tip}
+## Summary
+
+-   $X_{(r)}$ is the $r$-th smallest observation in a random sample of size $n$.
+
+-   $F_r(x)=\sum_{j=r}^n\binom nj F^j(1-F)^{n-j}$; \quad $f_r(x)=\dfrac{n!}{(r-1)!(n-r)!}F^{r-1}(1-F)^{n-r}f$.
+
+-   Maximum: $F_n=F^n$. \quad Minimum: $F_1=1-(1-F)^n$.
+
+:::
+
+## Exercises {.unnumbered}
+
+### Section A: short answer questions (3 marks) {.unnumbered}
+
+1.  Define order statistics.
+
+### Further practice {.unnumbered}
+
+1.  Write down the distribution function of the largest observation in a random sample of size $n$.
+
+2.  Obtain the distribution function of the $r$-th order statistic.
+
+3.  A random sample of size 4 is drawn from $U(0,2)$. Find the probability that the largest observation exceeds $1.5$. *(Ans. $1-(0.75)^4=0.6836$)*
+
+4.  For a random sample of size 3 from $U(0,1)$, find the pdf and mean of the sample median. *(Ans. $6x(1-x)$; $\frac12$)*
+
+5.  Show that the smallest observation in a sample of size $n$ from the exponential distribution with mean $\theta$ is exponential with mean $\theta/n$.
+
+

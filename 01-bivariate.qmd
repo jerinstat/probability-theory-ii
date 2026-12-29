@@ -1,0 +1,504 @@
+# Two Dimensional Random Variables {#sec-bivariate}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| Video 1 | Two dimensional random variables; joint pmf and joint pdf | [Watch video](https://drive.google.com/file/d/1gGKUEVNXZbaXovT9exGFDDUNL1_ksLXl/view) | [Slides (PDF)](https://drive.google.com/file/d/1439DjGbPyNFHqLZYVB7h87QdM1o1YL_c/view) |
+| Video 2 | The joint distribution function | [Watch video](https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/view) | [Slides (PDF)](https://drive.google.com/file/d/1ejUoWJIJbJKq-yRjebeN_RuYjY5EIv1T/view) |
+| Video 3 | Marginal and conditional distributions | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1psPRe7w14zCx7lGKJFixzuS1gOH527Md/view) |
+| Video 4 | Independence of random variables, solved problems | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1omnZQSK8BNrf4P2yQELPDbe8DydGbkFq/view) |
+
+::: {.content-visible when-format="html"}
+**Video 1: Two dimensional random variables; joint pmf and joint pdf**
+
+<iframe src="https://drive.google.com/file/d/1gGKUEVNXZbaXovT9exGFDDUNL1_ksLXl/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 2: The joint distribution function**
+
+<iframe src="https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## Introduction
+
+A random variable is a real-valued function defined on the sample space of a random experiment. So far we have studied one random variable at a time: the number of heads in three tosses, the height of a student, the life of a bulb. These are *one-dimensional* random variables, because each outcome of the experiment is represented by a single point on the real line.
+
+In practice we often observe two (or more) characteristics on the same outcome:
+
+-   the height $X$ and weight $Y$ of a student chosen at random;
+
+-   the marks $X$ in Statistics and $Y$ in Mathematics of a student;
+
+-   the number $X$ of heads in three tosses of a coin and the number $Y$ of tails in the last two tosses.
+
+To study such pairs *together*, including how one variable depends on the other, we need the idea of a two dimensional random variable.
+
+::: {.callout-note}
+## Definition: Two dimensional random variable
+
+Let $S$ be the sample space of a random experiment. Let $X$ and $Y$ be two random variables defined on the **same** sample space $S$. Then the pair $(X,Y)$ is called a **two dimensional random variable** (or a **bivariate random variable**). Each outcome of the experiment is represented by a point $(x,y)$ in the plane.
+
+:::
+
+-   If both $X$ and $Y$ are discrete, $(X,Y)$ is a **discrete bivariate random variable**. It takes a finite or countably infinite set of pairs $(x_i,y_j)$.
+
+-   If both $X$ and $Y$ are continuous, $(X,Y)$ is a **continuous bivariate random variable**. It takes all values in some region of the $xy$-plane.
+
+**Example 1.1.** A coin is tossed three times. Let $X$ = number of heads in all three tosses and $Y$ = number of tails in the last two tosses. The sample space has 8 outcomes:
+
+::: center
+|         |       |       |       |       |       |       |       |       |
+|:--------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+| Outcome |  HHH  |  HHT  |  HTH  |  THH  |  HTT  |  THT  |  TTH  |  TTT  |
+| $(x,y)$ | (3,0) | (2,1) | (2,1) | (2,0) | (1,2) | (1,1) | (1,1) | (0,2) |
+:::
+
+So $(X,Y)$ is a discrete bivariate random variable taking the values $(3,0)$, $(2,1)$, $(2,0)$, $(1,2)$, $(1,1)$, $(0,2)$.
+
+**Example 1.2.** A student is selected at random from a college. Let $X$ be the age of the student and $Y$ the height. Both are measured on a continuous scale, so $(X,Y)$ is a continuous bivariate random variable.
+
+## Joint probability mass function
+
+::: {.callout-note}
+## Definition: Joint pmf
+
+Let $(X,Y)$ be a discrete bivariate random variable taking the values $(x_i,y_j)$. The function $$f(x_i,y_j) = P(X=x_i,\ Y=y_j)$$ is called the **joint probability mass function** (joint pmf) of $(X,Y)$. It is also written $p_{ij}$ or $p(x_i,y_j)$.
+
+:::
+
+::: {.callout-important}
+## Properties of a joint pmf
+
+1.  $f(x_i,y_j)\ge 0$ for all $(x_i,y_j)$.
+
+2.  $\displaystyle\sum_i\sum_j f(x_i,y_j)=1$.
+
+Any function with these two properties is a joint pmf.
+
+:::
+
+A joint pmf is conveniently shown as a **two-way table**, with the values of $X$ along one side and the values of $Y$ along the other. Each cell holds $P(X=x,Y=y)$. Sometimes a formula gives all the probabilities, for example $f(x,y)=\frac{x+2y}{18}$, $x,y=1,2$.
+
+**Example 1.3.** For the coin of Example 1.1, each outcome has probability $1/8$. The joint pmf is
+
+::: center
+| $X\backslash Y$ |  0  |  1  |  2  | Total |
+|:---------------:|:---:|:---:|:---:|:-----:|
+|        0        |  0  |  0  | 1/8 |  1/8  |
+|        1        |  0  | 2/8 | 1/8 |  3/8  |
+|        2        | 1/8 | 2/8 |  0  |  3/8  |
+|        3        | 1/8 |  0  |  0  |  1/8  |
+|      Total      | 2/8 | 4/8 | 2/8 |   1   |
+:::
+
+All entries are non-negative and they add to 1.
+
+## Joint probability density function
+
+::: {.callout-note}
+## Definition: Joint pdf
+
+Let $(X,Y)$ be a continuous bivariate random variable. A function $f(x,y)$ is called the **joint probability density function** (joint pdf) of $(X,Y)$ if, for small $dx$ and $dy$, $$P(x< X\le x+dx,\ y< Y\le y+dy)= f(x,y)\,dx\,dy .$$ Then for any region $A$ of the plane, $P\big((X,Y)\in A\big)=\displaystyle\iint_A f(x,y)\,dx\,dy$.
+
+:::
+
+::: {.callout-important}
+## Properties of a joint pdf
+
+1.  $f(x,y)\ge 0$ for all $(x,y)$.
+
+2.  $\displaystyle\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f(x,y)\,dx\,dy=1$.
+
+In particular, for a rectangle, $$P(a\le X\le b,\ c\le Y\le d)=\int_c^d\!\!\int_a^b f(x,y)\,dx\,dy ,$$ and it makes no difference whether the inequalities are strict, since $P(X=a)=0$ for a continuous variable.
+
+:::
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Joint pmf and joint pdf: the difference.** A joint pmf gives actual probabilities, $f(x,y)=P(X=x,Y=y)$, and probabilities are found by *adding*. A joint pdf is a density: $f(x,y)$ itself is not a probability, it can even exceed 1, and $P(X=x,Y=y)=0$ for every single point. Probabilities are found by *integrating* $f(x,y)$ over a region.
+
+:::
+
+**Example 1.4.** Two random variables $X$ and $Y$ have the joint pdf $$f(x,y)=\begin{cases}k(x^2+y^2), & 0<x<2,\ 1<y<4\\ 0, & \text{elsewhere.}\end{cases}$$ Find $k$.
+
+*Solution.* The total probability must be 1: $$\int_1^4\!\!\int_0^2 k(x^2+y^2)\,dx\,dy = k\int_1^4\left[\frac{x^3}{3}+xy^2\right]_0^2 dy = k\int_1^4\left(\frac83+2y^2\right)dy = k\left[\frac{8y}{3}+\frac{2y^3}{3}\right]_1^4 .$$ This is $k\left[\left(\frac{32}{3}+\frac{128}{3}\right)-\left(\frac83+\frac23\right)\right]=k\cdot\frac{150}{3}=50k$. Setting $50k=1$ gives $k=\dfrac{1}{50}$.
+
+**Example 1.5.** Given the joint pdf $f(x,y)=c(x+y)$, $0<x<1$, $0<y<1$, determine the value of $c$.
+
+*Solution.* $$\int_0^1\!\!\int_0^1 c(x+y)\,dx\,dy = c\int_0^1\left(\frac12+y\right)dy = c\left(\frac12+\frac12\right)=c .$$ So $c=1$.
+
+**Example 1.6.** If $f(x,y)=x+y$, $0<x<1$, $0<y<1$, find $P\!\left(0<X<\tfrac12,\ \tfrac12<Y<1\right)$.
+
+*Solution.* $$\int_0^{1/2}\!\!\int_{1/2}^{1}(x+y)\,dy\,dx=\int_0^{1/2}\left[xy+\frac{y^2}{2}\right]_{1/2}^{1}dx=\int_0^{1/2}\left(\frac x2+\frac38\right)dx=\left[\frac{x^2}{4}+\frac{3x}{8}\right]_0^{1/2}=\frac1{16}+\frac3{16}=\frac14 .$$
+
+## Joint distribution function
+
+::: {.callout-note}
+## Definition: Joint distribution function
+
+The **joint distribution function** (joint cumulative distribution function) of $(X,Y)$ is $$F(x,y)=P(X\le x,\ Y\le y),\qquad -\infty<x,y<\infty .$$ So $$F(x,y)=\begin{cases}\displaystyle\sum_{u\le x}\sum_{v\le y} f(u,v), & \text{if } X,Y \text{ are discrete},\\[3mm]
+\displaystyle\int_{-\infty}^{y}\!\!\int_{-\infty}^{x} f(u,v)\,du\,dv, & \text{if } X,Y \text{ are continuous}.\end{cases}$$
+
+:::
+
+::: {.callout-important}
+## Properties of the joint distribution function
+
+1.  $F(+\infty,+\infty)=1$.
+
+2.  $F(-\infty,y)=0$ and $F(x,-\infty)=0$; in particular $F(-\infty,-\infty)=0$.
+
+3.  $0\le F(x,y)\le 1$.
+
+4.  $F(x,y)$ is non-decreasing in each argument.
+
+5.  $F(x,+\infty)=F_X(x)$, the distribution function of $X$; and $F(+\infty,y)=F_Y(y)$, the distribution function of $Y$.
+
+6.  For $a<b$ and $c<d$, $$P(a<X\le b,\ c<Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).$$
+
+7.  If $F$ is differentiable, the joint pdf is $f(x,y)=\dfrac{\partial^2 F(x,y)}{\partial x\,\partial y}$.
+
+8.  $X$ and $Y$ are independent if and only if $F(x,y)=F_X(x)\,F_Y(y)$ for all $x,y$.
+
+:::
+
+Property 6 follows by removing from the rectangle $X\le b, Y\le d$ the two strips $X\le a$ and $Y\le c$; the corner $X\le a, Y\le c$ has then been removed twice, so it is added back once.
+
+**Example 1.7.** Let $f(x,y)=4xy$, $0<x<1$, $0<y<1$ (and $0$ elsewhere). Find the joint distribution function $F(x,y)$ and use it to find $P\!\left(\tfrac12<X\le 1,\ 0<Y\le\tfrac12\right)$.
+
+*Solution.* For $0<x<1$, $0<y<1$, $$F(x,y)=\int_0^y\!\!\int_0^x 4uv\,du\,dv=\int_0^y 2x^2v\,dv=x^2y^2 .$$ Outside the unit square we use the fact that there is no probability there: $$F(x,y)=\begin{cases}0, & x\le 0 \text{ or } y\le 0,\\ x^2y^2, & 0<x<1,\ 0<y<1,\\ x^2, & 0<x<1,\ y\ge 1,\\ y^2, & x\ge 1,\ 0<y<1,\\ 1, & x\ge1,\ y\ge 1.\end{cases}$$ Check: $\dfrac{\partial^2}{\partial x\,\partial y}(x^2y^2)=4xy=f(x,y)$, and $F(x,\infty)=x^2$ is the distribution function of $X$.
+
+By property 6, $$P\!\left(\tfrac12<X\le1,\ 0<Y\le\tfrac12\right)=F\!\left(1,\tfrac12\right)-F\!\left(\tfrac12,\tfrac12\right)-F(1,0)+F\!\left(\tfrac12,0\right)=\frac14-\frac1{16}-0+0=\frac{3}{16}.$$
+
+**Example 1.8.** For the coin of Example 1.3, find $F(1,1)$ and $F(2,1)$.
+
+*Solution.* $F(1,1)=P(X\le1,Y\le1)=f(0,0)+f(0,1)+f(1,0)+f(1,1)=0+0+0+\frac28=\frac14$.\
+$F(2,1)=F(1,1)+f(2,0)+f(2,1)=\frac28+\frac18+\frac28=\frac58$.
+
+## Marginal distributions
+
+From the joint distribution of $(X,Y)$ we can recover the distribution of each variable separately. These are called the **marginal distributions**, because in a two-way table they appear as the row and column totals in the *margins* of the table.
+
+::: {.callout-note}
+## Definition: Marginal distributions
+
+**Discrete case.** If $(X,Y)$ has joint pmf $f(x,y)$, the **marginal probability functions** of $X$ and $Y$ are $$f_1(x)=P(X=x)=\sum_{y} f(x,y),\qquad f_2(y)=P(Y=y)=\sum_x f(x,y).$$ **Continuous case.** If $(X,Y)$ has joint pdf $f(x,y)$, the **marginal pdfs** of $X$ and $Y$ are $$f_1(x)=\int_{-\infty}^{\infty} f(x,y)\,dy,\qquad f_2(y)=\int_{-\infty}^{\infty} f(x,y)\,dx .$$
+
+:::
+
+In words: to get the marginal of $X$, *sum or integrate out* $Y$. The marginal distribution is an ordinary (univariate) distribution: $f_1(x)\ge0$ and it adds or integrates to 1.
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Watch the limits.** When the region is not a rectangle, for example $0<x<y<1$, the limits of integration depend on the other variable. For the marginal of $X$, fix $x$ and let $y$ run from $x$ to $1$; for the marginal of $Y$, fix $y$ and let $x$ run from $0$ to $y$. Always draw the region first.
+
+:::
+
+**Example 1.9.** Find the marginal distributions of $X$ and $Y$ if their joint pmf is $f(x,y)=\dfrac{x+2y}{18}$, $x=1,2$; $y=1,2$.
+
+*Solution.* The table of probabilities is
+
+::: center
+| $X\backslash Y$ |  1   |   2   | $f_1(x)$ |
+|:---------------:|:----:|:-----:|:--------:|
+|        1        | 3/18 | 5/18  |   8/18   |
+|        2        | 4/18 | 6/18  |  10/18   |
+|    $f_2(y)$     | 7/18 | 11/18 |    1     |
+:::
+
+In formula form, $$f_1(x)=\sum_{y=1}^{2}\frac{x+2y}{18}=\frac{(x+2)+(x+4)}{18}=\frac{2x+6}{18},\quad x=1,2;$$ $$f_2(y)=\sum_{x=1}^{2}\frac{x+2y}{18}=\frac{3+4y}{18},\quad y=1,2 .$$
+
+**Example 1.10.** The joint pdf of $X$ and $Y$ is $f(x,y)=24x(1-y)$, $0<x<y<1$, and $0$ otherwise. Find the marginal pdfs of $X$ and $Y$.
+
+*Solution.* The region is the triangle above the line $y=x$ in the unit square.
+
+For fixed $x$, $y$ runs from $x$ to $1$: $$f_1(x)=\int_x^1 24x(1-y)\,dy=24x\left[y-\frac{y^2}{2}\right]_x^1=24x\left(\frac12-x+\frac{x^2}{2}\right)=12x(1-x)^2,\quad 0<x<1 .$$ For fixed $y$, $x$ runs from $0$ to $y$: $$f_2(y)=\int_0^y 24x(1-y)\,dx=24(1-y)\frac{y^2}{2}=12y^2(1-y),\quad 0<y<1 .$$
+
+**Example 1.11.** A two dimensional random variable $(X,Y)$ has joint density $f(x,y)=8xy$, $0<x<y<1$, and $0$ otherwise. Find the marginal distributions of $X$ and $Y$.
+
+*Solution.* $$f_1(x)=\int_x^1 8xy\,dy=4x(1-x^2),\quad 0<x<1;\qquad f_2(y)=\int_0^y 8xy\,dx=4y^3,\quad 0<y<1 .$$ Check: $\int_0^1 4x(1-x^2)\,dx=2-1=1$ and $\int_0^1 4y^3\,dy=1$.
+
+**Example 1.12.** Given the joint pdf $f(x,y)=\dfrac{x+y}{3}$, $0<x<2$, $0<y<1$, obtain the marginal pdfs of $X$ and $Y$.
+
+*Solution.* $$f_1(x)=\int_0^1\frac{x+y}{3}\,dy=\frac13\left(x+\frac12\right)=\frac{2x+1}{6},\quad 0<x<2;$$ $$f_2(y)=\int_0^2\frac{x+y}{3}\,dx=\frac13(2+2y)=\frac{2(1+y)}{3},\quad 0<y<1 .$$
+
+**Example 1.13.** $X$ and $Y$ are discrete random variables with joint distribution (rows: $X$, columns: $Y$)
+
+::: center
+| $X\backslash Y$ |  1   |  2   |  3   |
+|:---------------:|:----:|:----:|:----:|
+|        1        | 5/27 | 3/27 | 3/27 |
+|        2        | 1/27 | 3/27 | 3/27 |
+|        3        | 2/27 | 5/27 | 2/27 |
+:::
+
+Find the marginal distributions of $X$ and $Y$.
+
+*Solution.* Row totals give $X$ and column totals give $Y$:
+
+::: center
+|          |       |       |      |       |
+|:--------:|:-----:|:-----:|:----:|:-----:|
+|   $x$    |   1   |   2   |  3   | Total |
+| $f_1(x)$ | 11/27 | 7/27  | 9/27 |   1   |
+|   $y$    |   1   |   2   |  3   | Total |
+| $f_2(y)$ | 8/27  | 11/27 | 8/27 |   1   |
+:::
+
+## Conditional distributions
+
+::: {.callout-note}
+## Definition: Conditional distributions
+
+**Discrete case.** The **conditional probability function of $X$ given $Y=y$** is $$f(x\mid y)=P(X=x\mid Y=y)=\frac{P(X=x,Y=y)}{P(Y=y)}=\frac{f(x,y)}{f_2(y)},\qquad f_2(y)>0 .$$ Similarly, the conditional probability function of $Y$ given $X=x$ is $f(y\mid x)=\dfrac{f(x,y)}{f_1(x)}$, $f_1(x)>0$.
+
+**Continuous case.** The **conditional pdf of $X$ given $Y=y$** and of $Y$ given $X=x$ are $$f(x\mid y)=\frac{f(x,y)}{f_2(y)},\ f_2(y)>0;\qquad f(y\mid x)=\frac{f(x,y)}{f_1(x)},\ f_1(x)>0 .$$
+
+:::
+
+For a fixed $y$, $f(x\mid y)$ is itself a probability function (or pdf) in $x$: it is non-negative and adds (integrates) to 1, because $\sum_x f(x,y)=f_2(y)$. Conditional probabilities are found from it in the usual way, for example $$P(a\le X\le b\mid Y=y)=\int_a^b f(x\mid y)\,dx .$$
+
+::: {.callout-warning appearance="simple" icon=false}
+
+Rearranging the definition gives $f(x,y)=f_2(y)\,f(x\mid y)=f_1(x)\,f(y\mid x)$. So the joint distribution can be built from a marginal and a conditional.
+
+:::
+
+**Example 1.14.** For $f(x,y)=\dfrac{x+2y}{18}$, $x,y=1,2$ (Example 1.9), find the conditional distribution of $X$ given $Y=2$ and of $Y$ given $X=1$.
+
+*Solution.* $f_2(2)=11/18$, so $f(x\mid Y=2)=\dfrac{(x+4)/18}{11/18}=\dfrac{x+4}{11}$, $x=1,2$: that is, $5/11$ and $6/11$.
+
+$f_1(1)=8/18$, so $f(y\mid X=1)=\dfrac{(1+2y)/18}{8/18}=\dfrac{1+2y}{8}$, $y=1,2$: that is, $3/8$ and $5/8$.
+
+**Example 1.15.** For $f(x,y)=8xy$, $0<x<y<1$ (Example 1.11), find $f(y\mid x)$ and $f(x\mid y)$.
+
+*Solution.* $$f(y\mid x)=\frac{8xy}{4x(1-x^2)}=\frac{2y}{1-x^2},\quad x<y<1;\qquad f(x\mid y)=\frac{8xy}{4y^3}=\frac{2x}{y^2},\quad 0<x<y .$$
+
+**Example 1.16.** The joint pdf of $X$ and $Y$ is $f(x,y)=\dfrac{2(1+x)e^{-y}}{3}$, $0<x<1$, $y>0$. Find the conditional pdf of $X$ given $Y=y$ and of $Y$ given $X=x$.
+
+*Solution.* $$f_1(x)=\frac{2(1+x)}{3}\int_0^\infty e^{-y}dy=\frac{2(1+x)}{3},\ 0<x<1;$$ $$f_2(y)=e^{-y}\int_0^1\frac{2(1+x)}{3}dx=e^{-y}\cdot\frac23\cdot\frac32=e^{-y},\ y>0 .$$ Hence $$f(x\mid y)=\frac{f(x,y)}{f_2(y)}=\frac{2(1+x)}{3},\ 0<x<1;\qquad f(y\mid x)=\frac{f(x,y)}{f_1(x)}=e^{-y},\ y>0 .$$ Each conditional pdf equals the corresponding marginal pdf. This happens because $X$ and $Y$ are independent (next section).
+
+**Example 1.17.** Given the conditional pdf $f(x\mid y)=\dfrac{c_1x}{y^2}$, $0<x<y$, $0<y<1$, and the marginal $f_2(y)=c_2y^4$, $0<y<1$, find $c_1$, $c_2$ and the joint pdf.
+
+*Solution.* $\int_0^y \frac{c_1x}{y^2}dx=\frac{c_1}{2}=1$, so $c_1=2$. $\int_0^1 c_2y^4dy=\frac{c_2}{5}=1$, so $c_2=5$. The joint pdf is $f(x,y)=f_2(y)f(x\mid y)=5y^4\cdot\dfrac{2x}{y^2}=10xy^2$, $0<x<y<1$.
+
+## Independence of random variables
+
+::: {.callout-note}
+## Definition: Independence
+
+Two random variables $X$ and $Y$ are said to be **(stochastically or statistically) independent** if $$f(x,y)=f_1(x)\,f_2(y)\qquad\text{for all } x,y,$$ that is, if the joint pmf (or pdf) is the product of the marginals. Equivalently, $F(x,y)=F_X(x)F_Y(y)$ for all $x,y$. Variables that are not independent are called **dependent**.
+
+:::
+
+::: {.callout-important}
+## Useful facts about independence
+
+1.  If $X$ and $Y$ are independent, then $f(x\mid y)=f_1(x)$ and $f(y\mid x)=f_2(y)$: knowing the value of one variable does not change the distribution of the other.
+
+2.  **To prove independence**, the product rule must be checked for *every* pair $(x,y)$. **To prove dependence**, one pair where $f(x,y)\ne f_1(x)f_2(y)$ is enough.
+
+3.  In a joint probability table with all row and column totals positive, a single zero cell means $X$ and $Y$ are dependent, since then $f(x,y)=0\ne f_1(x)f_2(y)$.
+
+:::
+
+::: {.callout-important}
+## Theorem: Factorisation criterion
+
+Let $(X,Y)$ have joint pdf $f(x,y)$ which is positive on a **rectangle** $a<x<b$, $c<y<d$ (the ends may be infinite) and zero elsewhere. Then $X$ and $Y$ are independent if and only if $$f(x,y)=h(x)\,k(y)$$ where $h(x)\ge0$ is a function of $x$ alone and $k(y)\ge0$ is a function of $y$ alone.
+
+:::
+
+*Proof.* If $X$ and $Y$ are independent, take $h=f_1$ and $k=f_2$. Conversely, suppose $f(x,y)=h(x)k(y)$. Then $$f_1(x)=h(x)\int k(y)\,dy=c_1h(x),\qquad f_2(y)=k(y)\int h(x)\,dx=c_2k(y),$$ where $c_1,c_2$ are constants. Also $1=\iint h(x)k(y)\,dx\,dy=\left(\int h\right)\!\left(\int k\right)=c_2c_1$. So $f_1(x)f_2(y)=c_1c_2\,h(x)k(y)=f(x,y)$, and $X$, $Y$ are independent.
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**The region must be a rectangle.** The density $f(x,y)=8xy$ on $0<x<y<1$ looks like a product $8x\cdot y$, but the region is a triangle. Its marginals are $4x(1-x^2)$ and $4y^3$, and $4x(1-x^2)\cdot4y^3\ne8xy$. So $X$ and $Y$ are **dependent**. Whenever the range of $Y$ depends on $x$, the variables cannot be independent.
+
+:::
+
+**Example 1.18.** If $X$ and $Y$ have joint pmf $f(x,y)=\dfrac{x+2y}{18}$ for $(x,y)=(1,1),(1,2),(2,1),(2,2)$, and $0$ elsewhere, are the variables independent?
+
+*Solution.* From Example 1.9, $f_1(x)=\frac{2x+6}{18}$ and $f_2(y)=\frac{3+4y}{18}$. At $(1,1)$: $f(1,1)=\frac{3}{18}=\frac{1}{6}$, while $f_1(1)f_2(1)=\frac{8}{18}\cdot\frac{7}{18}=\frac{56}{324}=\frac{14}{81}\ne\frac16$. Hence $X$ and $Y$ are **not independent**.
+
+**Example 1.19.** Let the joint distribution of $(X,Y)$ be
+
+::: center
+|          |       |       |       |       |       |       |
+|:---------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+| $(x,y)$  | (1,1) | (1,2) | (2,1) | (2,2) | (3,1) | (3,2) |
+| $f(x,y)$ | 1/10  |  1/5  |  2/5  | 3/20  | 1/10  | 1/20  |
+:::
+
+\(a\) Verify whether $X$ and $Y$ are independent. (b) Compute $P(X\le2\mid Y\ge2)$.
+
+*Solution.* Writing the probabilities in twentieths:
+
+::: center
+| $Y\backslash X$ |  1   |   2   |  3   | $f_2(y)$ |
+|:---------------:|:----:|:-----:|:----:|:--------:|
+|        1        | 2/20 | 8/20  | 2/20 |  12/20   |
+|        2        | 4/20 | 3/20  | 1/20 |   8/20   |
+|    $f_1(x)$     | 6/20 | 11/20 | 3/20 |    1     |
+:::
+
+\(a\) $f(1,1)=\frac{2}{20}=\frac1{10}$, but $f_1(1)f_2(1)=\frac{6}{20}\cdot\frac{12}{20}=\frac{72}{400}=\frac{9}{50}\ne\frac1{10}$. So $X$ and $Y$ are **not independent**.
+
+\(b\) Here $Y\ge2$ means $Y=2$, so $$P(X\le2\mid Y\ge2)=\frac{P(X\le2,\,Y=2)}{P(Y=2)}=\frac{f(1,2)+f(2,2)}{8/20}=\frac{4/20+3/20}{8/20}=\frac78 .$$
+
+**Example 1.20.** Show that $f(x,y)=\dfrac{2(1+x)e^{-y}}{3}$, $0<x<1$, $y>0$ (Example 1.16) gives independent variables.
+
+*Solution.* The region $0<x<1$, $y>0$ is a rectangle and $f(x,y)=\frac{2(1+x)}{3}\cdot e^{-y}$ is a function of $x$ times a function of $y$. By the factorisation criterion, $X$ and $Y$ are independent. Directly: $f_1(x)f_2(y)=\frac{2(1+x)}{3}\,e^{-y}=f(x,y)$.
+
+**Example 1.21.** Let $f(x,y)=k(1+x+y)^{-n}$, $x>0$, $y>0$, $n>2$. Find $k$ and examine whether $X$ and $Y$ are independent.
+
+*Solution.* Integrating first over $y$: $$\int_0^\infty(1+x+y)^{-n}dy=\frac{(1+x)^{-(n-1)}}{n-1},\qquad \int_0^\infty\frac{(1+x)^{-(n-1)}}{n-1}dx=\frac{1}{(n-1)(n-2)} .$$ So $k=(n-1)(n-2)$. The marginal of $X$ is $f_1(x)=(n-1)(n-2)\cdot\dfrac{(1+x)^{-(n-1)}}{n-1}=(n-2)(1+x)^{-(n-1)}$, $x>0$, and by symmetry $f_2(y)=(n-2)(1+y)^{-(n-1)}$. Since $(1+x+y)^{-n}$ cannot be written as a product of a function of $x$ and a function of $y$, $f(x,y)\ne f_1(x)f_2(y)$, and $X$, $Y$ are not independent.
+
+## More solved problems
+
+**Example 1.22.** For the following bivariate probability distribution of $(X,Y)$,
+
+::: center
+| $Y\backslash X$ |  1   |  2   |  3   |  4   |  5   |  6   |
+|:---------------:|:----:|:----:|:----:|:----:|:----:|:----:|
+|        0        |  0   |  0   | 1/32 | 2/32 | 2/32 | 3/32 |
+|        1        | 1/16 | 1/16 | 1/8  | 1/8  | 1/8  | 1/8  |
+|        2        | 1/32 | 1/32 | 1/64 | 1/64 |  0   | 2/64 |
+:::
+
+determine (a) $P(X\le4,Y=2)$, (b) $P(X=1,Y\le1)$, (c) $P(X\ge3)$, (d) $P(Y<2)$, (e) $P(X+Y=6)$, (f) $P(X=Y)$, (g) $P(X+Y=5\mid Y=2)$, (h) $P(X+Y>4)$, (i) $P(X-Y=2)$.
+
+*Solution.* It is easiest to write every entry in sixty-fourths:
+
+::: center
+| $Y\backslash X$ |  1  |  2  |  3  |  4  |  5  |  6  | Total |
+|:---------------:|:---:|:---:|:---:|:---:|:---:|:---:|:-----:|
+|        0        |  0  |  0  |  2  |  4  |  4  |  6  |  16   |
+|        1        |  4  |  4  |  8  |  8  |  8  |  8  |  40   |
+|        2        |  2  |  2  |  1  |  1  |  0  |  2  |   8   |
+|      Total      |  6  |  6  | 11  | 13  | 12  | 16  |  64   |
+
+\quad (all entries $\div 64$)
+:::
+
+1.  $P(X\le4,Y=2)=\frac{2+2+1+1}{64}=\frac{6}{64}=\frac{3}{32}$.
+
+2.  $P(X=1,Y\le1)=f(1,0)+f(1,1)=0+\frac{4}{64}=\frac1{16}$.
+
+3.  $P(X\ge3)=\frac{11+13+12+16}{64}=\frac{52}{64}=\frac{13}{16}$.
+
+4.  $P(Y<2)=\frac{16+40}{64}=\frac{56}{64}=\frac78$.
+
+5.  $P(X+Y=6)=f(6,0)+f(5,1)+f(4,2)=\frac{6+8+1}{64}=\frac{15}{64}$.
+
+6.  $P(X=Y)=f(1,1)+f(2,2)=\frac{4+2}{64}=\frac{3}{32}$.
+
+7.  $P(X+Y=5\mid Y=2)=\dfrac{P(X=3,Y=2)}{P(Y=2)}=\dfrac{1/64}{8/64}=\frac18$.
+
+8.  The cells with $x+y\le 4$ are $(3,0)$, $(4,0)$, $(1,1)$, $(2,1)$, $(3,1)$, $(1,2)$, $(2,2)$, with total $\frac{2+4+4+4+8+2+2}{64}=\frac{26}{64}$. So $P(X+Y>4)=1-\frac{26}{64}=\frac{38}{64}=\frac{19}{32}$.
+
+9.  $P(X-Y=2)=f(2,0)+f(3,1)+f(4,2)=\frac{0+8+1}{64}=\frac{9}{64}$.
+
+**Example 1.23.** If $f(x,y)=\frac18(6-x-y)$, $0<x<2$, $2<y<4$, find (a) the marginal densities, (b) whether $X$ and $Y$ are independent, (c) $P(X<1,Y<3)$, $P(X+Y<3)$ and $P(X<1\mid Y<3)$.
+
+*Solution.* \(a\) $f_1(x)=\frac18\int_2^4(6-x-y)\,dy=\frac18\left[6y-xy-\frac{y^2}{2}\right]_2^4=\frac18(6-2x)=\frac{3-x}{4}$, $0<x<2$.\
+$f_2(y)=\frac18\int_0^2(6-x-y)\,dx=\frac18(12-2-2y)=\frac{5-y}{4}$, $2<y<4$.
+
+\(b\) $f_1(x)f_2(y)=\frac{(3-x)(5-y)}{16}\ne\frac{6-x-y}{8}$, so $X$ and $Y$ are not independent.
+
+\(c\) $P(X<1,Y<3)=\frac18\int_0^1\int_2^3(6-x-y)\,dy\,dx=\frac18\int_0^1\left(\frac72-x\right)dx=\frac18\cdot3=\frac38$.
+
+For $X+Y<3$ we need $0<x<1$ and $2<y<3-x$: $$P(X+Y<3)=\frac18\int_0^1\!\!\int_2^{3-x}(6-x-y)\,dy\,dx=\frac18\int_0^1\frac{(1-x)(7-x)}{2}\,dx=\frac18\cdot\frac53=\frac{5}{24}.$$ Finally $P(Y<3)=\int_2^3\frac{5-y}{4}dy=\frac58$, so $P(X<1\mid Y<3)=\dfrac{3/8}{5/8}=\dfrac35$.
+
+**Example 1.24.** If $f(x_1,x_2)=kx_1^2x_2^2$, $0<x_1<x_2<1$, find $k$, the marginal densities, and test whether $X_1$ and $X_2$ are independent.
+
+*Solution.* $\int_0^1\int_{x_1}^1 kx_1^2x_2^2\,dx_2\,dx_1=\frac{k}{3}\int_0^1x_1^2(1-x_1^3)\,dx_1=\frac k3\left(\frac13-\frac16\right)=\frac{k}{18}$, so $k=18$.\
+$f_1(x_1)=\int_{x_1}^1 18x_1^2x_2^2\,dx_2=6x_1^2(1-x_1^3)$, $0<x_1<1$; $f_2(x_2)=\int_0^{x_2}18x_1^2x_2^2\,dx_1=6x_2^5$, $0<x_2<1$.\
+The product $36x_1^2(1-x_1^3)x_2^5\ne18x_1^2x_2^2$, so $X_1$ and $X_2$ are dependent (as expected, since the region is a triangle).
+
+::: {.callout-tip}
+## Summary of Module I
+
+|  | **Discrete** | **Continuous** |
+|:---|:---|:---|
+| Joint distribution | $f(x,y)=P(X=x,Y=y)$ | $f(x,y)$, with $P(A)=\iint_A f$ |
+| Total | $\sum\sum f=1$ | $\iint f=1$ |
+| Joint DF | $F(x,y)=\sum_{u\le x}\sum_{v\le y}f(u,v)$ | $F(x,y)=\int_{-\infty}^y\int_{-\infty}^x f$ |
+| Marginal of $X$ | $f_1(x)=\sum_y f(x,y)$ | $f_1(x)=\int f(x,y)\,dy$ |
+| Conditional of $X$ given $Y=y$ | $f(x\mid y)=f(x,y)/f_2(y)$ | $f(x\mid y)=f(x,y)/f_2(y)$ |
+| Independence | $f(x,y)=f_1(x)f_2(y)$ for all $x,y$ | same; or $f=h(x)k(y)$ on a rectangle |
+
+:::
+
+## Exercises {.unnumbered}
+
+### Section A: short answer questions (3 marks) {.unnumbered}
+
+1.  Define a two-dimensional random variable with an example.
+
+2.  Define the joint probability mass function (pmf).
+
+3.  Define the joint probability density function (pdf).
+
+4.  State the properties of a joint pmf.
+
+5.  State the properties of a joint pdf.
+
+6.  Define the joint distribution function of $X$ and $Y$.
+
+7.  Define marginal distributions.
+
+8.  Define the marginal probability function.
+
+9.  Define the conditional probability distribution of $X$ given $Y=y$.
+
+10. Define the conditional probability distribution of $Y$ given $X=x$.
+
+11. Explain the concept of independence of two random variables.
+
+12. State the condition for two random variables to be independent.
+
+13. Define statistical independence of two random variables.
+
+### Section B: short essay questions (6 marks) {.unnumbered}
+
+1.  Explain the concept of a two-dimensional random variable with examples.
+
+2.  Explain the difference between joint pmf and joint pdf.
+
+3.  Define the joint probability distribution function and state its properties.
+
+4.  Two random variables $X$ and $Y$ have the joint pdf $f(x,y)=k(x^2+y^2)$, $0<x<2$, $1<y<4$, and $0$ elsewhere. Find $k$. *(Ans. $k=1/50$)*
+
+5.  Given the joint pdf $f(x,y)=c(x+y)$, $0<x<1$, $0<y<1$, determine the value of $c$. *(Ans. $c=1$)*
+
+6.  If $X$ and $Y$ have joint pmf $f(x,y)=\frac{x+2y}{18}$, $(x,y)=(1,1),(1,2),(2,1),(2,2)$, and $0$ elsewhere, are the variables independent? *(Ans. No)*
+
+7.  The joint pdf of $X$ and $Y$ is $f(x,y)=4xy$, $0<x<1$, $0<y<1$. Find $F(x,y)$ and $P\!\left(X\le\frac12,\ Y\le\frac12\right)$. *(Ans. $x^2y^2$; $1/16$)*
+
+### Section C: long essay questions (10 marks) {.unnumbered}
+
+1.  The joint pdf of $X$ and $Y$ is $f(x,y)=24x(1-y)$, $0<x<y<1$, and $0$ otherwise. Find the marginal pdfs of $X$ and $Y$. *(Ans. $12x(1-x)^2$; $12y^2(1-y)$)*
+
+2.  A two dimensional random variable $(X,Y)$ has joint density $f(x,y)=8xy$, $0<x<y<1$, and $0$ otherwise. Find the marginal distributions of $X$ and $Y$. *(Ans. $4x(1-x^2)$; $4y^3$)*
+
+3.  Find the marginal distributions of $X$ and $Y$ if their joint pmf is $f(x,y)=\frac{x+2y}{18}$, $x=1,2$; $y=1,2$. *(Ans. $\frac{2x+6}{18}$; $\frac{3+4y}{18}$)*
+
+4.  The joint pdf of $X$ and $Y$ is $f(x,y)=\frac{2(1+x)e^{-y}}{3}$, $0<x<1$, $y>0$. Find the conditional pdf of $X$ given $Y=y$ and of $Y$ given $X=x$. *(Ans. $\frac{2(1+x)}{3}$; $e^{-y}$)*
+
+5.  Given the joint pdf $f(x,y)=\frac{x+y}{3}$, $0<x<2$, $0<y<1$, obtain the marginal pdfs of $X$ and $Y$. *(Ans. $\frac{2x+1}{6}$; $\frac{2(1+y)}{3}$)*
+
+6.  Let the joint distribution of $(X,Y)$ be: $(1,1)\!:\frac1{10}$, $(1,2)\!:\frac15$, $(2,1)\!:\frac25$, $(2,2)\!:\frac3{20}$, $(3,1)\!:\frac1{10}$, $(3,2)\!:\frac1{20}$. (a) Verify whether $X$ and $Y$ are independent. (b) Compute $P(X\le2\mid Y\ge2)$. *(Ans. Not independent; $7/8$)*
+
+7.  Let $X$ and $Y$ be a pair of discrete random variables with the joint distribution of Example 1.13 (rows $X=1,2,3$; columns $Y=1,2,3$; entries $\frac{5}{27},\frac3{27},\frac3{27}$; $\frac1{27},\frac3{27},\frac3{27}$; $\frac2{27},\frac5{27},\frac2{27}$). Find the marginal distributions of $X$ and $Y$. *(Ans. $X$: $\frac{11}{27},\frac7{27},\frac9{27}$; $Y$: $\frac8{27},\frac{11}{27},\frac8{27}$)*
+
+8.  For the bivariate distribution of Example 1.22, determine (a) $P(X=1,Y\le1)$, (b) $P(X\ge3)$, (c) $P(X+Y=6)$, (d) $P(X+Y=5\mid Y=2)$. *(Ans. $\frac1{16}$; $\frac{13}{16}$; $\frac{15}{64}$; $\frac18$)*
+
+9.  If $f(x,y)=\frac{x+y}{21}$, $x=1,2,3$; $y=1,2$, find the marginal distributions and the conditional distribution of $X$ given $Y=1$. Are $X$ and $Y$ independent? *(Ans. $\frac{2x+3}{21}$; $\frac{6+3y}{21}$; $\frac{x+1}{9}$; No)*
+
+

@@ -1,0 +1,335 @@
+# Standard Discrete Distributions {#sec-discrete}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| PD 05 | Discrete uniform distribution | [Watch video](https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/view) | [Slides (PDF)](https://drive.google.com/file/d/141JzkDN1QJzTrJoDzCStoA2hZgYNfzwj/view) |
+| PD 06 | Geometric distribution (both forms, lack of memory) | [Watch video](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides (PDF)](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
+| Video 9 | Negative binomial and hypergeometric distributions | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
+
+Videos marked *PD* are shared with the Probability Distributions course; they cover the same results.
+
+::: {.content-visible when-format="html"}
+**PD 05: Discrete uniform distribution**
+
+<iframe src="https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**PD 06: Geometric distribution (both forms, lack of memory)**
+
+<iframe src="https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+In this module we study some standard probability distributions which arise again and again in applications. For each one we give the definition, the mean, the variance and the moment generating function (MGF), followed by problems. This chapter treats four discrete distributions; Chapter 4 treats continuous ones and Chapter 5 order statistics.
+
+Throughout, $p$ denotes the probability of success in a single Bernoulli trial and $q=1-p$. Recall that the MGF of $X$ is $M_X(t)=E(e^{tX})$, and that $$E(X)=M_X'(0),\qquad E(X^2)=M_X''(0).$$
+
+## Discrete uniform distribution
+
+::: {.callout-note}
+## Definition: Discrete uniform distribution
+
+A random variable $X$ has a **discrete uniform distribution** on the $n$ points $1,2,\dots,n$ if $$f(x)=P(X=x)=\frac1n,\qquad x=1,2,\dots,n,$$ and $0$ otherwise. Each of the $n$ values is equally likely.
+
+:::
+
+**Examples.** The number shown by a fair die is uniform on $1,\dots,6$. A digit chosen at random from a random number table is uniform on the ten values $0,1,\dots,9$. A roll number drawn by lottery from a class of 60 is uniform on $1,\dots,60$.
+
+Clearly $f(x)\ge0$ and $\sum_{x=1}^n f(x)=n\cdot\frac1n=1$.
+
+::: {.callout-important}
+## Mean and variance
+
+$$E(X)=\frac{n+1}{2},\qquad V(X)=\frac{n^2-1}{12}.$$
+
+:::
+
+*Proof.* Using $1+2+\cdots+n=\frac{n(n+1)}2$ and $1^2+2^2+\cdots+n^2=\frac{n(n+1)(2n+1)}6$, $$E(X)=\sum_{x=1}^n x\cdot\frac1n=\frac1n\cdot\frac{n(n+1)}{2}=\frac{n+1}{2},\qquad
+E(X^2)=\frac1n\sum_{x=1}^n x^2=\frac{(n+1)(2n+1)}{6}.$$ Therefore $$V(X)=\frac{(n+1)(2n+1)}{6}-\frac{(n+1)^2}{4}=\frac{(n+1)[2(2n+1)-3(n+1)]}{12}=\frac{(n+1)(n-1)}{12}=\frac{n^2-1}{12}.$$
+
+::: {.callout-important}
+## Moment generating function
+
+$$M_X(t)=\frac{e^t\,(e^{nt}-1)}{n\,(e^t-1)},\qquad t\ne0\quad(M_X(0)=1).$$
+
+:::
+
+*Proof.* $M_X(t)=\dfrac1n\sum_{x=1}^n e^{tx}=\dfrac1n\left(e^t+e^{2t}+\cdots+e^{nt}\right)$. This is a geometric series with first term $e^t$ and common ratio $e^t$, so its sum is $\dfrac{e^t(e^{nt}-1)}{e^t-1}$.
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Other ranges.** If $X$ is uniform on $a,a+1,\dots,b$ (that is, $n=b-a+1$ points), then $X-(a-1)$ is uniform on $1,\dots,n$, so $E(X)=\frac{a+b}{2}$ and $V(X)=\frac{n^2-1}{12}$. For example, a random digit $0,\dots,9$ has mean $4.5$ and variance $\frac{99}{12}=8.25$.
+
+:::
+
+**Example 3.1.** A random variable $X$ follows a discrete uniform distribution over the integers $1,2,3,4,5$. Find its mean and variance.
+
+*Solution.* Here $n=5$: $E(X)=\frac{5+1}{2}=3$ and $V(X)=\frac{25-1}{12}=2$.
+
+**Example 3.2.** A random variable $X$ follows a discrete uniform distribution over $1,2,\dots,6$. (a) Find the mean and variance of $X$. (b) Find its MGF. (c) Using the MGF, verify the mean.
+
+*Solution.* \(a\) $E(X)=\frac{7}{2}=3.5$ and $V(X)=\frac{36-1}{12}=\frac{35}{12}\approx2.917$.
+
+\(b\) $M_X(t)=\dfrac16\left(e^t+e^{2t}+e^{3t}+e^{4t}+e^{5t}+e^{6t}\right)=\dfrac{e^t(e^{6t}-1)}{6(e^t-1)}$.
+
+\(c\) Differentiating the sum form, $M_X'(t)=\frac16\left(e^t+2e^{2t}+3e^{3t}+4e^{4t}+5e^{5t}+6e^{6t}\right)$, so $M_X'(0)=\frac{1+2+3+4+5+6}{6}=\frac{21}{6}=3.5$, which agrees with (a).
+
+## Geometric distribution
+
+Consider a sequence of independent Bernoulli trials, each with probability of success $p$. Let $X$ be the **number of failures before the first success**. Then $X=x$ means the first $x$ trials are failures and the $(x+1)$-th is a success, so $P(X=x)=q^xp$.
+
+::: {.callout-note}
+## Definition: Geometric distribution
+
+A random variable $X$ has a **geometric distribution** with parameter $p$ $(0<p<1)$ if $$f(x)=P(X=x)=q^x\,p,\qquad x=0,1,2,\dots,\quad q=1-p,$$ and $0$ otherwise.
+
+:::
+
+The probabilities $p,qp,q^2p,\dots$ form a geometric progression, which gives the distribution its name, and they add to $\frac{p}{1-q}=1$. The probabilities decrease steadily, so the mode is $0$.
+
+::: {.callout-important}
+## Mean, variance and MGF
+
+$$E(X)=\frac qp,\qquad V(X)=\frac{q}{p^2},\qquad M_X(t)=\frac{p}{1-qe^t},\quad qe^t<1 .$$
+
+:::
+
+*Proof.* **MGF.** $M_X(t)=\sum_{x=0}^\infty e^{tx}q^xp=p\sum_{x=0}^\infty(qe^t)^x=\dfrac{p}{1-qe^t}$, the sum of a geometric series, valid for $qe^t<1$.
+
+**Mean.** Using $(1-q)^{-2}=1+2q+3q^2+\cdots$, $$E(X)=\sum_{x=0}^\infty xq^xp=pq(1+2q+3q^2+\cdots)=pq(1-q)^{-2}=\frac{pq}{p^2}=\frac qp .$$ **Variance.** Using $(1-q)^{-3}=1+3q+6q^2+\cdots$, $$E[X(X-1)]=\sum_{x=2}^\infty x(x-1)q^xp=2pq^2(1+3q+6q^2+\cdots)=\frac{2pq^2}{p^3}=\frac{2q^2}{p^2}.$$ So $E(X^2)=\frac{2q^2}{p^2}+\frac qp$ and $$V(X)=\frac{2q^2}{p^2}+\frac qp-\frac{q^2}{p^2}=\frac{q^2+pq}{p^2}=\frac{q(q+p)}{p^2}=\frac{q}{p^2}.$$ **Check from the MGF.** $M_X'(t)=pqe^t(1-qe^t)^{-2}$, so $M_X'(0)=\frac{pq}{p^2}=\frac qp$.
+
+Since $p<1$, $V(X)=\frac{q}{p^2}>\frac{q}{p}=E(X)$: the variance of the geometric distribution is greater than its mean.
+
+### The other form: number of trials {#the-other-form-number-of-trials .unnumbered}
+
+Many problems count the **number of trials up to and including the first success**. Call it $Y$; then $Y=X+1$ takes the values $1,2,3,\dots$ and $$P(Y=y)=q^{y-1}p,\qquad y=1,2,3,\dots$$ Since adding 1 shifts the mean by 1 and leaves the variance alone, $$E(Y)=\frac qp+1=\frac1p,\qquad V(Y)=\frac{q}{p^2},\qquad M_Y(t)=e^tM_X(t)=\frac{pe^t}{1-qe^t}.$$
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Read the question carefully.** "Number of failures before the first success" uses $q^xp$, $x=0,1,2,\dots$ (mean $q/p$). "Number of trials (attempts) needed for the first success" uses $q^{y-1}p$, $y=1,2,\dots$ (mean $1/p$). Both have variance $q/p^2$.
+
+:::
+
+::: {.callout-important}
+## Lack of memory
+
+For the geometric distribution, $P(X\ge s+t\mid X\ge s)=P(X\ge t)$: given that $s$ failures have already occurred, the chance of waiting at least $t$ more is the same as at the start. (Proof: $P(X\ge k)=\sum_{x\ge k}q^xp=q^k$, so the left side is $q^{s+t}/q^s=q^t$.)
+
+:::
+
+**Example 3.3.** The probability of a student passing an examination is $p=0.25$. Let $X$ be the number of attempts required until the student passes. (a) Find the probability that the student passes on the 4th attempt. (b) Find the mean and variance of $X$. (c) Write the MGF of $X$.
+
+*Solution.* $X$ counts attempts, so $P(X=x)=q^{x-1}p=(0.75)^{x-1}(0.25)$, $x=1,2,\dots$
+
+\(a\) $P(X=4)=(0.75)^3(0.25)=0.421875\times0.25=0.1055$.
+
+\(b\) $E(X)=\frac1p=\frac{1}{0.25}=4$ attempts; $V(X)=\frac{q}{p^2}=\frac{0.75}{0.0625}=12$.
+
+\(c\) $M_X(t)=\dfrac{pe^t}{1-qe^t}=\dfrac{0.25\,e^t}{1-0.75\,e^t}$, $t<\log\frac43$.
+
+**Example 3.4.** If the probability of success in a trial is $p=0.3$, find the expected number of trials required to achieve the first success.
+
+*Solution.* The number of trials $Y$ has mean $E(Y)=\dfrac1p=\dfrac{1}{0.3}=3.33$. (The expected number of *failures* before the first success is $\frac qp=\frac{0.7}{0.3}=2.33$.)
+
+## Negative binomial distribution
+
+Now continue the Bernoulli trials until the $k$-th success, where $k$ is a fixed positive integer. Let $X$ be the **number of failures before the $k$-th success**. For $X=x$, the $(x+k)$-th trial must be a success, and the first $x+k-1$ trials must contain exactly $k-1$ successes and $x$ failures, in any order. Hence $$P(X=x)=\binom{x+k-1}{k-1}p^{k-1}q^x\cdot p=\binom{x+k-1}{x}p^kq^x .$$
+
+::: {.callout-note}
+## Definition: Negative binomial distribution
+
+A random variable $X$ has a **negative binomial distribution** with parameters $k$ (a positive integer) and $p$ if $$f(x)=P(X=x)=\binom{x+k-1}{x}p^kq^x,\qquad x=0,1,2,\dots,$$ and $0$ otherwise.
+
+:::
+
+**Why "negative binomial"?** Since $\binom{x+k-1}{x}=(-1)^x\binom{-k}{x}$, we have $f(x)=\binom{-k}{x}p^k(-q)^x$, which is the general term in the binomial expansion of $p^k(1-q)^{-k}$, a binomial with a negative index. This also shows that the probabilities add to $p^k(1-q)^{-k}=p^kp^{-k}=1$.
+
+**Special case.** With $k=1$, $f(x)=q^xp$: the geometric distribution. So the negative binomial is the waiting time for the $k$-th success, and the geometric is the waiting time for the first.
+
+::: {.callout-important}
+## MGF, mean and variance
+
+$$M_X(t)=\left(\frac{p}{1-qe^t}\right)^{k},\qquad E(X)=\frac{kq}{p},\qquad V(X)=\frac{kq}{p^2}.$$
+
+:::
+
+*Proof.* **MGF.** $$M_X(t)=\sum_{x=0}^\infty e^{tx}\binom{x+k-1}{x}p^kq^x=p^k\sum_{x=0}^\infty\binom{x+k-1}{x}(qe^t)^x=p^k(1-qe^t)^{-k},$$ using $\sum_x\binom{x+k-1}{x}a^x=(1-a)^{-k}$ for $|a|<1$ (with $a=qe^t$).
+
+**Mean.** $M_X'(t)=p^k\cdot k(1-qe^t)^{-k-1}qe^t$, so $E(X)=M_X'(0)=kp^kq\,p^{-k-1}=\dfrac{kq}{p}$.
+
+**Variance.** Differentiating again, $$M_X''(t)=kqp^k\left[e^t(1-qe^t)^{-k-1}+(k+1)qe^{2t}(1-qe^t)^{-k-2}\right],$$ so $E(X^2)=M_X''(0)=\dfrac{kq}{p}+\dfrac{k(k+1)q^2}{p^2}$, and $$V(X)=\frac{kq}{p}+\frac{k(k+1)q^2}{p^2}-\frac{k^2q^2}{p^2}=\frac{kq}{p}+\frac{kq^2}{p^2}=\frac{kq(p+q)}{p^2}=\frac{kq}{p^2}.$$
+
+**A quick way to remember these.** The failures before the $k$-th success are the failures before the 1st success, plus those between the 1st and 2nd, and so on. So $X$ is the sum of $k$ independent geometric variables, and its mean, variance and MGF are $k$ times $\frac qp$, $k$ times $\frac{q}{p^2}$, and the $k$-th power of $\frac{p}{1-qe^t}$.
+
+::: {.callout-important}
+## Properties
+
+1.  The variance exceeds the mean: $V(X)=\frac{kq}{p^2}>\frac{kq}{p}=E(X)$. (For the binomial, variance $<$ mean; for the Poisson, variance $=$ mean.)
+
+2.  With $k=1$ it reduces to the geometric distribution.
+
+3.  As $k\to\infty$ and $q\to0$ with $kq=\lambda$ fixed, it tends to the Poisson distribution with mean $\lambda$.
+
+:::
+
+### The other form: number of trials {#the-other-form-number-of-trials-1 .unnumbered}
+
+If instead $Y$ is the **number of trials needed to get the $k$-th success**, then $Y=X+k$, $y=k,k+1,\dots$, and $$P(Y=y)=\binom{y-1}{k-1}p^kq^{y-k},\qquad E(Y)=\frac{kq}{p}+k=\frac kp,\qquad V(Y)=\frac{kq}{p^2}.$$
+
+::: {.callout-warning appearance="simple" icon=false}
+
+**Geometric and negative binomial compared.**\
+
+|  | **Geometric** | **Negative binomial** |
+|:---|:---|:---|
+| Counts | failures before the 1st success | failures before the $k$-th success |
+| Parameters | $p$ | $k$ and $p$ |
+| pmf | $q^xp$ | $\binom{x+k-1}{x}p^kq^x$ |
+| Mean | $q/p$ | $kq/p$ |
+| Variance | $q/p^2$ | $kq/p^2$ |
+| MGF | $p/(1-qe^t)$ | $[p/(1-qe^t)]^k$ |
+| Relation | special case $k=1$ | sum of $k$ independent geometrics |
+| Lack of memory | yes | no (for $k>1$) |
+
+:::
+
+**Example 3.5.** If the probability of success in each trial is $p=0.4$, find the probability that the 5th success occurs on the 8th trial.
+
+*Solution.* The 5th success on the 8th trial means $x=3$ failures before the 5th success ($k=5$): $$P(X=3)=\binom{7}{3}(0.4)^5(0.6)^3=35\times0.01024\times0.216=0.0774 .$$ (Equivalently, in trial form, $P(Y=8)=\binom74(0.4)^5(0.6)^3$, the same number.)
+
+**Example 3.6.** A marksman hits a target with probability $0.8$ on each shot. Find the mean and variance of the number of misses before his 4th hit.
+
+*Solution.* $k=4$, $p=0.8$, $q=0.2$: $E(X)=\frac{4\times0.2}{0.8}=1$ and $V(X)=\frac{4\times0.2}{0.64}=1.25$.
+
+## Hypergeometric distribution
+
+A lot contains $N$ items, of which $M$ are of one kind (call them "successes", for example defectives) and $N-M$ of the other. A sample of $n$ items is drawn **without replacement**. Let $X$ be the number of successes in the sample. The $x$ successes can be chosen in $\binom Mx$ ways and the remaining $n-x$ items in $\binom{N-M}{n-x}$ ways, out of $\binom Nn$ equally likely samples.
+
+::: {.callout-note}
+## Definition: Hypergeometric distribution
+
+A random variable $X$ has a **hypergeometric distribution** with parameters $N$, $M$ and $n$ if $$f(x)=P(X=x)=\frac{\binom{M}{x}\binom{N-M}{n-x}}{\binom{N}{n}},\qquad x=0,1,2,\dots,\min(n,M),$$ and $0$ otherwise.
+
+:::
+
+The probabilities add to 1 by **Vandermonde's identity** $\sum_x\binom Mx\binom{N-M}{n-x}=\binom Nn$: choosing $n$ items out of $N$ is the same as choosing $x$ of the $M$ and the rest from the $N-M$, summed over $x$.
+
+::: {.callout-important}
+## Mean and variance
+
+Writing $p=\dfrac MN$ and $q=1-p$, $$E(X)=\frac{nM}{N}=np,\qquad V(X)=\frac{nM(N-M)(N-n)}{N^2(N-1)}=npq\cdot\frac{N-n}{N-1}.$$
+
+:::
+
+*Proof.* **Mean.** Using $x\binom Mx=M\binom{M-1}{x-1}$ and Vandermonde's identity, $$E(X)=\frac{M}{\binom Nn}\sum_x\binom{M-1}{x-1}\binom{N-M}{n-x}=\frac{M\binom{N-1}{n-1}}{\binom Nn}=M\cdot\frac nN=\frac{nM}{N}.$$ **Variance.** Using $x(x-1)\binom Mx=M(M-1)\binom{M-2}{x-2}$ in the same way, $$E[X(X-1)]=\frac{M(M-1)\binom{N-2}{n-2}}{\binom Nn}=\frac{n(n-1)M(M-1)}{N(N-1)}.$$ Then $V(X)=E[X(X-1)]+E(X)-[E(X)]^2$, which simplifies to $$V(X)=\frac{nM}{N}\left[\frac{(n-1)(M-1)}{N-1}+1-\frac{nM}{N}\right]=\frac{nM(N-M)(N-n)}{N^2(N-1)}.$$
+
+The MGF of the hypergeometric distribution has no simple closed form, so its moments are found directly as above.
+
+::: {.callout-important}
+## Properties
+
+1.  Three parameters $N$, $M$, $n$. Sampling is without replacement, so the draws are not independent.
+
+2.  The mean $np$ is the same as for the binomial $B(n,p)$ with $p=M/N$.
+
+3.  The variance $npq\frac{N-n}{N-1}$ is *smaller* than the binomial variance $npq$. The factor $\frac{N-n}{N-1}$ is called the **finite population correction**.
+
+4.  As $N\to\infty$ with $M/N=p$ fixed, the hypergeometric distribution tends to the binomial $B(n,p)$: for a large lot, sampling without replacement is almost the same as sampling with replacement.
+
+:::
+
+**Example 3.7.** A box contains 10 red balls and 5 blue balls. If 3 balls are drawn without replacement, what is the probability that exactly 2 are red?
+
+*Solution.* $N=15$, $M=10$, $n=3$, $x=2$: $$P(X=2)=\frac{\binom{10}{2}\binom51}{\binom{15}{3}}=\frac{45\times5}{455}=\frac{225}{455}=\frac{45}{91}=0.4945 .$$
+
+**Example 3.8.** A batch of 20 items contains 6 defective items. A sample of 5 items is selected without replacement. (a) Find the probability that exactly 2 items in the sample are defective. (b) Find the mean and variance of the number of defective items in the sample.
+
+*Solution.* $N=20$, $M=6$, $n=5$.
+
+\(a\) $P(X=2)=\dfrac{\binom62\binom{14}{3}}{\binom{20}{5}}=\dfrac{15\times364}{15504}=\dfrac{5460}{15504}=0.3522$.
+
+\(b\) $p=\frac{6}{20}=0.3$: $E(X)=5\times0.3=1.5$, and $V(X)=5\times0.3\times0.7\times\dfrac{20-5}{20-1}=1.05\times\dfrac{15}{19}=0.8289$.
+
+**Example 3.9.** A basket contains 20 bad and 80 good oranges. Three are drawn at random without replacement. Find the probability that (a) all three are good, (b) at least one is bad.
+
+*Solution.* \(a\) $P(X=0)=\dfrac{\binom{80}{3}}{\binom{100}{3}}=\dfrac{82160}{161700}=0.5081$, where $X$ is the number of bad oranges. (b) $1-0.5081=0.4919$.
+
+::: {.callout-tip}
+## Summary of the discrete distributions
+
+| **Distribution** | **pmf** | **Mean** | **Variance** | **MGF** |
+|:---|:---|:---|:---|:---|
+| Discrete uniform | $\frac1n$, $x=1,\dots,n$ | $\frac{n+1}{2}$ | $\frac{n^2-1}{12}$ | $\frac{e^t(e^{nt}-1)}{n(e^t-1)}$ |
+| Geometric | $q^xp$, $x=0,1,\dots$ | $\frac qp$ | $\frac q{p^2}$ | $\frac{p}{1-qe^t}$ |
+| Geometric (trials) | $q^{x-1}p$, $x=1,2,\dots$ | $\frac1p$ | $\frac q{p^2}$ | $\frac{pe^t}{1-qe^t}$ |
+| Negative binomial | $\binom{x+k-1}{x}p^kq^x$ | $\frac{kq}p$ | $\frac{kq}{p^2}$ | $\left(\frac{p}{1-qe^t}\right)^k$ |
+| Hypergeometric | $\binom Mx\binom{N-M}{n-x}\big/\binom Nn$ | $\frac{nM}N$ | $npq\frac{N-n}{N-1}$ | --- |
+
+:::
+
+## Exercises {.unnumbered}
+
+### Section A: short answer questions (3 marks) {.unnumbered}
+
+1.  Define the discrete uniform distribution and give an example.
+
+2.  Find the mean of a discrete uniform distribution defined over $\{1,2,\dots,n\}$. *(Ans. $\frac{n+1}2$)*
+
+3.  Find the variance of a discrete uniform distribution defined over $\{1,2,\dots,n\}$. *(Ans. $\frac{n^2-1}{12}$)*
+
+4.  A random variable $X$ follows a discrete uniform distribution over the integers $1,2,3,4,5$. Find its mean and variance. *(Ans. $3$; $2$)*
+
+5.  Define the geometric distribution and state its pmf.
+
+6.  Obtain the MGF of the geometric distribution. *(Ans. $\frac p{1-qe^t}$)*
+
+7.  Define the hypergeometric distribution and state its pmf.
+
+8.  Write the mean and variance of a hypergeometric distribution.
+
+9.  Define the negative binomial distribution and state its pmf.
+
+10. How does the negative binomial distribution differ from the geometric distribution?
+
+11. Write the moment generating function of a negative binomial distribution. *(Ans. $\left(\frac{p}{1-qe^t}\right)^k$)*
+
+### Section B: short essay questions (6 marks) {.unnumbered}
+
+1.  Find the mean and variance of a discrete uniform distribution defined over $\{1,2,\dots,n\}$.
+
+2.  Derive the moment generating function of the discrete uniform distribution.
+
+3.  Define the (discrete) uniform distribution. Obtain its mean and variance.
+
+4.  A random variable $X$ follows a discrete uniform distribution over the integers $1,2,\dots,6$. (a) Derive the mean and variance of $X$. (b) Find the MGF of $X$. (c) Using the MGF, verify the mean of $X$. *(Ans. $3.5$; $35/12$)*
+
+5.  Derive the moment generating function of the geometric distribution.
+
+6.  Define the geometric distribution. Find its mean and variance.
+
+7.  The probability of a student passing an exam is $p=0.25$. Let $X$ be the number of attempts required until the student passes. (a) Find the probability that the student passes on the 4th attempt. (b) Derive the mean and variance of $X$. (c) Write the MGF of $X$. *(Ans. $0.1055$; $4$, $12$; $\frac{0.25e^t}{1-0.75e^t}$)*
+
+8.  If the probability of success in a trial is $p=0.3$, find the expected number of trials required to achieve the first success. *(Ans. $3.33$)*
+
+9.  A box contains 10 red balls and 5 blue balls. If 3 balls are drawn without replacement, what is the probability that exactly 2 are red? *(Ans. $45/91=0.4945$)*
+
+10. A batch of 20 items contains 6 defective items. A sample of 5 items is selected without replacement. (a) Find the probability that exactly 2 items in the sample are defective. (b) Derive the mean and variance of the number of defective items in the sample. *(Ans. $0.3522$; $1.5$, $0.8289$)*
+
+11. If the probability of success in each trial is $p=0.4$, find the probability that the 5th success occurs on the 8th trial. *(Ans. $0.0774$)*
+
+12. Compare and contrast the geometric and negative binomial distributions.
+
+### Further practice {.unnumbered}
+
+1.  Derive the mean and variance of the negative binomial distribution from its MGF.
+
+2.  A fair die is thrown until a six appears. Find the probability that more than 3 throws are needed, and the expected number of throws. *(Ans. $(5/6)^3=0.5787$; $6$)*
+
+3.  Show that for the hypergeometric distribution, the variance is less than that of the binomial with the same $n$ and $p=M/N$.
+
+

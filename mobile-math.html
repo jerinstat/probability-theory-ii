@@ -1,0 +1,23 @@
+<script>
+/* Shrink any display equation that is wider than the screen (down to 65%);
+   anything still too wide can be scrolled sideways. */
+(function () {
+  function fit() {
+    document.querySelectorAll('mjx-container[display="true"]').forEach(function (c) {
+      c.style.fontSize = '';
+      var full = c.scrollWidth, box = c.clientWidth;
+      if (box > 0 && full > box) {
+        var s = Math.max(0.65, box / full * 0.98);
+        c.style.fontSize = (s * 100).toFixed(1) + '%';
+      }
+    });
+  }
+  function start() {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(fit);
+    } else { setTimeout(start, 300); }
+  }
+  window.addEventListener('load', start);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 250); });
+})();
+</script>

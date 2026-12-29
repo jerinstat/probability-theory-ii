@@ -1,0 +1,90 @@
+# Preface {.unnumbered}
+
+This book has been written for students taking *Probability Theory II* (STA2MN102) as a minor course in the second semester at Vimala College (Autonomous), Thrissur. Many of you come to it from Mathematics, Computer Science or Commerce, and I have kept that in mind throughout: every idea is introduced in plain words, every result is derived step by step, and every chapter has plenty of worked problems.
+
+The book covers the following parts of the syllabus:
+
+- **Module I, Two dimensional random variables:** joint, marginal and conditional distributions, the joint distribution function and independence.
+- **Module II, Bivariate expectation:** expectation of functions of two variables, covariance, correlation, and conditional expectation and variance.
+- **Module III, Standard distributions:** the discrete uniform, geometric, negative binomial and hypergeometric distributions; the rectangular, gamma and beta distributions; and order statistics.
+- **Module V, Practicum:** the eight practicum units, done in RStudio, with one additional problem on bivariate distributions.
+
+Module IV (Time Series Analysis) is taught separately and is not part of this book.
+
+Each chapter ends with exercises arranged in the pattern of the examination: Section A (short answer, 3 marks), Section B (short essay, 6 marks) and Section C (long essay, 10 marks), followed by further practice. Answers are given in brackets wherever a number is expected. Several of the exercises are worked out in full as examples in the chapter, so read the chapter first and then try the exercises without looking back.
+
+I would be glad to hear of any mistakes you find, and of anything that could be explained more clearly.
+
+::: {.flushright data-latex=""}
+**Dr. Jerin Paul**\
+Department of Statistics\
+Vimala College (Autonomous), Thrissur\
+Thrissur Engineering College P.O., Thrissur, Kerala – 680 009\
+December 2026
+:::
+
+## How to use this course {.unnumbered}
+
+This is a self-study course with three parts that support one another:
+
+- **Video lessons:** short narrated lessons with slides, one for each topic. Every chapter begins with its videos, and on the website they play right inside the page.
+- **Notes:** definitions and properties, with every step of every derivation written out, followed by worked examples in the style of the examination.
+- **Exercises:** questions for you to try, with answers where a number is expected.
+
+A good way to study each topic is: watch the video first, then read the section slowly with a pen and paper, work the examples yourself before reading the solutions, and finally try the exercises.
+
+The practicum chapter uses **R** in **RStudio**. Install R from <https://cran.r-project.org> and RStudio from <https://posit.co/download/rstudio-desktop/>, and type in the code as you read. The output printed in the book is exactly what you should see.
+
+<!-- VIDEO-INDEX-START -->
+## Video lessons and slides {.unnumbered}
+
+The videos play in the browser from Google Drive; no sign-in is needed.
+
+| No. | Topic | Video | Slides |
+|---|------------------------|------|------|
+| Video 1 | Two dimensional random variables; joint pmf and joint pdf | [Watch](https://drive.google.com/file/d/1gGKUEVNXZbaXovT9exGFDDUNL1_ksLXl/view) | [Slides](https://drive.google.com/file/d/1439DjGbPyNFHqLZYVB7h87QdM1o1YL_c/view) |
+| Video 2 | The joint distribution function | [Watch](https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/view) | [Slides](https://drive.google.com/file/d/1ejUoWJIJbJKq-yRjebeN_RuYjY5EIv1T/view) |
+| Video 3 | Marginal and conditional distributions | soon | [Slides](https://drive.google.com/file/d/1psPRe7w14zCx7lGKJFixzuS1gOH527Md/view) |
+| Video 4 | Independence of random variables, solved problems | soon | [Slides](https://drive.google.com/file/d/1omnZQSK8BNrf4P2yQELPDbe8DydGbkFq/view) |
+| Video 5 | Expectation of two random variables; addition and multiplication theorems; properties of variance | soon | [Slides](https://drive.google.com/file/d/1Q0J9mdK9cju36sM9tev90YFV2KZ4viXe/view) |
+| Video 6 | Covariance and its properties | soon | [Slides](https://drive.google.com/file/d/12s-0WWhp5fMm9rFBcsbiKqltGQwpdS_e/view) |
+| Video 7 | Correlation coefficient and the Cauchy-Schwarz inequality | soon | [Slides](https://drive.google.com/file/d/1ENVPAoOerD2cbTy35C9fQsv2tHHlCXVg/view) |
+| Video 8 | Conditional expectation and conditional variance | soon | [Slides](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
+| PD 05 | Discrete uniform distribution | [Watch](https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/view) | [Slides](https://drive.google.com/file/d/141JzkDN1QJzTrJoDzCStoA2hZgYNfzwj/view) |
+| PD 06 | Geometric distribution (both forms, lack of memory) | [Watch](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
+| Video 9 | Negative binomial and hypergeometric distributions | soon | [Slides](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
+| PD 08 | Rectangular distribution | [Watch](https://drive.google.com/file/d/1ligAMAbwagHb2ENhKZqmFOMAhg2P9LlV/view) | [Slides](https://drive.google.com/file/d/1BjBaqwkyMJyob5on2Hbp5aZB1d2vmKwI/view) |
+| PD 10 | Gamma distribution | [Watch](https://drive.google.com/file/d/1ku6ct8DsI__veCA9JabobkMoFSpQM8ki/view) | [Slides](https://drive.google.com/file/d/1wfN0j-3rvLR2AuGrHaDJNt2mXk0zxlrO/view) |
+| PD 11 | Beta distribution | [Watch](https://drive.google.com/file/d/1b8conwV2Yfpio6vC25ESokSke9T_lrxq/view) | [Slides](https://drive.google.com/file/d/1jZnlTNCvMmc-H1eH1-jzMv9GnunJIWpX/view) |
+| Video 10 | Beta distribution of the second kind | soon | [Slides](https://drive.google.com/file/d/1ezndlw7sRDOoPQTcTa4efs2tIpD5-Yx4/view) |
+| Video 11 | Order statistics | soon | [Slides](https://drive.google.com/file/d/1DT5nomIXn3KPz8Zy-IqsU3gpoCciwACe/view) |
+| Video 12 | Practicum with R, Part 1: RStudio, skewness and kurtosis | soon | [Slides](https://drive.google.com/file/d/1CNcx5Zg0kLqcjlkneL-mzm30sRo2rfuM/view) |
+| Video 13 | Practicum with R, Part 2: distributions and probabilities | soon | [Slides](https://drive.google.com/file/d/1uRViVf2lFXV6wouGph2rXPRA0DHtW5_w/view) |
+
+Videos marked *PD* are shared with the Probability Distributions course (IV Semester), and cover the same results as the corresponding sections here.
+
+All videos of this course: <https://drive.google.com/drive/folders/1rCNqCrL6mG4D4xl9EaX9TXv0lohzgmBb>\
+All slides of this course: <https://drive.google.com/drive/folders/1XUW0IyTgE_Nile9cczyfMVE2AWyeMPy0>
+<!-- VIDEO-INDEX-END -->
+
+## Syllabus {.unnumbered}
+
+**STA2MN102 Probability Theory II.** Minor (Single Minor), Semester II, Level 100–199. 4 credits: 3 lecture and 2 practical hours per week, 75 hours (45 + 30). Pre-requisites: basic knowledge of probability and random variables.
+
+| Module | Units | Content | Hours |
+|:--:|:--:|------------------------------|:--:|
+| I | 1–6 | Two dimensional random variables: joint pmf and pdf, joint distribution function, marginal and conditional distributions, independence | 11 |
+| II | 7–10 | Bivariate expectation: addition and multiplication theorems, properties of variance, covariance and correlation, conditional expectation and conditional variance | 12 |
+| III | 11–18 | Standard distributions: discrete uniform, geometric, hypergeometric, negative binomial, rectangular, gamma and beta (mean, variance, mgf, problems); order statistics | 12 |
+| IV | 19–22 | Time series analysis (taught separately) | 10 |
+| V | 1–8 | Practicum in R: skewness, kurtosis, probability distributions and distribution functions (obtaining and plotting), discrete and continuous probabilities, plus one additional problem | 30 |
+
+**Course outcomes.** On completing the course the student will be able to (CO1) define and explain bivariate random variables; (CO2) explore joint and marginal probability density functions; (CO3) calculate bivariate expectations of functions of two random variables; (CO4) identify and describe standard distributions such as the rectangular, beta and gamma; (CO5) explain time series and its components (Module IV); and (CO6) locate probability curves for different distributions using R.
+
+**References.**
+
+1. Gupta, S. C. and Kapoor, V. K. (2020). *Fundamentals of Mathematical Statistics*, 12th ed. Sultan Chand, New Delhi.
+2. Gupta, S. C. (2015). *Fundamentals of Statistics*, 7th ed. Himalaya Publishing House.
+3. Gupta, S. C. (2021). *Statistical Methods*, 46th ed. Sultan Chand and Sons.
+4. Crawley, M. J. (2007). *The R Book*. John Wiley.
+5. Purohit, S. G., Gore, S. D. and Deshmukh, S. R. (2015). *Statistics Using R*.

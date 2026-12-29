@@ -1,0 +1,417 @@
+# Bivariate Expectation {#sec-expectation}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| Video 5 | Expectation of two random variables; addition and multiplication theorems; properties of variance | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1Q0J9mdK9cju36sM9tev90YFV2KZ4viXe/view) |
+| Video 6 | Covariance and its properties | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/12s-0WWhp5fMm9rFBcsbiKqltGQwpdS_e/view) |
+| Video 7 | Correlation coefficient and the Cauchy-Schwarz inequality | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1ENVPAoOerD2cbTy35C9fQsv2tHHlCXVg/view) |
+| Video 8 | Conditional expectation and conditional variance | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
+
+::: {.content-visible when-format="html"}
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## Expectation of a function of two random variables
+
+In Module I we described the joint behaviour of $(X,Y)$ through its joint distribution. We now summarise that behaviour by numbers: means, variances, and above all the *covariance* and *correlation*, which measure how $X$ and $Y$ vary together.
+
+::: {.callout-note}
+## Definition: Expectation of two random variables
+
+Let $(X,Y)$ be a bivariate random variable and $g(X,Y)$ a real function of it. The **mathematical expectation** of $g(X,Y)$ is $$E[g(X,Y)]=\begin{cases}\displaystyle\sum_x\sum_y g(x,y)\,f(x,y), & \text{if } X,Y \text{ are discrete},\\[3mm]
+\displaystyle\int_{-\infty}^{\infty}\!\int_{-\infty}^{\infty} g(x,y)\,f(x,y)\,dx\,dy, & \text{if } X,Y \text{ are continuous},\end{cases}$$ provided the sum or integral converges absolutely.
+
+:::
+
+Special choices of $g$ give the familiar quantities:
+
+-   $g=x$ gives $E(X)=\iint x\,f(x,y)\,dx\,dy=\int x\,f_1(x)\,dx$. So $E(X)$ can be found from the joint pdf or from the marginal $f_1$; the answer is the same.
+
+-   $g=x^ry^s$ gives the **product moment** $\mu'_{rs}=E(X^rY^s)$. In particular $\mu'_{11}=E(XY)$.
+
+-   $g=(x-\mu_X)^r(y-\mu_Y)^s$ gives the **central product moment** $\mu_{rs}$. In particular $\mu_{20}=V(X)$, $\mu_{02}=V(Y)$ and $\mu_{11}=\operatorname{Cov}(X,Y)$.
+
+## Addition and multiplication theorems
+
+::: {.callout-important}
+## Theorem: Addition theorem of expectation
+
+If $X$ and $Y$ are random variables whose expectations exist, then $$E(X+Y)=E(X)+E(Y).$$ More generally, $E(X_1+X_2+\cdots+X_n)=E(X_1)+E(X_2)+\cdots+E(X_n)$: the expectation of a sum is the sum of the expectations. This holds whether or not the variables are independent.
+
+:::
+
+*Proof.* (Continuous case; the discrete case replaces integrals by sums.) $$\begin{aligned}E(X+Y)&=\iint(x+y)f(x,y)\,dx\,dy=\int x\left[\int f(x,y)\,dy\right]dx+\int y\left[\int f(x,y)\,dx\right]dy\\&=\int xf_1(x)\,dx+\int yf_2(y)\,dy ,\end{aligned}$$ which is $E(X)+E(Y)$.
+
+::: {.callout-important}
+## Theorem: Multiplication theorem of expectation
+
+If $X$ and $Y$ are **independent** random variables whose expectations exist, then $$E(XY)=E(X)\,E(Y).$$ More generally, if $X_1,\dots,X_n$ are independent, $E(X_1X_2\cdots X_n)=E(X_1)E(X_2)\cdots E(X_n)$.
+
+:::
+
+*Proof.* For independent $X,Y$, $f(x,y)=f_1(x)f_2(y)$, so $$E(XY)=\iint xy\,f_1(x)f_2(y)\,dx\,dy=\left(\int xf_1(x)\,dx\right)\left(\int yf_2(y)\,dy\right)=E(X)E(Y).$$
+
+::: {.callout-warning appearance="simple" icon=false}
+
+The addition theorem needs no condition. The multiplication theorem needs independence: without it, $E(XY)$ and $E(X)E(Y)$ are in general different, and their difference is the covariance.
+
+:::
+
+## Properties of variance
+
+Recall $V(X)=E[X-E(X)]^2=E(X^2)-[E(X)]^2$.
+
+::: {.callout-important}
+## Properties of variance
+
+1.  $V(c)=0$ for a constant $c$.
+
+2.  $V(X+b)=V(X)$: a change of origin does not change the variance.
+
+3.  $V(aX)=a^2V(X)$, and so $V(aX+b)=a^2V(X)$.
+
+4.  $V(aX+bY)=a^2V(X)+b^2V(Y)+2ab\operatorname{Cov}(X,Y)$.
+
+5.  If $X$ and $Y$ are independent, $V(aX+bY)=a^2V(X)+b^2V(Y)$. In particular $$V(X+Y)=V(X)+V(Y)=V(X-Y).$$
+
+6.  In general, $V(X\pm Y)=V(X)+V(Y)\pm2\operatorname{Cov}(X,Y)$.
+
+:::
+
+*Proof.* (of 4 and 5) Let $U=aX+bY$. Then $E(U)=aE(X)+bE(Y)$ and $$U-E(U)=a[X-E(X)]+b[Y-E(Y)].$$ Squaring and taking expectations, $$\begin{aligned}V(U)&=a^2E[X-E(X)]^2+b^2E[Y-E(Y)]^2+2ab\,E\{[X-E(X)][Y-E(Y)]\}\\&=a^2V(X)+b^2V(Y)+2ab\operatorname{Cov}(X,Y).\end{aligned}$$ If $X$ and $Y$ are independent, $\operatorname{Cov}(X,Y)=0$ (property 7 of covariance, proved below), so $V(aX+bY)=a^2V(X)+b^2V(Y)$. Putting $a=1$, $b=\pm1$ gives $V(X\pm Y)=V(X)+V(Y)$.
+
+::: {.callout-warning appearance="simple" icon=false}
+
+Even for $X-Y$ the variances are **added**, not subtracted: subtracting an independent random quantity adds uncertainty.
+
+:::
+
+## Covariance
+
+::: {.callout-note}
+## Definition: Covariance
+
+The **covariance** between $X$ and $Y$ is $$\operatorname{Cov}(X,Y)=E\{[X-E(X)][Y-E(Y)]\}.$$
+
+:::
+
+Expanding the product, $$\begin{aligned}\operatorname{Cov}(X,Y)&=E[XY-XE(Y)-YE(X)+E(X)E(Y)]\\&=E(XY)-E(X)E(Y)-E(Y)E(X)+E(X)E(Y),\end{aligned}$$ so the working formula is $$\boxed{\ \operatorname{Cov}(X,Y)=E(XY)-E(X)\,E(Y)\ }$$
+
+A positive covariance means large values of $X$ tend to go with large values of $Y$; a negative covariance means large values of $X$ tend to go with small values of $Y$.
+
+::: {.callout-important}
+## Properties of covariance
+
+1.  $\operatorname{Cov}(X,X)=V(X)$.
+
+2.  $\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)$.
+
+3.  $\operatorname{Cov}(X,-Y)=-\operatorname{Cov}(X,Y)$.
+
+4.  $\operatorname{Cov}(X+a,\ Y+b)=\operatorname{Cov}(X,Y)$: covariance is unaffected by a change of origin.
+
+5.  $\operatorname{Cov}(aX,\ bY)=ab\operatorname{Cov}(X,Y)$: covariance is affected by a change of scale.
+
+6.  Combining 4 and 5: $\operatorname{Cov}(aX+b,\ cY+d)=ac\operatorname{Cov}(X,Y)$.
+
+7.  If $X$ and $Y$ are independent, $\operatorname{Cov}(X,Y)=0$.
+
+:::
+
+*Proof.* Write $\mu_X=E(X)$, $\mu_Y=E(Y)$.
+
+1.  $\operatorname{Cov}(X,X)=E[(X-\mu_X)(X-\mu_X)]=E(X-\mu_X)^2=V(X)$.
+
+2.  The product $(X-\mu_X)(Y-\mu_Y)$ is symmetric in $X$ and $Y$.
+
+3.  $E(-Y)=-\mu_Y$, so $\operatorname{Cov}(X,-Y)=E[(X-\mu_X)(-Y+\mu_Y)]=-E[(X-\mu_X)(Y-\mu_Y)]=-\operatorname{Cov}(X,Y)$.
+
+4.  $E(X+a)=\mu_X+a$, so $(X+a)-E(X+a)=X-\mu_X$; similarly $(Y+b)-E(Y+b)=Y-\mu_Y$. Hence $\operatorname{Cov}(X+a,Y+b)=E[(X-\mu_X)(Y-\mu_Y)]=\operatorname{Cov}(X,Y)$.
+
+5.  $aX-E(aX)=a(X-\mu_X)$ and $bY-E(bY)=b(Y-\mu_Y)$, so $\operatorname{Cov}(aX,bY)=E[ab(X-\mu_X)(Y-\mu_Y)]=ab\operatorname{Cov}(X,Y)$.
+
+6.  Apply 4 and then 5.
+
+7.  By the multiplication theorem, $E(XY)=E(X)E(Y)$, so $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$.
+
+::: {.callout-note}
+## Definition: Uncorrelated variables
+
+$X$ and $Y$ are said to be **uncorrelated** if $\operatorname{Cov}(X,Y)=0$, that is, if $E(XY)=E(X)E(Y)$. Equivalently, $\rho_{XY}=0$.
+
+:::
+
+::: {.callout-important}
+## Theorem: Independence implies uncorrelatedness, not conversely
+
+If $X$ and $Y$ are independent, they are uncorrelated. The converse is not true: two variables can be uncorrelated and yet dependent.
+
+:::
+
+*Proof.* The first part is property 7 above. For the converse, a counter-example is enough. Let $X$ have the pdf $f(x)=\frac12$, $-1<x<1$, and let $Y=X^2$. Then $Y$ is completely determined by $X$, so $X$ and $Y$ are certainly not independent. But $$E(X)=\int_{-1}^{1}\frac x2\,dx=0,\qquad E(XY)=E(X^3)=\int_{-1}^{1}\frac{x^3}{2}\,dx=0 ,$$ since both integrands are odd functions. So $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)=0-0\cdot E(Y)=0$. Thus $X$ and $Y$ are uncorrelated but dependent.
+
+Covariance (and correlation) measures only *linear* relationship. Here the relation $Y=X^2$ is perfect but not linear, and the covariance misses it.
+
+## Correlation coefficient
+
+The covariance depends on the units of measurement (property 5). To get a pure number we divide by the standard deviations.
+
+::: {.callout-note}
+## Definition: Correlation coefficient
+
+The **correlation coefficient** between $X$ and $Y$ is $$\rho_{XY}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{V(X)}\,\sqrt{V(Y)}}=\frac{E(XY)-E(X)E(Y)}{\sigma_X\,\sigma_Y}.$$
+
+:::
+
+So correlation is the covariance of the standardised variables. It is unaffected by change of origin and scale (apart from sign): $\rho_{aX+b,\ cY+d}=\pm\rho_{XY}$, with the $+$ sign when $ac>0$.
+
+::: {.callout-important}
+## Theorem: Cauchy--Schwarz inequality
+
+For any two random variables $X$ and $Y$ (with finite second moments), $$[E(XY)]^2\le E(X^2)\,E(Y^2).$$
+
+:::
+
+*Proof.* For every real number $\lambda$, the random variable $(\lambda X-Y)^2$ is non-negative, so its expectation is non-negative: $$E(\lambda X-Y)^2\ge0\quad\Longrightarrow\quad\lambda^2E(X^2)-2\lambda E(XY)+E(Y^2)\ge0\quad\text{for all }\lambda .$$ If $E(X^2)=0$ then $X=0$ with probability 1 and both sides are $0$. Otherwise the left side is a quadratic in $\lambda$ that is never negative, so it has at most one real root, and its discriminant must be less than or equal to zero: $$4[E(XY)]^2-4E(X^2)E(Y^2)\le0,\qquad\text{that is,}\qquad [E(XY)]^2\le E(X^2)E(Y^2).$$
+
+::: {.callout-important}
+## Theorem: Limits of the correlation coefficient
+
+$-1\le\rho_{XY}\le+1$.
+
+:::
+
+*Proof.* Let $U=X-E(X)$ and $W=Y-E(Y)$. Then $\operatorname{Cov}(X,Y)=E(UW)$, $V(X)=E(U^2)$ and $V(Y)=E(W^2)$, so $$\rho_{XY}^2=\frac{[E(UW)]^2}{E(U^2)E(W^2)}\le1$$ by the Cauchy--Schwarz inequality applied to $U$ and $W$. Hence $|\rho_{XY}|\le1$.
+
+Equality, $\rho_{XY}=\pm1$, holds only when $Y$ is a linear function of $X$, $Y=aX+b$, with $\rho=+1$ if $a>0$ and $\rho=-1$ if $a<0$.
+
+## Conditional expectation and conditional variance
+
+::: {.callout-note}
+## Definition: Conditional expectation
+
+The **conditional expectation** (conditional mean) of $X$ given $Y=y$ is the mean of the conditional distribution of $X$ given $Y=y$: $$E(X\mid Y=y)=\begin{cases}\displaystyle\sum_x x\,f(x\mid y), & \text{discrete},\\[3mm]
+\displaystyle\int_{-\infty}^{\infty}x\,f(x\mid y)\,dx, & \text{continuous}.\end{cases}$$ Similarly $E(Y\mid X=x)=\sum_y y\,f(y\mid x)$ or $\int y\,f(y\mid x)\,dy$. More generally, $E[g(X)\mid Y=y]=\sum_x g(x)f(x\mid y)$ or $\int g(x)f(x\mid y)\,dx$.
+
+:::
+
+For each value $y$, $E(X\mid Y=y)$ is a number; as $y$ varies it is a function of $y$. This function, $y\mapsto E(X\mid Y=y)$, is called the **regression of $X$ on $Y$**, and its graph is the **regression curve**. In the same way $E(Y\mid X=x)$ is the regression of $Y$ on $X$.
+
+::: {.callout-note}
+## Definition: Conditional variance
+
+The **conditional variance** of $X$ given $Y=y$ is the variance of the conditional distribution: $$V(X\mid Y=y)=E\{[X-E(X\mid Y=y)]^2\mid Y=y\}=E(X^2\mid Y=y)-[E(X\mid Y=y)]^2 .$$ Similarly $V(Y\mid X=x)=E(Y^2\mid X=x)-[E(Y\mid X=x)]^2$.
+
+:::
+
+::: {.callout-important}
+## Conditional expectation for independent variables
+
+If $X$ and $Y$ are independent, $f(x\mid y)=f_1(x)$, and so $$E(X\mid Y=y)=E(X),\qquad V(X\mid Y=y)=V(X)\qquad\text{for every }y .$$ Knowing $Y$ tells us nothing about $X$, so the conditional mean is just the ordinary mean.
+
+:::
+
+::: {.callout-important}
+## Theorem: Expectation of conditional expectation
+
+For any two random variables $X$ and $Y$, provided $E(X)$ exists, $$E[E(X\mid Y)]=E(X).$$
+
+:::
+
+*Proof.* (Continuous case.) $E(X\mid Y=y)=\int x\,f(x\mid y)\,dx=\int x\dfrac{f(x,y)}{f_2(y)}\,dx$ is a function of $y$. Taking its expectation with respect to the distribution of $Y$, $$E[E(X\mid Y)]=\int\left[\int x\frac{f(x,y)}{f_2(y)}\,dx\right]f_2(y)\,dy=\int x\left[\int f(x,y)\,dy\right]dx=\int x\,f_1(x)\,dx=E(X).$$ The discrete case is the same with sums.
+
+In words: the average of the conditional averages is the overall average.
+
+::: {.callout-important}
+## Theorem: Variance in terms of conditional variance
+
+For any two random variables $X$ and $Y$, $$V(X)=E[V(X\mid Y)]+V[E(X\mid Y)].$$
+
+:::
+
+*Proof.* By definition $V(X\mid Y)=E(X^2\mid Y)-[E(X\mid Y)]^2$. Taking expectations and using the previous theorem for $X^2$, $$E[V(X\mid Y)]=E[E(X^2\mid Y)]-E\{[E(X\mid Y)]^2\}=E(X^2)-E\{[E(X\mid Y)]^2\}.$$ Also, since $E[E(X\mid Y)]=E(X)$, $$V[E(X\mid Y)]=E\{[E(X\mid Y)]^2\}-\{E[E(X\mid Y)]\}^2=E\{[E(X\mid Y)]^2\}-[E(X)]^2 .$$ Adding the two lines, the middle terms cancel: $$E[V(X\mid Y)]+V[E(X\mid Y)]=E(X^2)-[E(X)]^2=V(X).$$
+
+So the total variance of $X$ splits into the average variance *within* the conditional distributions and the variance *between* the conditional means. Since $V[E(X\mid Y)]\ge0$, it also follows that $E[V(X\mid Y)]\le V(X)$: on average, knowing $Y$ reduces the variance of $X$.
+
+## Solved problems
+
+**Example 2.1.** $X$ and $Y$ have joint pmf $f(x,y)=\dfrac{x+y}{21}$, $x=1,2,3$; $y=1,2$. Find (i) the correlation coefficient $\rho_{XY}$, (ii) $E(X\mid Y=2)$ and $V(X\mid Y=2)$.
+
+*Solution.* The marginals are $f_1(x)=\sum_{y=1}^2\frac{x+y}{21}=\frac{2x+3}{21}$, $x=1,2,3$ (that is $\frac5{21},\frac7{21},\frac9{21}$), and $f_2(y)=\sum_{x=1}^3\frac{x+y}{21}=\frac{6+3y}{21}$, $y=1,2$ (that is $\frac9{21},\frac{12}{21}$). $$E(X)=\frac{5+14+27}{21}=\frac{46}{21},\quad E(X^2)=\frac{5+28+81}{21}=\frac{114}{21},$$$$V(X)=\frac{114}{21}-\left(\frac{46}{21}\right)^2=\frac{2394-2116}{441}=\frac{278}{441}.$$ $$E(Y)=\frac{9+24}{21}=\frac{33}{21},\quad E(Y^2)=\frac{9+48}{21}=\frac{57}{21},\quad V(Y)=\frac{57}{21}-\left(\frac{33}{21}\right)^2=\frac{1197-1089}{441}=\frac{108}{441}.$$ $E(XY)=\sum\sum xy\frac{x+y}{21}=\frac{1\cdot2+2\cdot3+2\cdot3+4\cdot4+3\cdot4+6\cdot5}{21}=\frac{72}{21}$. $$\operatorname{Cov}(X,Y)=\frac{72}{21}-\frac{46}{21}\cdot\frac{33}{21}=\frac{1512-1518}{441}=-\frac{6}{441},$$$$\rho_{XY}=\frac{-6/441}{\sqrt{278/441}\sqrt{108/441}}=\frac{-6}{\sqrt{278\times108}}=-0.0346 .$$ (ii) $f(x\mid Y=2)=\dfrac{(x+2)/21}{12/21}=\dfrac{x+2}{12}$, $x=1,2,3$, that is $\frac3{12},\frac4{12},\frac5{12}$. $$E(X\mid Y=2)=\frac{3+8+15}{12}=\frac{26}{12}=\frac{13}{6},\qquad E(X^2\mid Y=2)=\frac{3+16+45}{12}=\frac{64}{12},$$ $$V(X\mid Y=2)=\frac{64}{12}-\left(\frac{26}{12}\right)^2=\frac{768-676}{144}=\frac{92}{144}=\frac{23}{36}.$$
+
+**Example 2.2.** Let $X$ and $Y$ have joint pmf $f(x,y)=\dfrac{x+2y}{18}$, $x=1,2$; $y=1,2$. Find (i) $E(X^2Y)$, (ii) the correlation between $X$ and $Y$, (iii) $V(X\mid Y=2)$ and $V(Y\mid X=1)$.
+
+*Solution.* The probabilities are $f(1,1)=\frac3{18}$, $f(1,2)=\frac5{18}$, $f(2,1)=\frac4{18}$, $f(2,2)=\frac6{18}$, with marginals $f_1=\frac8{18},\frac{10}{18}$ and $f_2=\frac7{18},\frac{11}{18}$ (Example 1.9).
+
+\(i\) $E(X^2Y)=\dfrac{1\cdot1\cdot3+1\cdot2\cdot5+4\cdot1\cdot4+4\cdot2\cdot6}{18}=\dfrac{3+10+16+48}{18}=\dfrac{77}{18}$.
+
+\(ii\) $E(X)=\frac{8+20}{18}=\frac{14}{9}$, $E(X^2)=\frac{8+40}{18}=\frac{8}{3}$, $V(X)=\frac83-\frac{196}{81}=\frac{20}{81}$.\
+$E(Y)=\frac{7+22}{18}=\frac{29}{18}$, $E(Y^2)=\frac{7+44}{18}=\frac{51}{18}$, $V(Y)=\frac{51}{18}-\frac{841}{324}=\frac{77}{324}$.\
+$E(XY)=\frac{3+10+8+24}{18}=\frac{45}{18}=\frac52$, so $\operatorname{Cov}(X,Y)=\frac52-\frac{14}{9}\cdot\frac{29}{18}=\frac{810-812}{324}=-\frac{1}{162}$. $$\rho_{XY}=\frac{-1/162}{\sqrt{20/81}\,\sqrt{77/324}}=\frac{-2}{\sqrt{20\times77\times4}}=-\frac{1}{2\sqrt{385}}\approx-0.0255 .$$ The correlation is very small and negative.
+
+\(iii\) $f(x\mid Y=2)=\frac{x+4}{11}$: $\frac5{11},\frac6{11}$. $E(X\mid Y=2)=\frac{5+12}{11}=\frac{17}{11}$, $E(X^2\mid Y=2)=\frac{5+24}{11}=\frac{29}{11}$, so $V(X\mid Y=2)=\frac{29}{11}-\frac{289}{121}=\frac{30}{121}$.\
+$f(y\mid X=1)=\frac{1+2y}{8}$: $\frac38,\frac58$. $E(Y\mid X=1)=\frac{3+10}{8}=\frac{13}{8}$, $E(Y^2\mid X=1)=\frac{3+20}{8}=\frac{23}{8}$, so $V(Y\mid X=1)=\frac{23}{8}-\frac{169}{64}=\frac{15}{64}$.
+
+**Example 2.3.** The pdf of $(X,Y)$ is $f(x,y)=2$, $0\le x\le y\le1$, and $0$ otherwise. Find (i) the conditional mean and variance of $X$ given $Y=y$, (ii) the correlation coefficient between $X$ and $Y$. (iii) Verify that $V(X)=E[V(X\mid Y)]+V[E(X\mid Y)]$.
+
+*Solution.* Marginals: $f_1(x)=\int_x^1 2\,dy=2(1-x)$, $0<x<1$; $f_2(y)=\int_0^y2\,dx=2y$, $0<y<1$.
+
+\(i\) $f(x\mid y)=\dfrac{2}{2y}=\dfrac1y$, $0<x<y$: given $Y=y$, $X$ is uniform on $(0,y)$. $$E(X\mid y)=\int_0^y\frac xy\,dx=\frac y2,\qquad E(X^2\mid y)=\int_0^y\frac{x^2}{y}\,dx=\frac{y^2}{3},\qquad V(X\mid y)=\frac{y^2}{3}-\frac{y^2}{4}=\frac{y^2}{12}.$$ (ii) $E(X)=\int_0^12x(1-x)\,dx=\frac13$, $E(X^2)=\int_0^12x^2(1-x)\,dx=\frac16$, $V(X)=\frac16-\frac19=\frac1{18}$.\
+$E(Y)=\int_0^12y^2\,dy=\frac23$, $E(Y^2)=\int_0^12y^3\,dy=\frac12$, $V(Y)=\frac12-\frac49=\frac1{18}$.\
+$E(XY)=\int_0^1\!\int_0^y2xy\,dx\,dy=\int_0^1y^3\,dy=\frac14$, so $\operatorname{Cov}(X,Y)=\frac14-\frac13\cdot\frac23=\frac1{36}$, and $$\rho_{XY}=\frac{1/36}{\sqrt{1/18}\sqrt{1/18}}=\frac{1/36}{1/18}=\frac12 .$$ (iii) $E[V(X\mid Y)]=E\!\left(\frac{Y^2}{12}\right)=\frac1{12}\cdot\frac12=\frac1{24}$ and $V[E(X\mid Y)]=V\!\left(\frac Y2\right)=\frac14\cdot\frac1{18}=\frac1{72}$. Their sum is $\frac{3}{72}+\frac1{72}=\frac{1}{18}=V(X)$, as the theorem says.
+
+**Example 2.4.** If $X$ and $Y$ have joint pdf $f(x,y)=2-x-y$, $0<x<1$, $0<y<1$, find $\rho_{XY}$.
+
+*Solution.* $f_1(x)=\int_0^1(2-x-y)\,dy=\frac32-x$, $0<x<1$, and by symmetry $f_2(y)=\frac32-y$.\
+$E(X)=\int_0^1x\left(\frac32-x\right)dx=\frac34-\frac13=\frac5{12}$; $E(X^2)=\int_0^1x^2\left(\frac32-x\right)dx=\frac12-\frac14=\frac14$; $V(X)=\frac14-\frac{25}{144}=\frac{11}{144}$. By symmetry $E(Y)=\frac5{12}$ and $V(Y)=\frac{11}{144}$.\
+$E(XY)=\int_0^1\!\int_0^1xy(2-x-y)\,dx\,dy=\int_0^1y\left(1-\frac13-\frac y2\right)dy=\frac13-\frac16=\frac16$.\
+$\operatorname{Cov}(X,Y)=\frac16-\frac{25}{144}=-\frac1{144}$, so $\rho_{XY}=\dfrac{-1/144}{11/144}=-\dfrac1{11}$.
+
+**Example 2.5.** $X$ and $Y$ have the joint distribution
+
+::: center
+| $Y\backslash X$ |  0  |  3   |  9   |
+|:---------------:|:---:|:----:|:----:|
+|        2        | 1/8 | 1/24 | 1/12 |
+|        4        | 1/4 | 1/4  |  0   |
+|        6        | 1/8 | 1/24 | 1/12 |
+:::
+
+\(i\) Find $\operatorname{Cov}(X,Y)$. (ii) Are $X$ and $Y$ independent?
+
+*Solution.* Marginals: $f_1(0)=\frac12$, $f_1(3)=\frac13$, $f_1(9)=\frac16$; $f_2(2)=\frac14$, $f_2(4)=\frac12$, $f_2(6)=\frac14$.\
+$E(X)=0\cdot\frac12+3\cdot\frac13+9\cdot\frac16=\frac52$; $E(Y)=2\cdot\frac14+4\cdot\frac12+6\cdot\frac14=4$.\
+In $E(XY)$ the column $x=0$ contributes nothing: $$E(XY)=3\left(2\cdot\tfrac1{24}+4\cdot\tfrac14+6\cdot\tfrac1{24}\right)+9\left(2\cdot\tfrac1{12}+4\cdot0+6\cdot\tfrac1{12}\right)=3\cdot\frac43+9\cdot\frac23=4+6=10 .$$ (i) $\operatorname{Cov}(X,Y)=10-\frac52\cdot4=0$.\
+(ii) $f(3,2)=\frac1{24}$ but $f_1(3)f_2(2)=\frac13\cdot\frac14=\frac1{12}$. So $X$ and $Y$ are **not** independent, even though they are uncorrelated. This is a discrete example of the theorem in Section 2.4.
+
+**Example 2.6.** For the joint pmf $(0,0)\!:\frac1{12}$, $(0,1)\!:\frac16$, $(0,2)\!:\frac14$, $(1,0)\!:\frac13$, $(1,1)\!:\frac1{12}$, $(1,2)\!:\frac1{12}$, find $\operatorname{Cov}(X,Y)$.
+
+*Solution.* $f_1(0)=\frac1{12}+\frac2{12}+\frac3{12}=\frac12$, $f_1(1)=\frac4{12}+\frac1{12}+\frac1{12}=\frac12$; $f_2(0)=\frac5{12}$, $f_2(1)=\frac3{12}$, $f_2(2)=\frac4{12}$.\
+$E(X)=\frac12$, $E(Y)=\frac{3}{12}+\frac{8}{12}=\frac{11}{12}$, $E(XY)=1\cdot1\cdot\frac1{12}+1\cdot2\cdot\frac1{12}=\frac14$.\
+$\operatorname{Cov}(X,Y)=\frac14-\frac12\cdot\frac{11}{12}=\frac{6-11}{24}=-\frac5{24}$.
+
+**Example 2.7.** Let $f(x,y)=\frac34x$, $0<x<y<2$. Find the conditional pdf of $Y$ given $X=x$, and the conditional mean and variance of $X$ given $Y=y$.
+
+*Solution.* $f_1(x)=\int_x^2\frac34x\,dy=\frac34x(2-x)$, $0<x<2$; $f_2(y)=\int_0^y\frac34x\,dx=\frac38y^2$, $0<y<2$.\
+$f(y\mid x)=\dfrac{\frac34x}{\frac34x(2-x)}=\dfrac{1}{2-x}$, $x<y<2$ (uniform on $(x,2)$).\
+$f(x\mid y)=\dfrac{\frac34x}{\frac38y^2}=\dfrac{2x}{y^2}$, $0<x<y$. Then $$E(X\mid y)=\int_0^y\frac{2x^2}{y^2}dx=\frac{2y}{3},\quad E(X^2\mid y)=\int_0^y\frac{2x^3}{y^2}dx=\frac{y^2}{2},\quad V(X\mid y)=\frac{y^2}{2}-\frac{4y^2}{9}=\frac{y^2}{18}.$$
+
+**Example 2.8.** The joint pdf of $X$ and $Y$ is $f(x,y)=8xy$, $0<x<y<1$. Find $E(Y\mid X=x)$ and $E(XY\mid X=x)$.
+
+*Solution.* From Module I, $f(y\mid x)=\dfrac{2y}{1-x^2}$, $x<y<1$. So $$E(Y\mid X=x)=\int_x^1\frac{2y^2}{1-x^2}\,dy=\frac{2(1-x^3)}{3(1-x^2)}=\frac{2(1+x+x^2)}{3(1+x)} .$$ Given $X=x$, the factor $X$ is the constant $x$, so $$E(XY\mid X=x)=x\,E(Y\mid X=x)=\frac{2x(1+x+x^2)}{3(1+x)},\qquad 0<x<1 .$$
+
+**Example 2.9.** Let $X$ and $Y$ have joint pdf $f(x,y)=2(x+y)$, $0<x<y<1$. Find $E(X^2Y^3)$ and $E(X+Y)^2$.
+
+*Solution.* (Check: $\int_0^1\int_0^y2(x+y)\,dx\,dy=\int_0^13y^2\,dy=1$.) $$E(X^2Y^3)=\int_0^1\!\!\int_0^y2x^2y^3(x+y)\,dx\,dy=\int_0^12y^3\left(\frac{y^4}{4}+\frac{y^4}{3}\right)dy=\int_0^1\frac{7y^7}{6}\,dy=\frac{7}{48}.$$ $$E(X+Y)^2=\int_0^1\!\!\int_0^y2(x+y)^3\,dx\,dy=\int_0^1\frac{2[(2y)^4-y^4]}{4}\,dy=\int_0^1\frac{15y^4}{2}\,dy=\frac32 .$$
+
+**Example 2.10.** $X$, $Y$, $Z$ are uncorrelated random variables with standard deviations $5$, $12$ and $9$. Find the correlation coefficient between $U=X+Y$ and $V=Y+Z$.
+
+*Solution.* Since the covariances between different variables are zero, $$\operatorname{Cov}(U,V)=\operatorname{Cov}(X,Y)+\operatorname{Cov}(X,Z)+\operatorname{Cov}(Y,Y)+\operatorname{Cov}(Y,Z)=V(Y)=144,$$ $V(U)=V(X)+V(Y)=25+144=169$, $V(V)=V(Y)+V(Z)=144+81=225$. Hence $\rho_{UV}=\dfrac{144}{\sqrt{169}\sqrt{225}}=\dfrac{144}{13\times15}=0.738$.
+
+**Example 2.11.** $X$ and $Y$ are independent with means $10$ and $-5$ and variances $4$ and $6$. Find $a$ and $b$ so that $Z=aX+bY$ has mean $0$ and variance $28$.
+
+*Solution.* $E(Z)=10a-5b=0$ gives $b=2a$. $V(Z)=4a^2+6b^2=4a^2+24a^2=28a^2=28$ gives $a=\pm1$, and so $b=\pm2$ (same sign).
+
+::: {.callout-tip}
+## Summary of Module II
+
+-   $E[g(X,Y)]=\sum\sum g\,f$ or $\iint g\,f$. \quad $E(X+Y)=E(X)+E(Y)$ always; $E(XY)=E(X)E(Y)$ if independent.
+
+-   $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$;  $\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)$;  $\operatorname{Cov}(X,X)=V(X)$.
+
+-   $V(aX+bY)=a^2V(X)+b^2V(Y)+2ab\operatorname{Cov}(X,Y)$.
+
+-   $\rho_{XY}=\operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)$,  $-1\le\rho\le1$ (from $[E(XY)]^2\le E(X^2)E(Y^2)$).
+
+-   Independent $\Rightarrow$ uncorrelated, but not conversely.
+
+-   $E(X\mid y)=\sum x f(x\mid y)$ or $\int xf(x\mid y)\,dx$; $V(X\mid y)=E(X^2\mid y)-[E(X\mid y)]^2$.
+
+-   $E[E(X\mid Y)]=E(X)$ and $V(X)=E[V(X\mid Y)]+V[E(X\mid Y)]$.
+
+:::
+
+## Exercises {.unnumbered}
+
+### Section A: short answer questions (3 marks) {.unnumbered}
+
+1.  Define the expectation of two random variables.
+
+2.  Write the formula for expectation in terms of the joint probability density function.
+
+3.  State the addition theorem of expectation.
+
+4.  State the multiplication theorem of expectation.
+
+5.  What are the properties of variance?
+
+6.  Define covariance between two random variables.
+
+7.  What is the correlation coefficient? How is it related to covariance?
+
+8.  State the condition under which two random variables are uncorrelated.
+
+9.  What is the conditional expectation if $X$ and $Y$ are independent?
+
+10. Explain the concept of conditional mean.
+
+11. Define conditional variance.
+
+### Section B: short essay questions (6 marks) {.unnumbered}
+
+1.  Explain the expectation of two random variables.
+
+2.  Show that for two independent random variables $X$ and $Y$, $V(aX+bY)=a^2V(X)+b^2V(Y)$.
+
+3.  Prove that $\operatorname{Cov}(X,X)=V(X)$.
+
+4.  Prove that $\operatorname{Cov}(X,-Y)=-\operatorname{Cov}(X,Y)$.
+
+5.  Prove that $\operatorname{Cov}(X+a,\,Y+b)=\operatorname{Cov}(X,Y)$.
+
+6.  Prove that $\operatorname{Cov}(aX,\,bY)=ab\operatorname{Cov}(X,Y)$.
+
+7.  State and prove the Cauchy--Schwarz inequality.
+
+8.  Prove that two independent variables are uncorrelated, but the converse need not be true.
+
+9.  Explain the concept of conditional expectation.
+
+10. Explain the conditional expectation for discrete random variables.
+
+11. Explain the conditional expectation for continuous random variables.
+
+12. Explain the concept of conditional variance.
+
+13. Explain the concept of conditional mean and variance with an example.
+
+14. For two random variables $X$ and $Y$, show that $E(X)=E[E(X\mid Y)]$.
+
+15. For two random variables $X$ and $Y$, prove that $V(X)=E[V(X\mid Y)]+V[E(X\mid Y)]$.
+
+16. Let $X$ and $Y$ be two random variables with joint pmf $f(x,y)=\frac{x+2y}{18}$, $x=1,2$; $y=1,2$. Find $E(X^2Y)$. *(Ans. $77/18$)*
+
+17. Let $X$ and $Y$ be two random variables with joint pmf $f(x,y)=\frac{x+2y}{18}$, $x=1,2$; $y=1,2$. Find the correlation between $X$ and $Y$. *(Ans. $-1/(2\sqrt{385})\approx-0.0255$)*
+
+18. Let $X$ and $Y$ be two random variables with joint pmf $f(x,y)=\frac{x+2y}{18}$, $x=1,2$; $y=1,2$. Find (i) $V(X\mid Y=2)$, (ii) $V(Y\mid X=1)$. *(Ans. $30/121$; $15/64$)*
+
+19. The joint pdf of $X$ and $Y$ is $f(x,y)=8xy$, $0<x<y<1$, and $0$ elsewhere. Find $E(XY\mid X=x)$. *(Ans. $\frac{2x(1+x+x^2)}{3(1+x)}$)*
+
+20. The pdf of $(X,Y)$ is $f(x,y)=2$, $0\le x\le y\le1$, and $0$ otherwise. Find (i) the coefficient of correlation between $X$ and $Y$, (ii) $V(X\mid Y=y)$. *(Ans. $1/2$; $y^2/12$)*
+
+### Further practice {.unnumbered}
+
+1.  If $X$ and $Y$ are independent random variables, show that $E(XY)=E(X)E(Y)$.
+
+2.  If $f(x,y)=x+y$, $0<x<1$, $0<y<1$, find $E(X)$, $E(XY)$ and $\rho_{XY}$. *(Ans. $\frac7{12}$; $\frac13$; $-\frac1{11}$)*
+
+3.  $X$ and $Y$ are independent with $V(X)=4$ and $V(Y)=9$. Find $V(3X-2Y)$. *(Ans. $72$)*
+
+4.  If $f(x,y)=\frac{x+y}{21}$, $x=1,2,3$; $y=1,2$, find $E(Y\mid X=2)$. *(Ans. $11/7$)*
+
+

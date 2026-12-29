@@ -1,0 +1,20 @@
+% ---------------- BACK COVER ----------------
+\cleardoublepage
+\showlogofalse
+\newgeometry{margin=0pt}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[coverNavy] (current page.south west) rectangle (current page.north east);
+  \fill[coverGold] ([yshift=-3.2cm]current page.north west) rectangle ([yshift=-3.3cm]current page.north east);
+  \node[anchor=north,text width=14.5cm,align=justify,text=white,font=\sffamily\large] at ([yshift=-5cm]current page.north) {%
+    {\Large\bfseries\color{coverGold} About this book\par}\vspace{6mm}
+    This book covers the course \emph{Probability Theory II} (STA2MN102) for II Semester students: two dimensional random variables and their joint, marginal and conditional distributions; bivariate expectation, covariance, correlation and conditional expectation; the standard discrete and continuous distributions; and order statistics.\par\vspace{5mm}
+    Every result is derived step by step. Each chapter opens with its video lessons, has fully solved examples, and ends with exercises in the examination pattern. The final chapter carries out the practicum in R and RStudio, with code, real output and graphs.\par};
+  \node[anchor=south,text width=16cm,align=center,text=white] at ([yshift=2.4cm]current page.south) {%
+    \IfFileExists{images/vimala-logo.png}{\tikz\node[circle,fill=white,inner sep=4pt]{\includegraphics[width=2.2cm]{images/vimala-logo.png}};\par\vspace{4mm}}{}
+    {\sffamily\large\bfseries Department of Statistics\par}
+    {\sffamily Vimala College (Autonomous), Thrissur\par}
+    {\sffamily\small Thrissur Engineering College P.O., Thrissur, Kerala -- 680 009\par}
+  };
+\end{tikzpicture}
+\restoregeometry

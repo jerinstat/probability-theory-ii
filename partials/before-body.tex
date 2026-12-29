@@ -1,0 +1,73 @@
+\frontmatter
+% ---------------- FRONT COVER ----------------
+\begin{titlepage}
+\newgeometry{margin=0pt}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[coverNavy] (current page.south west) rectangle (current page.north east);
+  \fill[coverGold] ([yshift=-9.2cm]current page.north west) rectangle ([yshift=-9.45cm]current page.north east);
+  \fill[coverGold] ([yshift=4.2cm]current page.south west) rectangle ([yshift=4.3cm]current page.south east);
+  % logo
+  \node[anchor=north] at ([yshift=-1.6cm]current page.north) {%
+    \IfFileExists{images/vimala-logo.png}{%
+      \tikz\node[circle,fill=white,inner sep=6pt]{\includegraphics[width=3.6cm]{images/vimala-logo.png}};}{%
+      \tikz\node[circle,draw=white,dashed,line width=1pt,minimum size=4.2cm,text=white,align=center,font=\sffamily\small]{VIMALA COLLEGE\\LOGO};}};
+  % title block
+  \node[anchor=north,text width=16cm,align=center,text=white] at ([yshift=-11.2cm]current page.north) {%
+    {\sffamily\bfseries\fontsize{40}{46}\selectfont Probability\\[2mm] Theory~~II\par}
+    \vspace{8mm}
+    {\color{coverGold}\rule{5cm}{1.2pt}\par}
+    \vspace{6mm}
+    {\sffamily\Large Bivariate Distributions, Expectation\\ and Standard Distributions\par}\vspace{3mm}{\sffamily\large Theory, Solved Problems, Videos and Practicum with R\par}
+    \vspace{10mm}
+    {\sffamily\large II Semester\quad\textbullet\quad Minor\quad\textbullet\quad STA2MN102\par}
+  };
+  % author block
+  \node[anchor=south,text width=16cm,align=center,text=white] at ([yshift=5.6cm]current page.south) {%
+    {\sffamily\LARGE\bfseries Dr. Jerin Paul\par}
+    \vspace{3mm}
+    {\sffamily\large Department of Statistics\par}
+  };
+  \node[anchor=south,text width=16cm,align=center,text=white] at ([yshift=1.6cm]current page.south) {%
+    {\sffamily\large\bfseries Vimala College (Autonomous), Thrissur\par}
+    \vspace{1mm}
+    {\sffamily\normalsize Thrissur Engineering College P.O., Thrissur, Kerala -- 680 009\par}
+  };
+\end{tikzpicture}
+\restoregeometry
+\end{titlepage}
+
+% ---------------- INNER TITLE PAGE ----------------
+\showlogotrue
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{2.5cm}
+{\sffamily\bfseries\fontsize{32}{38}\selectfont\color{coverNavy} Probability Theory II\par}
+\vspace{6mm}
+{\sffamily\Large Bivariate Distributions, Expectation and Standard Distributions\par}
+\vspace{4mm}
+{\sffamily\large For the II Semester Minor course STA2MN102\par}
+\vspace{1.8cm}
+\includegraphics[width=2.8cm]{images/vimala-logo.png}\par
+\vspace{6mm}
+{\sffamily\Large\bfseries Dr. Jerin Paul\par}
+\vspace{3mm}
+{\sffamily Department of Statistics\\ Vimala College (Autonomous), Thrissur\\ Thrissur Engineering College P.O., Thrissur, Kerala -- 680 009\par}
+\vfill
+{\sffamily\small Department of Statistics, Vimala College (Autonomous), Thrissur\par}
+{\sffamily\small December 2026\par}
+\end{titlepage}
+
+% ---------------- IMPRINT PAGE ----------------
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small
+\noindent\textbf{Probability Theory II: Bivariate Distributions, Expectation and Standard Distributions}\\[2mm]
+Dr. Jerin Paul\\
+Department of Statistics, Vimala College (Autonomous), Thrissur\\
+Thrissur Engineering College P.O., Thrissur, Kerala -- 680 009\\[4mm]
+First edition: December 2026\\[4mm]
+Prepared as course material for the students of the II Semester Minor course STA2MN102 Probability Theory II, Vimala College (Autonomous), Thrissur. The practical work uses R and RStudio, which are free and open-source software.\par}
+\clearpage
+\showlogotrue
