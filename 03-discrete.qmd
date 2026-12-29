@@ -8,7 +8,7 @@
 |---|------------------------|----------|----------|
 | PD 05 | Discrete uniform distribution | [Watch video](https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/view) | [Slides (PDF)](https://drive.google.com/file/d/141JzkDN1QJzTrJoDzCStoA2hZgYNfzwj/view) |
 | PD 06 | Geometric distribution (both forms, lack of memory) | [Watch video](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides (PDF)](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
-| Video 9 | Negative binomial and hypergeometric distributions | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
+| Video 9 | Negative binomial and hypergeometric distributions | [Watch video](https://drive.google.com/file/d/1kXKBQzGTErE4lA-A9f_RQZeLhbjaQljZ/view) | [Slides (PDF)](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
 
 Videos marked *PD* are shared with the Probability Distributions course; they cover the same results.
 
@@ -20,6 +20,10 @@ Videos marked *PD* are shared with the Probability Distributions course; they co
 **PD 06: Geometric distribution (both forms, lack of memory)**
 
 <iframe src="https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 9: Negative binomial and hypergeometric distributions**
+
+<iframe src="https://drive.google.com/file/d/1kXKBQzGTErE4lA-A9f_RQZeLhbjaQljZ/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 :::
 :::

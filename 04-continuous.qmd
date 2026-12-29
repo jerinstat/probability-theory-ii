@@ -9,7 +9,7 @@
 | PD 08 | Rectangular distribution | [Watch video](https://drive.google.com/file/d/1ligAMAbwagHb2ENhKZqmFOMAhg2P9LlV/view) | [Slides (PDF)](https://drive.google.com/file/d/1BjBaqwkyMJyob5on2Hbp5aZB1d2vmKwI/view) |
 | PD 10 | Gamma distribution | [Watch video](https://drive.google.com/file/d/1ku6ct8DsI__veCA9JabobkMoFSpQM8ki/view) | [Slides (PDF)](https://drive.google.com/file/d/1wfN0j-3rvLR2AuGrHaDJNt2mXk0zxlrO/view) |
 | PD 11 | Beta distribution | [Watch video](https://drive.google.com/file/d/1b8conwV2Yfpio6vC25ESokSke9T_lrxq/view) | [Slides (PDF)](https://drive.google.com/file/d/1jZnlTNCvMmc-H1eH1-jzMv9GnunJIWpX/view) |
-| Video 10 | Beta distribution of the second kind | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1ezndlw7sRDOoPQTcTa4efs2tIpD5-Yx4/view) |
+| Video 10 | Beta distribution of the second kind | [Watch video](https://drive.google.com/file/d/1B6IR00F5unwIyQlX1LtZVeAyPLenJ9vE/view) | [Slides (PDF)](https://drive.google.com/file/d/1ezndlw7sRDOoPQTcTa4efs2tIpD5-Yx4/view) |
 
 Videos marked *PD* are shared with the Probability Distributions course; they cover the same results.
 
@@ -25,6 +25,10 @@ Videos marked *PD* are shared with the Probability Distributions course; they co
 **PD 11: Beta distribution**
 
 <iframe src="https://drive.google.com/file/d/1b8conwV2Yfpio6vC25ESokSke9T_lrxq/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 10: Beta distribution of the second kind**
+
+<iframe src="https://drive.google.com/file/d/1B6IR00F5unwIyQlX1LtZVeAyPLenJ9vE/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 :::
 :::

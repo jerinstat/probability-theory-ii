@@ -52,12 +52,12 @@ The videos play in the browser from Google Drive; no sign-in is needed.
 | Video 8 | Conditional expectation and conditional variance | [Watch](https://drive.google.com/file/d/1_UIxIEB_2U0zob_SppYvS3HrivoMK8LZ/view) | [Slides](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
 | PD 05 | Discrete uniform distribution | [Watch](https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/view) | [Slides](https://drive.google.com/file/d/141JzkDN1QJzTrJoDzCStoA2hZgYNfzwj/view) |
 | PD 06 | Geometric distribution (both forms, lack of memory) | [Watch](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
-| Video 9 | Negative binomial and hypergeometric distributions | soon | [Slides](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
+| Video 9 | Negative binomial and hypergeometric distributions | [Watch](https://drive.google.com/file/d/1kXKBQzGTErE4lA-A9f_RQZeLhbjaQljZ/view) | [Slides](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
 | PD 08 | Rectangular distribution | [Watch](https://drive.google.com/file/d/1ligAMAbwagHb2ENhKZqmFOMAhg2P9LlV/view) | [Slides](https://drive.google.com/file/d/1BjBaqwkyMJyob5on2Hbp5aZB1d2vmKwI/view) |
 | PD 10 | Gamma distribution | [Watch](https://drive.google.com/file/d/1ku6ct8DsI__veCA9JabobkMoFSpQM8ki/view) | [Slides](https://drive.google.com/file/d/1wfN0j-3rvLR2AuGrHaDJNt2mXk0zxlrO/view) |
 | PD 11 | Beta distribution | [Watch](https://drive.google.com/file/d/1b8conwV2Yfpio6vC25ESokSke9T_lrxq/view) | [Slides](https://drive.google.com/file/d/1jZnlTNCvMmc-H1eH1-jzMv9GnunJIWpX/view) |
-| Video 10 | Beta distribution of the second kind | soon | [Slides](https://drive.google.com/file/d/1ezndlw7sRDOoPQTcTa4efs2tIpD5-Yx4/view) |
-| Video 11 | Order statistics | soon | [Slides](https://drive.google.com/file/d/1DT5nomIXn3KPz8Zy-IqsU3gpoCciwACe/view) |
+| Video 10 | Beta distribution of the second kind | [Watch](https://drive.google.com/file/d/1B6IR00F5unwIyQlX1LtZVeAyPLenJ9vE/view) | [Slides](https://drive.google.com/file/d/1ezndlw7sRDOoPQTcTa4efs2tIpD5-Yx4/view) |
+| Video 11 | Order statistics | [Watch](https://drive.google.com/file/d/1dL3JLX20jmYJtq7NGzfS1wQ0JnqQjCAh/view) | [Slides](https://drive.google.com/file/d/1DT5nomIXn3KPz8Zy-IqsU3gpoCciwACe/view) |
 | Video 12 | Practicum with R, Part 1: RStudio, skewness and kurtosis | soon | [Slides](https://drive.google.com/file/d/1CNcx5Zg0kLqcjlkneL-mzm30sRo2rfuM/view) |
 | Video 13 | Practicum with R, Part 2: distributions and probabilities | soon | [Slides](https://drive.google.com/file/d/1uRViVf2lFXV6wouGph2rXPRA0DHtW5_w/view) |
 
