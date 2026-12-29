@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Two Dimensional Random Variables – Probability Theory II</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02-expectation.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9ab1e802fcc5a5a6562897c68c24e72e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="mobile-math.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-bivariate.html">Module I: Two Dimensional Random Variables</a></li><li class="breadcrumb-item"><a href="./01-bivariate.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Two Dimensional Random Variables</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Probability Theory II</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/jerinstat/probability-theory-ii" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Probability-Theory-II.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Module I: Two Dimensional Random Variables</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-bivariate.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Two Dimensional Random Variables</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Module II: Bivariate Expectation</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-expectation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Bivariate Expectation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Module III: Standard Distributions</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-discrete.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Standard Discrete Distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-continuous.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Standard Continuous Distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-order-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Order Statistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Module V: Practicum</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-practicum-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Practicum with R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1.1</span> Introduction</a></li>
+  <li><a href="#joint-probability-mass-function" id="toc-joint-probability-mass-function" class="nav-link" data-scroll-target="#joint-probability-mass-function"><span class="header-section-number">1.2</span> Joint probability mass function</a></li>
+  <li><a href="#joint-probability-density-function" id="toc-joint-probability-density-function" class="nav-link" data-scroll-target="#joint-probability-density-function"><span class="header-section-number">1.3</span> Joint probability density function</a></li>
+  <li><a href="#joint-distribution-function" id="toc-joint-distribution-function" class="nav-link" data-scroll-target="#joint-distribution-function"><span class="header-section-number">1.4</span> Joint distribution function</a></li>
+  <li><a href="#marginal-distributions" id="toc-marginal-distributions" class="nav-link" data-scroll-target="#marginal-distributions"><span class="header-section-number">1.5</span> Marginal distributions</a></li>
+  <li><a href="#conditional-distributions" id="toc-conditional-distributions" class="nav-link" data-scroll-target="#conditional-distributions"><span class="header-section-number">1.6</span> Conditional distributions</a></li>
+  <li><a href="#independence-of-random-variables" id="toc-independence-of-random-variables" class="nav-link" data-scroll-target="#independence-of-random-variables"><span class="header-section-number">1.7</span> Independence of random variables</a></li>
+  <li><a href="#more-solved-problems" id="toc-more-solved-problems" class="nav-link" data-scroll-target="#more-solved-problems"><span class="header-section-number">1.8</span> More solved problems</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a>
+  <ul class="collapse">
+  <li><a href="#section-a-short-answer-questions-3-marks" id="toc-section-a-short-answer-questions-3-marks" class="nav-link" data-scroll-target="#section-a-short-answer-questions-3-marks">Section A: short answer questions (3 marks)</a></li>
+  <li><a href="#section-b-short-essay-questions-6-marks" id="toc-section-b-short-essay-questions-6-marks" class="nav-link" data-scroll-target="#section-b-short-essay-questions-6-marks">Section B: short essay questions (6 marks)</a></li>
+  <li><a href="#section-c-long-essay-questions-10-marks" id="toc-section-c-long-essay-questions-10-marks" class="nav-link" data-scroll-target="#section-c-long-essay-questions-10-marks">Section C: long essay questions (10 marks)</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/jerinstat/probability-theory-ii/blob/main/01-bivariate.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jerinstat/probability-theory-ii/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-bivariate.html">Module I: Two Dimensional Random Variables</a></li><li class="breadcrumb-item"><a href="./01-bivariate.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Two Dimensional Random Variables</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bivariate" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Two Dimensional Random Variables</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- VIDEO-LESSONS-START -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Video lessons for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Topic</th>
+<th>Video</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Video 1</td>
+<td>Two dimensional random variables; joint pmf and joint pdf</td>
+<td><a href="https://drive.google.com/file/d/1gGKUEVNXZbaXovT9exGFDDUNL1_ksLXl/view">Watch video</a></td>
+<td><a href="https://drive.google.com/file/d/1439DjGbPyNFHqLZYVB7h87QdM1o1YL_c/view">Slides (PDF)</a></td>
+</tr>
+<tr class="even">
+<td>Video 2</td>
+<td>The joint distribution function</td>
+<td><a href="https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/view">Watch video</a></td>
+<td><a href="https://drive.google.com/file/d/1ejUoWJIJbJKq-yRjebeN_RuYjY5EIv1T/view">Slides (PDF)</a></td>
+</tr>
+<tr class="odd">
+<td>Video 3</td>
+<td>Marginal and conditional distributions</td>
+<td><em>coming soon</em></td>
+<td><a href="https://drive.google.com/file/d/1psPRe7w14zCx7lGKJFixzuS1gOH527Md/view">Slides (PDF)</a></td>
+</tr>
+<tr class="even">
+<td>Video 4</td>
+<td>Independence of random variables, solved problems</td>
+<td><em>coming soon</em></td>
+<td><a href="https://drive.google.com/file/d/1omnZQSK8BNrf4P2yQELPDbe8DydGbkFq/view">Slides (PDF)</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Video 1: Two dimensional random variables; joint pmf and joint pdf</strong></p>
+<iframe src="https://drive.google.com/file/d/1gGKUEVNXZbaXovT9exGFDDUNL1_ksLXl/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy" style="border:0">
+</iframe>
+<p><strong>Video 2: The joint distribution function</strong></p>
+<iframe src="https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy" style="border:0">
+</iframe>
+</div>
+</div>
+<!-- VIDEO-LESSONS-END -->
+<section id="introduction" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1.1</span> Introduction</h2>
+<p>A random variable is a real-valued function defined on the sample space of a random experiment. So far we have studied one random variable at a time: the number of heads in three tosses, the height of a student, the life of a bulb. These are <em>one-dimensional</em> random variables, because each outcome of the experiment is represented by a single point on the real line.</p>
+<p>In practice we often observe two (or more) characteristics on the same outcome:</p>
+<ul>
+<li><p>the height <span class="math inline">\(X\)</span> and weight <span class="math inline">\(Y\)</span> of a student chosen at random;</p></li>
+<li><p>the marks <span class="math inline">\(X\)</span> in Statistics and <span class="math inline">\(Y\)</span> in Mathematics of a student;</p></li>
+<li><p>the number <span class="math inline">\(X\)</span> of heads in three tosses of a coin and the number <span class="math inline">\(Y\)</span> of tails in the last two tosses.</p></li>
+</ul>
+<p>To study such pairs <em>together</em>, including how one variable depends on the other, we need the idea of a two dimensional random variable.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Two dimensional random variable
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(S\)</span> be the sample space of a random experiment. Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two random variables defined on the <strong>same</strong> sample space <span class="math inline">\(S\)</span>. Then the pair <span class="math inline">\((X,Y)\)</span> is called a <strong>two dimensional random variable</strong> (or a <strong>bivariate random variable</strong>). Each outcome of the experiment is represented by a point <span class="math inline">\((x,y)\)</span> in the plane.</p>
+</div>
+</div>
+<ul>
+<li><p>If both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are discrete, <span class="math inline">\((X,Y)\)</span> is a <strong>discrete bivariate random variable</strong>. It takes a finite or countably infinite set of pairs <span class="math inline">\((x_i,y_j)\)</span>.</p></li>
+<li><p>If both <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are continuous, <span class="math inline">\((X,Y)\)</span> is a <strong>continuous bivariate random variable</strong>. It takes all values in some region of the <span class="math inline">\(xy\)</span>-plane.</p></li>
+</ul>
+<p><strong>Example 1.1.</strong> A coin is tossed three times. Let <span class="math inline">\(X\)</span> = number of heads in all three tosses and <span class="math inline">\(Y\)</span> = number of tails in the last two tosses. The sample space has 8 outcomes:</p>
+<div class="center">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Outcome</td>
+<td style="text-align: center;">HHH</td>
+<td style="text-align: center;">HHT</td>
+<td style="text-align: center;">HTH</td>
+<td style="text-align: center;">THH</td>
+<td style="text-align: center;">HTT</td>
+<td style="text-align: center;">THT</td>
+<td style="text-align: center;">TTH</td>
+<td style="text-align: center;">TTT</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((x,y)\)</span></td>
+<td style="text-align: center;">(3,0)</td>
+<td style="text-align: center;">(2,1)</td>
+<td style="text-align: center;">(2,1)</td>
+<td style="text-align: center;">(2,0)</td>
+<td style="text-align: center;">(1,2)</td>
+<td style="text-align: center;">(1,1)</td>
+<td style="text-align: center;">(1,1)</td>
+<td style="text-align: center;">(0,2)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>So <span class="math inline">\((X,Y)\)</span> is a discrete bivariate random variable taking the values <span class="math inline">\((3,0)\)</span>, <span class="math inline">\((2,1)\)</span>, <span class="math inline">\((2,0)\)</span>, <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((0,2)\)</span>.</p>
+<p><strong>Example 1.2.</strong> A student is selected at random from a college. Let <span class="math inline">\(X\)</span> be the age of the student and <span class="math inline">\(Y\)</span> the height. Both are measured on a continuous scale, so <span class="math inline">\((X,Y)\)</span> is a continuous bivariate random variable.</p>
+</section>
+<section id="joint-probability-mass-function" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="joint-probability-mass-function"><span class="header-section-number">1.2</span> Joint probability mass function</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Joint pmf
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((X,Y)\)</span> be a discrete bivariate random variable taking the values <span class="math inline">\((x_i,y_j)\)</span>. The function <span class="math display">\[f(x_i,y_j) = P(X=x_i,\ Y=y_j)\]</span> is called the <strong>joint probability mass function</strong> (joint pmf) of <span class="math inline">\((X,Y)\)</span>. It is also written <span class="math inline">\(p_{ij}\)</span> or <span class="math inline">\(p(x_i,y_j)\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Properties of a joint pmf
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p><span class="math inline">\(f(x_i,y_j)\ge 0\)</span> for all <span class="math inline">\((x_i,y_j)\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\sum_i\sum_j f(x_i,y_j)=1\)</span>.</p></li>
+</ol>
+<p>Any function with these two properties is a joint pmf.</p>
+</div>
+</div>
+<p>A joint pmf is conveniently shown as a <strong>two-way table</strong>, with the values of <span class="math inline">\(X\)</span> along one side and the values of <span class="math inline">\(Y\)</span> along the other. Each cell holds <span class="math inline">\(P(X=x,Y=y)\)</span>. Sometimes a formula gives all the probabilities, for example <span class="math inline">\(f(x,y)=\frac{x+2y}{18}\)</span>, <span class="math inline">\(x,y=1,2\)</span>.</p>
+<p><strong>Example 1.3.</strong> For the coin of Example 1.1, each outcome has probability <span class="math inline">\(1/8\)</span>. The joint pmf is</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(X\backslash Y\)</span></th>
+<th style="text-align: center;">0</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">1/8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2/8</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">3/8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">2/8</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3/8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1/8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Total</td>
+<td style="text-align: center;">2/8</td>
+<td style="text-align: center;">4/8</td>
+<td style="text-align: center;">2/8</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All entries are non-negative and they add to 1.</p>
+</section>
+<section id="joint-probability-density-function" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="joint-probability-density-function"><span class="header-section-number">1.3</span> Joint probability density function</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Joint pdf
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((X,Y)\)</span> be a continuous bivariate random variable. A function <span class="math inline">\(f(x,y)\)</span> is called the <strong>joint probability density function</strong> (joint pdf) of <span class="math inline">\((X,Y)\)</span> if, for small <span class="math inline">\(dx\)</span> and <span class="math inline">\(dy\)</span>, <span class="math display">\[P(x&lt; X\le x+dx,\ y&lt; Y\le y+dy)= f(x,y)\,dx\,dy .\]</span> Then for any region <span class="math inline">\(A\)</span> of the plane, <span class="math inline">\(P\big((X,Y)\in A\big)=\displaystyle\iint_A f(x,y)\,dx\,dy\)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Properties of a joint pdf
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p><span class="math inline">\(f(x,y)\ge 0\)</span> for all <span class="math inline">\((x,y)\)</span>.</p></li>
+<li><p><span class="math inline">\(\displaystyle\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f(x,y)\,dx\,dy=1\)</span>.</p></li>
+</ol>
+<p>In particular, for a rectangle, <span class="math display">\[P(a\le X\le b,\ c\le Y\le d)=\int_c^d\!\!\int_a^b f(x,y)\,dx\,dy ,\]</span> and it makes no difference whether the inequalities are strict, since <span class="math inline">\(P(X=a)=0\)</span> for a continuous variable.</p>
+</div>
+</div>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Joint pmf and joint pdf: the difference.</strong> A joint pmf gives actual probabilities, <span class="math inline">\(f(x,y)=P(X=x,Y=y)\)</span>, and probabilities are found by <em>adding</em>. A joint pdf is a density: <span class="math inline">\(f(x,y)\)</span> itself is not a probability, it can even exceed 1, and <span class="math inline">\(P(X=x,Y=y)=0\)</span> for every single point. Probabilities are found by <em>integrating</em> <span class="math inline">\(f(x,y)\)</span> over a region.</p>
+</div>
+</div>
+</div>
+<p><strong>Example 1.4.</strong> Two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have the joint pdf <span class="math display">\[f(x,y)=\begin{cases}k(x^2+y^2), &amp; 0&lt;x&lt;2,\ 1&lt;y&lt;4\\ 0, &amp; \text{elsewhere.}\end{cases}\]</span> Find <span class="math inline">\(k\)</span>.</p>
+<p><em>Solution.</em> The total probability must be 1: <span class="math display">\[\int_1^4\!\!\int_0^2 k(x^2+y^2)\,dx\,dy = k\int_1^4\left[\frac{x^3}{3}+xy^2\right]_0^2 dy = k\int_1^4\left(\frac83+2y^2\right)dy = k\left[\frac{8y}{3}+\frac{2y^3}{3}\right]_1^4 .\]</span> This is <span class="math inline">\(k\left[\left(\frac{32}{3}+\frac{128}{3}\right)-\left(\frac83+\frac23\right)\right]=k\cdot\frac{150}{3}=50k\)</span>. Setting <span class="math inline">\(50k=1\)</span> gives <span class="math inline">\(k=\dfrac{1}{50}\)</span>.</p>
+<p><strong>Example 1.5.</strong> Given the joint pdf <span class="math inline">\(f(x,y)=c(x+y)\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, determine the value of <span class="math inline">\(c\)</span>.</p>
+<p><em>Solution.</em> <span class="math display">\[\int_0^1\!\!\int_0^1 c(x+y)\,dx\,dy = c\int_0^1\left(\frac12+y\right)dy = c\left(\frac12+\frac12\right)=c .\]</span> So <span class="math inline">\(c=1\)</span>.</p>
+<p><strong>Example 1.6.</strong> If <span class="math inline">\(f(x,y)=x+y\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, find <span class="math inline">\(P\!\left(0&lt;X&lt;\tfrac12,\ \tfrac12&lt;Y&lt;1\right)\)</span>.</p>
+<p><em>Solution.</em> <span class="math display">\[\int_0^{1/2}\!\!\int_{1/2}^{1}(x+y)\,dy\,dx=\int_0^{1/2}\left[xy+\frac{y^2}{2}\right]_{1/2}^{1}dx=\int_0^{1/2}\left(\frac x2+\frac38\right)dx=\left[\frac{x^2}{4}+\frac{3x}{8}\right]_0^{1/2}=\frac1{16}+\frac3{16}=\frac14 .\]</span></p>
+</section>
+<section id="joint-distribution-function" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="joint-distribution-function"><span class="header-section-number">1.4</span> Joint distribution function</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Joint distribution function
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong>joint distribution function</strong> (joint cumulative distribution function) of <span class="math inline">\((X,Y)\)</span> is <span class="math display">\[F(x,y)=P(X\le x,\ Y\le y),\qquad -\infty&lt;x,y&lt;\infty .\]</span> So <span class="math display">\[F(x,y)=\begin{cases}\displaystyle\sum_{u\le x}\sum_{v\le y} f(u,v), &amp; \text{if } X,Y \text{ are discrete},\\[3mm]
+\displaystyle\int_{-\infty}^{y}\!\!\int_{-\infty}^{x} f(u,v)\,du\,dv, &amp; \text{if } X,Y \text{ are continuous}.\end{cases}\]</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Properties of the joint distribution function
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p><span class="math inline">\(F(+\infty,+\infty)=1\)</span>.</p></li>
+<li><p><span class="math inline">\(F(-\infty,y)=0\)</span> and <span class="math inline">\(F(x,-\infty)=0\)</span>; in particular <span class="math inline">\(F(-\infty,-\infty)=0\)</span>.</p></li>
+<li><p><span class="math inline">\(0\le F(x,y)\le 1\)</span>.</p></li>
+<li><p><span class="math inline">\(F(x,y)\)</span> is non-decreasing in each argument.</p></li>
+<li><p><span class="math inline">\(F(x,+\infty)=F_X(x)\)</span>, the distribution function of <span class="math inline">\(X\)</span>; and <span class="math inline">\(F(+\infty,y)=F_Y(y)\)</span>, the distribution function of <span class="math inline">\(Y\)</span>.</p></li>
+<li><p>For <span class="math inline">\(a&lt;b\)</span> and <span class="math inline">\(c&lt;d\)</span>, <span class="math display">\[P(a&lt;X\le b,\ c&lt;Y\le d)=F(b,d)-F(a,d)-F(b,c)+F(a,c).\]</span></p></li>
+<li><p>If <span class="math inline">\(F\)</span> is differentiable, the joint pdf is <span class="math inline">\(f(x,y)=\dfrac{\partial^2 F(x,y)}{\partial x\,\partial y}\)</span>.</p></li>
+<li><p><span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent if and only if <span class="math inline">\(F(x,y)=F_X(x)\,F_Y(y)\)</span> for all <span class="math inline">\(x,y\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<p>Property 6 follows by removing from the rectangle <span class="math inline">\(X\le b, Y\le d\)</span> the two strips <span class="math inline">\(X\le a\)</span> and <span class="math inline">\(Y\le c\)</span>; the corner <span class="math inline">\(X\le a, Y\le c\)</span> has then been removed twice, so it is added back once.</p>
+<p><strong>Example 1.7.</strong> Let <span class="math inline">\(f(x,y)=4xy\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span> (and <span class="math inline">\(0\)</span> elsewhere). Find the joint distribution function <span class="math inline">\(F(x,y)\)</span> and use it to find <span class="math inline">\(P\!\left(\tfrac12&lt;X\le 1,\ 0&lt;Y\le\tfrac12\right)\)</span>.</p>
+<p><em>Solution.</em> For <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, <span class="math display">\[F(x,y)=\int_0^y\!\!\int_0^x 4uv\,du\,dv=\int_0^y 2x^2v\,dv=x^2y^2 .\]</span> Outside the unit square we use the fact that there is no probability there: <span class="math display">\[F(x,y)=\begin{cases}0, &amp; x\le 0 \text{ or } y\le 0,\\ x^2y^2, &amp; 0&lt;x&lt;1,\ 0&lt;y&lt;1,\\ x^2, &amp; 0&lt;x&lt;1,\ y\ge 1,\\ y^2, &amp; x\ge 1,\ 0&lt;y&lt;1,\\ 1, &amp; x\ge1,\ y\ge 1.\end{cases}\]</span> Check: <span class="math inline">\(\dfrac{\partial^2}{\partial x\,\partial y}(x^2y^2)=4xy=f(x,y)\)</span>, and <span class="math inline">\(F(x,\infty)=x^2\)</span> is the distribution function of <span class="math inline">\(X\)</span>.</p>
+<p>By property 6, <span class="math display">\[P\!\left(\tfrac12&lt;X\le1,\ 0&lt;Y\le\tfrac12\right)=F\!\left(1,\tfrac12\right)-F\!\left(\tfrac12,\tfrac12\right)-F(1,0)+F\!\left(\tfrac12,0\right)=\frac14-\frac1{16}-0+0=\frac{3}{16}.\]</span></p>
+<p><strong>Example 1.8.</strong> For the coin of Example 1.3, find <span class="math inline">\(F(1,1)\)</span> and <span class="math inline">\(F(2,1)\)</span>.</p>
+<p><em>Solution.</em> <span class="math inline">\(F(1,1)=P(X\le1,Y\le1)=f(0,0)+f(0,1)+f(1,0)+f(1,1)=0+0+0+\frac28=\frac14\)</span>.<br>
+<span class="math inline">\(F(2,1)=F(1,1)+f(2,0)+f(2,1)=\frac28+\frac18+\frac28=\frac58\)</span>.</p>
+</section>
+<section id="marginal-distributions" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="marginal-distributions"><span class="header-section-number">1.5</span> Marginal distributions</h2>
+<p>From the joint distribution of <span class="math inline">\((X,Y)\)</span> we can recover the distribution of each variable separately. These are called the <strong>marginal distributions</strong>, because in a two-way table they appear as the row and column totals in the <em>margins</em> of the table.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Marginal distributions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Discrete case.</strong> If <span class="math inline">\((X,Y)\)</span> has joint pmf <span class="math inline">\(f(x,y)\)</span>, the <strong>marginal probability functions</strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <span class="math display">\[f_1(x)=P(X=x)=\sum_{y} f(x,y),\qquad f_2(y)=P(Y=y)=\sum_x f(x,y).\]</span> <strong>Continuous case.</strong> If <span class="math inline">\((X,Y)\)</span> has joint pdf <span class="math inline">\(f(x,y)\)</span>, the <strong>marginal pdfs</strong> of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <span class="math display">\[f_1(x)=\int_{-\infty}^{\infty} f(x,y)\,dy,\qquad f_2(y)=\int_{-\infty}^{\infty} f(x,y)\,dx .\]</span></p>
+</div>
+</div>
+<p>In words: to get the marginal of <span class="math inline">\(X\)</span>, <em>sum or integrate out</em> <span class="math inline">\(Y\)</span>. The marginal distribution is an ordinary (univariate) distribution: <span class="math inline">\(f_1(x)\ge0\)</span> and it adds or integrates to 1.</p>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Watch the limits.</strong> When the region is not a rectangle, for example <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span>, the limits of integration depend on the other variable. For the marginal of <span class="math inline">\(X\)</span>, fix <span class="math inline">\(x\)</span> and let <span class="math inline">\(y\)</span> run from <span class="math inline">\(x\)</span> to <span class="math inline">\(1\)</span>; for the marginal of <span class="math inline">\(Y\)</span>, fix <span class="math inline">\(y\)</span> and let <span class="math inline">\(x\)</span> run from <span class="math inline">\(0\)</span> to <span class="math inline">\(y\)</span>. Always draw the region first.</p>
+</div>
+</div>
+</div>
+<p><strong>Example 1.9.</strong> Find the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> if their joint pmf is <span class="math inline">\(f(x,y)=\dfrac{x+2y}{18}\)</span>, <span class="math inline">\(x=1,2\)</span>; <span class="math inline">\(y=1,2\)</span>.</p>
+<p><em>Solution.</em> The table of probabilities is</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(X\backslash Y\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;"><span class="math inline">\(f_1(x)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3/18</td>
+<td style="text-align: center;">5/18</td>
+<td style="text-align: center;">8/18</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4/18</td>
+<td style="text-align: center;">6/18</td>
+<td style="text-align: center;">10/18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(f_2(y)\)</span></td>
+<td style="text-align: center;">7/18</td>
+<td style="text-align: center;">11/18</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In formula form, <span class="math display">\[f_1(x)=\sum_{y=1}^{2}\frac{x+2y}{18}=\frac{(x+2)+(x+4)}{18}=\frac{2x+6}{18},\quad x=1,2;\]</span> <span class="math display">\[f_2(y)=\sum_{x=1}^{2}\frac{x+2y}{18}=\frac{3+4y}{18},\quad y=1,2 .\]</span></p>
+<p><strong>Example 1.10.</strong> The joint pdf of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math inline">\(f(x,y)=24x(1-y)\)</span>, <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span>, and <span class="math inline">\(0\)</span> otherwise. Find the marginal pdfs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
+<p><em>Solution.</em> The region is the triangle above the line <span class="math inline">\(y=x\)</span> in the unit square.</p>
+<p>For fixed <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span> runs from <span class="math inline">\(x\)</span> to <span class="math inline">\(1\)</span>: <span class="math display">\[f_1(x)=\int_x^1 24x(1-y)\,dy=24x\left[y-\frac{y^2}{2}\right]_x^1=24x\left(\frac12-x+\frac{x^2}{2}\right)=12x(1-x)^2,\quad 0&lt;x&lt;1 .\]</span> For fixed <span class="math inline">\(y\)</span>, <span class="math inline">\(x\)</span> runs from <span class="math inline">\(0\)</span> to <span class="math inline">\(y\)</span>: <span class="math display">\[f_2(y)=\int_0^y 24x(1-y)\,dx=24(1-y)\frac{y^2}{2}=12y^2(1-y),\quad 0&lt;y&lt;1 .\]</span></p>
+<p><strong>Example 1.11.</strong> A two dimensional random variable <span class="math inline">\((X,Y)\)</span> has joint density <span class="math inline">\(f(x,y)=8xy\)</span>, <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span>, and <span class="math inline">\(0\)</span> otherwise. Find the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
+<p><em>Solution.</em> <span class="math display">\[f_1(x)=\int_x^1 8xy\,dy=4x(1-x^2),\quad 0&lt;x&lt;1;\qquad f_2(y)=\int_0^y 8xy\,dx=4y^3,\quad 0&lt;y&lt;1 .\]</span> Check: <span class="math inline">\(\int_0^1 4x(1-x^2)\,dx=2-1=1\)</span> and <span class="math inline">\(\int_0^1 4y^3\,dy=1\)</span>.</p>
+<p><strong>Example 1.12.</strong> Given the joint pdf <span class="math inline">\(f(x,y)=\dfrac{x+y}{3}\)</span>, <span class="math inline">\(0&lt;x&lt;2\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, obtain the marginal pdfs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
+<p><em>Solution.</em> <span class="math display">\[f_1(x)=\int_0^1\frac{x+y}{3}\,dy=\frac13\left(x+\frac12\right)=\frac{2x+1}{6},\quad 0&lt;x&lt;2;\]</span> <span class="math display">\[f_2(y)=\int_0^2\frac{x+y}{3}\,dx=\frac13(2+2y)=\frac{2(1+y)}{3},\quad 0&lt;y&lt;1 .\]</span></p>
+<p><strong>Example 1.13.</strong> <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are discrete random variables with joint distribution (rows: <span class="math inline">\(X\)</span>, columns: <span class="math inline">\(Y\)</span>)</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(X\backslash Y\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5/27</td>
+<td style="text-align: center;">3/27</td>
+<td style="text-align: center;">3/27</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1/27</td>
+<td style="text-align: center;">3/27</td>
+<td style="text-align: center;">3/27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2/27</td>
+<td style="text-align: center;">5/27</td>
+<td style="text-align: center;">2/27</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Find the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p>
+<p><em>Solution.</em> Row totals give <span class="math inline">\(X\)</span> and column totals give <span class="math inline">\(Y\)</span>:</p>
+<div class="center">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(f_1(x)\)</span></td>
+<td style="text-align: center;">11/27</td>
+<td style="text-align: center;">7/27</td>
+<td style="text-align: center;">9/27</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">Total</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(f_2(y)\)</span></td>
+<td style="text-align: center;">8/27</td>
+<td style="text-align: center;">11/27</td>
+<td style="text-align: center;">8/27</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="conditional-distributions" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="conditional-distributions"><span class="header-section-number">1.6</span> Conditional distributions</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Conditional distributions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Discrete case.</strong> The <strong>conditional probability function of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span></strong> is <span class="math display">\[f(x\mid y)=P(X=x\mid Y=y)=\frac{P(X=x,Y=y)}{P(Y=y)}=\frac{f(x,y)}{f_2(y)},\qquad f_2(y)&gt;0 .\]</span> Similarly, the conditional probability function of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span> is <span class="math inline">\(f(y\mid x)=\dfrac{f(x,y)}{f_1(x)}\)</span>, <span class="math inline">\(f_1(x)&gt;0\)</span>.</p>
+<p><strong>Continuous case.</strong> The <strong>conditional pdf of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span></strong> and of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span> are <span class="math display">\[f(x\mid y)=\frac{f(x,y)}{f_2(y)},\ f_2(y)&gt;0;\qquad f(y\mid x)=\frac{f(x,y)}{f_1(x)},\ f_1(x)&gt;0 .\]</span></p>
+</div>
+</div>
+<p>For a fixed <span class="math inline">\(y\)</span>, <span class="math inline">\(f(x\mid y)\)</span> is itself a probability function (or pdf) in <span class="math inline">\(x\)</span>: it is non-negative and adds (integrates) to 1, because <span class="math inline">\(\sum_x f(x,y)=f_2(y)\)</span>. Conditional probabilities are found from it in the usual way, for example <span class="math display">\[P(a\le X\le b\mid Y=y)=\int_a^b f(x\mid y)\,dx .\]</span></p>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Rearranging the definition gives <span class="math inline">\(f(x,y)=f_2(y)\,f(x\mid y)=f_1(x)\,f(y\mid x)\)</span>. So the joint distribution can be built from a marginal and a conditional.</p>
+</div>
+</div>
+</div>
+<p><strong>Example 1.14.</strong> For <span class="math inline">\(f(x,y)=\dfrac{x+2y}{18}\)</span>, <span class="math inline">\(x,y=1,2\)</span> (Example 1.9), find the conditional distribution of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=2\)</span> and of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=1\)</span>.</p>
+<p><em>Solution.</em> <span class="math inline">\(f_2(2)=11/18\)</span>, so <span class="math inline">\(f(x\mid Y=2)=\dfrac{(x+4)/18}{11/18}=\dfrac{x+4}{11}\)</span>, <span class="math inline">\(x=1,2\)</span>: that is, <span class="math inline">\(5/11\)</span> and <span class="math inline">\(6/11\)</span>.</p>
+<p><span class="math inline">\(f_1(1)=8/18\)</span>, so <span class="math inline">\(f(y\mid X=1)=\dfrac{(1+2y)/18}{8/18}=\dfrac{1+2y}{8}\)</span>, <span class="math inline">\(y=1,2\)</span>: that is, <span class="math inline">\(3/8\)</span> and <span class="math inline">\(5/8\)</span>.</p>
+<p><strong>Example 1.15.</strong> For <span class="math inline">\(f(x,y)=8xy\)</span>, <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span> (Example 1.11), find <span class="math inline">\(f(y\mid x)\)</span> and <span class="math inline">\(f(x\mid y)\)</span>.</p>
+<p><em>Solution.</em> <span class="math display">\[f(y\mid x)=\frac{8xy}{4x(1-x^2)}=\frac{2y}{1-x^2},\quad x&lt;y&lt;1;\qquad f(x\mid y)=\frac{8xy}{4y^3}=\frac{2x}{y^2},\quad 0&lt;x&lt;y .\]</span></p>
+<p><strong>Example 1.16.</strong> The joint pdf of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math inline">\(f(x,y)=\dfrac{2(1+x)e^{-y}}{3}\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(y&gt;0\)</span>. Find the conditional pdf of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span> and of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span>.</p>
+<p><em>Solution.</em> <span class="math display">\[f_1(x)=\frac{2(1+x)}{3}\int_0^\infty e^{-y}dy=\frac{2(1+x)}{3},\ 0&lt;x&lt;1;\]</span> <span class="math display">\[f_2(y)=e^{-y}\int_0^1\frac{2(1+x)}{3}dx=e^{-y}\cdot\frac23\cdot\frac32=e^{-y},\ y&gt;0 .\]</span> Hence <span class="math display">\[f(x\mid y)=\frac{f(x,y)}{f_2(y)}=\frac{2(1+x)}{3},\ 0&lt;x&lt;1;\qquad f(y\mid x)=\frac{f(x,y)}{f_1(x)}=e^{-y},\ y&gt;0 .\]</span> Each conditional pdf equals the corresponding marginal pdf. This happens because <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent (next section).</p>
+<p><strong>Example 1.17.</strong> Given the conditional pdf <span class="math inline">\(f(x\mid y)=\dfrac{c_1x}{y^2}\)</span>, <span class="math inline">\(0&lt;x&lt;y\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, and the marginal <span class="math inline">\(f_2(y)=c_2y^4\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, find <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2\)</span> and the joint pdf.</p>
+<p><em>Solution.</em> <span class="math inline">\(\int_0^y \frac{c_1x}{y^2}dx=\frac{c_1}{2}=1\)</span>, so <span class="math inline">\(c_1=2\)</span>. <span class="math inline">\(\int_0^1 c_2y^4dy=\frac{c_2}{5}=1\)</span>, so <span class="math inline">\(c_2=5\)</span>. The joint pdf is <span class="math inline">\(f(x,y)=f_2(y)f(x\mid y)=5y^4\cdot\dfrac{2x}{y^2}=10xy^2\)</span>, <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span>.</p>
+</section>
+<section id="independence-of-random-variables" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="independence-of-random-variables"><span class="header-section-number">1.7</span> Independence of random variables</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition: Independence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are said to be <strong>(stochastically or statistically) independent</strong> if <span class="math display">\[f(x,y)=f_1(x)\,f_2(y)\qquad\text{for all } x,y,\]</span> that is, if the joint pmf (or pdf) is the product of the marginals. Equivalently, <span class="math inline">\(F(x,y)=F_X(x)F_Y(y)\)</span> for all <span class="math inline">\(x,y\)</span>. Variables that are not independent are called <strong>dependent</strong>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Useful facts about independence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, then <span class="math inline">\(f(x\mid y)=f_1(x)\)</span> and <span class="math inline">\(f(y\mid x)=f_2(y)\)</span>: knowing the value of one variable does not change the distribution of the other.</p></li>
+<li><p><strong>To prove independence</strong>, the product rule must be checked for <em>every</em> pair <span class="math inline">\((x,y)\)</span>. <strong>To prove dependence</strong>, one pair where <span class="math inline">\(f(x,y)\ne f_1(x)f_2(y)\)</span> is enough.</p></li>
+<li><p>In a joint probability table with all row and column totals positive, a single zero cell means <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are dependent, since then <span class="math inline">\(f(x,y)=0\ne f_1(x)f_2(y)\)</span>.</p></li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Theorem: Factorisation criterion
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\((X,Y)\)</span> have joint pdf <span class="math inline">\(f(x,y)\)</span> which is positive on a <strong>rectangle</strong> <span class="math inline">\(a&lt;x&lt;b\)</span>, <span class="math inline">\(c&lt;y&lt;d\)</span> (the ends may be infinite) and zero elsewhere. Then <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent if and only if <span class="math display">\[f(x,y)=h(x)\,k(y)\]</span> where <span class="math inline">\(h(x)\ge0\)</span> is a function of <span class="math inline">\(x\)</span> alone and <span class="math inline">\(k(y)\ge0\)</span> is a function of <span class="math inline">\(y\)</span> alone.</p>
+</div>
+</div>
+<p><em>Proof.</em> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, take <span class="math inline">\(h=f_1\)</span> and <span class="math inline">\(k=f_2\)</span>. Conversely, suppose <span class="math inline">\(f(x,y)=h(x)k(y)\)</span>. Then <span class="math display">\[f_1(x)=h(x)\int k(y)\,dy=c_1h(x),\qquad f_2(y)=k(y)\int h(x)\,dx=c_2k(y),\]</span> where <span class="math inline">\(c_1,c_2\)</span> are constants. Also <span class="math inline">\(1=\iint h(x)k(y)\,dx\,dy=\left(\int h\right)\!\left(\int k\right)=c_2c_1\)</span>. So <span class="math inline">\(f_1(x)f_2(y)=c_1c_2\,h(x)k(y)=f(x,y)\)</span>, and <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> are independent.</p>
+<div class="callout callout-style-simple callout-warning no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>The region must be a rectangle.</strong> The density <span class="math inline">\(f(x,y)=8xy\)</span> on <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span> looks like a product <span class="math inline">\(8x\cdot y\)</span>, but the region is a triangle. Its marginals are <span class="math inline">\(4x(1-x^2)\)</span> and <span class="math inline">\(4y^3\)</span>, and <span class="math inline">\(4x(1-x^2)\cdot4y^3\ne8xy\)</span>. So <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <strong>dependent</strong>. Whenever the range of <span class="math inline">\(Y\)</span> depends on <span class="math inline">\(x\)</span>, the variables cannot be independent.</p>
+</div>
+</div>
+</div>
+<p><strong>Example 1.18.</strong> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have joint pmf <span class="math inline">\(f(x,y)=\dfrac{x+2y}{18}\)</span> for <span class="math inline">\((x,y)=(1,1),(1,2),(2,1),(2,2)\)</span>, and <span class="math inline">\(0\)</span> elsewhere, are the variables independent?</p>
+<p><em>Solution.</em> From Example 1.9, <span class="math inline">\(f_1(x)=\frac{2x+6}{18}\)</span> and <span class="math inline">\(f_2(y)=\frac{3+4y}{18}\)</span>. At <span class="math inline">\((1,1)\)</span>: <span class="math inline">\(f(1,1)=\frac{3}{18}=\frac{1}{6}\)</span>, while <span class="math inline">\(f_1(1)f_2(1)=\frac{8}{18}\cdot\frac{7}{18}=\frac{56}{324}=\frac{14}{81}\ne\frac16\)</span>. Hence <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <strong>not independent</strong>.</p>
+<p><strong>Example 1.19.</strong> Let the joint distribution of <span class="math inline">\((X,Y)\)</span> be</p>
+<div class="center">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((x,y)\)</span></td>
+<td style="text-align: center;">(1,1)</td>
+<td style="text-align: center;">(1,2)</td>
+<td style="text-align: center;">(2,1)</td>
+<td style="text-align: center;">(2,2)</td>
+<td style="text-align: center;">(3,1)</td>
+<td style="text-align: center;">(3,2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f(x,y)\)</span></td>
+<td style="text-align: center;">1/10</td>
+<td style="text-align: center;">1/5</td>
+<td style="text-align: center;">2/5</td>
+<td style="text-align: center;">3/20</td>
+<td style="text-align: center;">1/10</td>
+<td style="text-align: center;">1/20</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(a) Verify whether <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. (b) Compute <span class="math inline">\(P(X\le2\mid Y\ge2)\)</span>.</p>
+<p><em>Solution.</em> Writing the probabilities in twentieths:</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(Y\backslash X\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;"><span class="math inline">\(f_2(y)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2/20</td>
+<td style="text-align: center;">8/20</td>
+<td style="text-align: center;">2/20</td>
+<td style="text-align: center;">12/20</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4/20</td>
+<td style="text-align: center;">3/20</td>
+<td style="text-align: center;">1/20</td>
+<td style="text-align: center;">8/20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(f_1(x)\)</span></td>
+<td style="text-align: center;">6/20</td>
+<td style="text-align: center;">11/20</td>
+<td style="text-align: center;">3/20</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(a) <span class="math inline">\(f(1,1)=\frac{2}{20}=\frac1{10}\)</span>, but <span class="math inline">\(f_1(1)f_2(1)=\frac{6}{20}\cdot\frac{12}{20}=\frac{72}{400}=\frac{9}{50}\ne\frac1{10}\)</span>. So <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <strong>not independent</strong>.</p>
+<p>(b) Here <span class="math inline">\(Y\ge2\)</span> means <span class="math inline">\(Y=2\)</span>, so <span class="math display">\[P(X\le2\mid Y\ge2)=\frac{P(X\le2,\,Y=2)}{P(Y=2)}=\frac{f(1,2)+f(2,2)}{8/20}=\frac{4/20+3/20}{8/20}=\frac78 .\]</span></p>
+<p><strong>Example 1.20.</strong> Show that <span class="math inline">\(f(x,y)=\dfrac{2(1+x)e^{-y}}{3}\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(y&gt;0\)</span> (Example 1.16) gives independent variables.</p>
+<p><em>Solution.</em> The region <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(y&gt;0\)</span> is a rectangle and <span class="math inline">\(f(x,y)=\frac{2(1+x)}{3}\cdot e^{-y}\)</span> is a function of <span class="math inline">\(x\)</span> times a function of <span class="math inline">\(y\)</span>. By the factorisation criterion, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. Directly: <span class="math inline">\(f_1(x)f_2(y)=\frac{2(1+x)}{3}\,e^{-y}=f(x,y)\)</span>.</p>
+<p><strong>Example 1.21.</strong> Let <span class="math inline">\(f(x,y)=k(1+x+y)^{-n}\)</span>, <span class="math inline">\(x&gt;0\)</span>, <span class="math inline">\(y&gt;0\)</span>, <span class="math inline">\(n&gt;2\)</span>. Find <span class="math inline">\(k\)</span> and examine whether <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent.</p>
+<p><em>Solution.</em> Integrating first over <span class="math inline">\(y\)</span>: <span class="math display">\[\int_0^\infty(1+x+y)^{-n}dy=\frac{(1+x)^{-(n-1)}}{n-1},\qquad \int_0^\infty\frac{(1+x)^{-(n-1)}}{n-1}dx=\frac{1}{(n-1)(n-2)} .\]</span> So <span class="math inline">\(k=(n-1)(n-2)\)</span>. The marginal of <span class="math inline">\(X\)</span> is <span class="math inline">\(f_1(x)=(n-1)(n-2)\cdot\dfrac{(1+x)^{-(n-1)}}{n-1}=(n-2)(1+x)^{-(n-1)}\)</span>, <span class="math inline">\(x&gt;0\)</span>, and by symmetry <span class="math inline">\(f_2(y)=(n-2)(1+y)^{-(n-1)}\)</span>. Since <span class="math inline">\((1+x+y)^{-n}\)</span> cannot be written as a product of a function of <span class="math inline">\(x\)</span> and a function of <span class="math inline">\(y\)</span>, <span class="math inline">\(f(x,y)\ne f_1(x)f_2(y)\)</span>, and <span class="math inline">\(X\)</span>, <span class="math inline">\(Y\)</span> are not independent.</p>
+</section>
+<section id="more-solved-problems" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="more-solved-problems"><span class="header-section-number">1.8</span> More solved problems</h2>
+<p><strong>Example 1.22.</strong> For the following bivariate probability distribution of <span class="math inline">\((X,Y)\)</span>,</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(Y\backslash X\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1/32</td>
+<td style="text-align: center;">2/32</td>
+<td style="text-align: center;">2/32</td>
+<td style="text-align: center;">3/32</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1/16</td>
+<td style="text-align: center;">1/16</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">1/8</td>
+<td style="text-align: center;">1/8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1/32</td>
+<td style="text-align: center;">1/32</td>
+<td style="text-align: center;">1/64</td>
+<td style="text-align: center;">1/64</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2/64</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>determine (a) <span class="math inline">\(P(X\le4,Y=2)\)</span>, (b) <span class="math inline">\(P(X=1,Y\le1)\)</span>, (c) <span class="math inline">\(P(X\ge3)\)</span>, (d) <span class="math inline">\(P(Y&lt;2)\)</span>, (e) <span class="math inline">\(P(X+Y=6)\)</span>, (f) <span class="math inline">\(P(X=Y)\)</span>, (g) <span class="math inline">\(P(X+Y=5\mid Y=2)\)</span>, (h) <span class="math inline">\(P(X+Y&gt;4)\)</span>, (i) <span class="math inline">\(P(X-Y=2)\)</span>.</p>
+<p><em>Solution.</em> It is easiest to write every entry in sixty-fourths:</p>
+<div class="center">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(Y\backslash X\)</span></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Total</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">64</td>
+</tr>
+</tbody>
+</table>
+<p>(all entries <span class="math inline">\(\div 64\)</span>)</p>
+</div>
+<ol type="1">
+<li><p><span class="math inline">\(P(X\le4,Y=2)=\frac{2+2+1+1}{64}=\frac{6}{64}=\frac{3}{32}\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X=1,Y\le1)=f(1,0)+f(1,1)=0+\frac{4}{64}=\frac1{16}\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X\ge3)=\frac{11+13+12+16}{64}=\frac{52}{64}=\frac{13}{16}\)</span>.</p></li>
+<li><p><span class="math inline">\(P(Y&lt;2)=\frac{16+40}{64}=\frac{56}{64}=\frac78\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X+Y=6)=f(6,0)+f(5,1)+f(4,2)=\frac{6+8+1}{64}=\frac{15}{64}\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X=Y)=f(1,1)+f(2,2)=\frac{4+2}{64}=\frac{3}{32}\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X+Y=5\mid Y=2)=\dfrac{P(X=3,Y=2)}{P(Y=2)}=\dfrac{1/64}{8/64}=\frac18\)</span>.</p></li>
+<li><p>The cells with <span class="math inline">\(x+y\le 4\)</span> are <span class="math inline">\((3,0)\)</span>, <span class="math inline">\((4,0)\)</span>, <span class="math inline">\((1,1)\)</span>, <span class="math inline">\((2,1)\)</span>, <span class="math inline">\((3,1)\)</span>, <span class="math inline">\((1,2)\)</span>, <span class="math inline">\((2,2)\)</span>, with total <span class="math inline">\(\frac{2+4+4+4+8+2+2}{64}=\frac{26}{64}\)</span>. So <span class="math inline">\(P(X+Y&gt;4)=1-\frac{26}{64}=\frac{38}{64}=\frac{19}{32}\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X-Y=2)=f(2,0)+f(3,1)+f(4,2)=\frac{0+8+1}{64}=\frac{9}{64}\)</span>.</p></li>
+</ol>
+<p><strong>Example 1.23.</strong> If <span class="math inline">\(f(x,y)=\frac18(6-x-y)\)</span>, <span class="math inline">\(0&lt;x&lt;2\)</span>, <span class="math inline">\(2&lt;y&lt;4\)</span>, find (a) the marginal densities, (b) whether <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent, (c) <span class="math inline">\(P(X&lt;1,Y&lt;3)\)</span>, <span class="math inline">\(P(X+Y&lt;3)\)</span> and <span class="math inline">\(P(X&lt;1\mid Y&lt;3)\)</span>.</p>
+<p><em>Solution.</em> (a) <span class="math inline">\(f_1(x)=\frac18\int_2^4(6-x-y)\,dy=\frac18\left[6y-xy-\frac{y^2}{2}\right]_2^4=\frac18(6-2x)=\frac{3-x}{4}\)</span>, <span class="math inline">\(0&lt;x&lt;2\)</span>.<br>
+<span class="math inline">\(f_2(y)=\frac18\int_0^2(6-x-y)\,dx=\frac18(12-2-2y)=\frac{5-y}{4}\)</span>, <span class="math inline">\(2&lt;y&lt;4\)</span>.</p>
+<p>(b) <span class="math inline">\(f_1(x)f_2(y)=\frac{(3-x)(5-y)}{16}\ne\frac{6-x-y}{8}\)</span>, so <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are not independent.</p>
+<p>(c) <span class="math inline">\(P(X&lt;1,Y&lt;3)=\frac18\int_0^1\int_2^3(6-x-y)\,dy\,dx=\frac18\int_0^1\left(\frac72-x\right)dx=\frac18\cdot3=\frac38\)</span>.</p>
+<p>For <span class="math inline">\(X+Y&lt;3\)</span> we need <span class="math inline">\(0&lt;x&lt;1\)</span> and <span class="math inline">\(2&lt;y&lt;3-x\)</span>: <span class="math display">\[P(X+Y&lt;3)=\frac18\int_0^1\!\!\int_2^{3-x}(6-x-y)\,dy\,dx=\frac18\int_0^1\frac{(1-x)(7-x)}{2}\,dx=\frac18\cdot\frac53=\frac{5}{24}.\]</span> Finally <span class="math inline">\(P(Y&lt;3)=\int_2^3\frac{5-y}{4}dy=\frac58\)</span>, so <span class="math inline">\(P(X&lt;1\mid Y&lt;3)=\dfrac{3/8}{5/8}=\dfrac35\)</span>.</p>
+<p><strong>Example 1.24.</strong> If <span class="math inline">\(f(x_1,x_2)=kx_1^2x_2^2\)</span>, <span class="math inline">\(0&lt;x_1&lt;x_2&lt;1\)</span>, find <span class="math inline">\(k\)</span>, the marginal densities, and test whether <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are independent.</p>
+<p><em>Solution.</em> <span class="math inline">\(\int_0^1\int_{x_1}^1 kx_1^2x_2^2\,dx_2\,dx_1=\frac{k}{3}\int_0^1x_1^2(1-x_1^3)\,dx_1=\frac k3\left(\frac13-\frac16\right)=\frac{k}{18}\)</span>, so <span class="math inline">\(k=18\)</span>.<br>
+<span class="math inline">\(f_1(x_1)=\int_{x_1}^1 18x_1^2x_2^2\,dx_2=6x_1^2(1-x_1^3)\)</span>, <span class="math inline">\(0&lt;x_1&lt;1\)</span>; <span class="math inline">\(f_2(x_2)=\int_0^{x_2}18x_1^2x_2^2\,dx_1=6x_2^5\)</span>, <span class="math inline">\(0&lt;x_2&lt;1\)</span>.<br>
+The product <span class="math inline">\(36x_1^2(1-x_1^3)x_2^5\ne18x_1^2x_2^2\)</span>, so <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are dependent (as expected, since the region is a triangle).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Summary of Module I
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Discrete</strong></th>
+<th style="text-align: left;"><strong>Continuous</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Joint distribution</td>
+<td style="text-align: left;"><span class="math inline">\(f(x,y)=P(X=x,Y=y)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f(x,y)\)</span>, with <span class="math inline">\(P(A)=\iint_A f\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;"><span class="math inline">\(\sum\sum f=1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\iint f=1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Joint DF</td>
+<td style="text-align: left;"><span class="math inline">\(F(x,y)=\sum_{u\le x}\sum_{v\le y}f(u,v)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F(x,y)=\int_{-\infty}^y\int_{-\infty}^x f\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Marginal of <span class="math inline">\(X\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f_1(x)=\sum_y f(x,y)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f_1(x)=\int f(x,y)\,dy\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conditional of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f(x\mid y)=f(x,y)/f_2(y)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f(x\mid y)=f(x,y)/f_2(y)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Independence</td>
+<td style="text-align: left;"><span class="math inline">\(f(x,y)=f_1(x)f_2(y)\)</span> for all <span class="math inline">\(x,y\)</span></td>
+<td style="text-align: left;">same; or <span class="math inline">\(f=h(x)k(y)\)</span> on a rectangle</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<section id="section-a-short-answer-questions-3-marks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="section-a-short-answer-questions-3-marks">Section A: short answer questions (3 marks)</h3>
+<ol type="1">
+<li><p>Define a two-dimensional random variable with an example.</p></li>
+<li><p>Define the joint probability mass function (pmf).</p></li>
+<li><p>Define the joint probability density function (pdf).</p></li>
+<li><p>State the properties of a joint pmf.</p></li>
+<li><p>State the properties of a joint pdf.</p></li>
+<li><p>Define the joint distribution function of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>.</p></li>
+<li><p>Define marginal distributions.</p></li>
+<li><p>Define the marginal probability function.</p></li>
+<li><p>Define the conditional probability distribution of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span>.</p></li>
+<li><p>Define the conditional probability distribution of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span>.</p></li>
+<li><p>Explain the concept of independence of two random variables.</p></li>
+<li><p>State the condition for two random variables to be independent.</p></li>
+<li><p>Define statistical independence of two random variables.</p></li>
+</ol>
+</section>
+<section id="section-b-short-essay-questions-6-marks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="section-b-short-essay-questions-6-marks">Section B: short essay questions (6 marks)</h3>
+<ol type="1">
+<li><p>Explain the concept of a two-dimensional random variable with examples.</p></li>
+<li><p>Explain the difference between joint pmf and joint pdf.</p></li>
+<li><p>Define the joint probability distribution function and state its properties.</p></li>
+<li><p>Two random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have the joint pdf <span class="math inline">\(f(x,y)=k(x^2+y^2)\)</span>, <span class="math inline">\(0&lt;x&lt;2\)</span>, <span class="math inline">\(1&lt;y&lt;4\)</span>, and <span class="math inline">\(0\)</span> elsewhere. Find <span class="math inline">\(k\)</span>. <em>(Ans. <span class="math inline">\(k=1/50\)</span>)</em></p></li>
+<li><p>Given the joint pdf <span class="math inline">\(f(x,y)=c(x+y)\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, determine the value of <span class="math inline">\(c\)</span>. <em>(Ans. <span class="math inline">\(c=1\)</span>)</em></p></li>
+<li><p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> have joint pmf <span class="math inline">\(f(x,y)=\frac{x+2y}{18}\)</span>, <span class="math inline">\((x,y)=(1,1),(1,2),(2,1),(2,2)\)</span>, and <span class="math inline">\(0\)</span> elsewhere, are the variables independent? <em>(Ans. No)</em></p></li>
+<li><p>The joint pdf of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math inline">\(f(x,y)=4xy\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>. Find <span class="math inline">\(F(x,y)\)</span> and <span class="math inline">\(P\!\left(X\le\frac12,\ Y\le\frac12\right)\)</span>. <em>(Ans. <span class="math inline">\(x^2y^2\)</span>;&nbsp;<span class="math inline">\(1/16\)</span>)</em></p></li>
+</ol>
+</section>
+<section id="section-c-long-essay-questions-10-marks" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="section-c-long-essay-questions-10-marks">Section C: long essay questions (10 marks)</h3>
+<ol type="1">
+<li><p>The joint pdf of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math inline">\(f(x,y)=24x(1-y)\)</span>, <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span>, and <span class="math inline">\(0\)</span> otherwise. Find the marginal pdfs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. <em>(Ans. <span class="math inline">\(12x(1-x)^2\)</span>;&nbsp;<span class="math inline">\(12y^2(1-y)\)</span>)</em></p></li>
+<li><p>A two dimensional random variable <span class="math inline">\((X,Y)\)</span> has joint density <span class="math inline">\(f(x,y)=8xy\)</span>, <span class="math inline">\(0&lt;x&lt;y&lt;1\)</span>, and <span class="math inline">\(0\)</span> otherwise. Find the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. <em>(Ans. <span class="math inline">\(4x(1-x^2)\)</span>;&nbsp;<span class="math inline">\(4y^3\)</span>)</em></p></li>
+<li><p>Find the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> if their joint pmf is <span class="math inline">\(f(x,y)=\frac{x+2y}{18}\)</span>, <span class="math inline">\(x=1,2\)</span>; <span class="math inline">\(y=1,2\)</span>. <em>(Ans. <span class="math inline">\(\frac{2x+6}{18}\)</span>;&nbsp;<span class="math inline">\(\frac{3+4y}{18}\)</span>)</em></p></li>
+<li><p>The joint pdf of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is <span class="math inline">\(f(x,y)=\frac{2(1+x)e^{-y}}{3}\)</span>, <span class="math inline">\(0&lt;x&lt;1\)</span>, <span class="math inline">\(y&gt;0\)</span>. Find the conditional pdf of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=y\)</span> and of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X=x\)</span>. <em>(Ans. <span class="math inline">\(\frac{2(1+x)}{3}\)</span>;&nbsp;<span class="math inline">\(e^{-y}\)</span>)</em></p></li>
+<li><p>Given the joint pdf <span class="math inline">\(f(x,y)=\frac{x+y}{3}\)</span>, <span class="math inline">\(0&lt;x&lt;2\)</span>, <span class="math inline">\(0&lt;y&lt;1\)</span>, obtain the marginal pdfs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. <em>(Ans. <span class="math inline">\(\frac{2x+1}{6}\)</span>;&nbsp;<span class="math inline">\(\frac{2(1+y)}{3}\)</span>)</em></p></li>
+<li><p>Let the joint distribution of <span class="math inline">\((X,Y)\)</span> be: <span class="math inline">\((1,1)\!:\frac1{10}\)</span>, <span class="math inline">\((1,2)\!:\frac15\)</span>, <span class="math inline">\((2,1)\!:\frac25\)</span>, <span class="math inline">\((2,2)\!:\frac3{20}\)</span>, <span class="math inline">\((3,1)\!:\frac1{10}\)</span>, <span class="math inline">\((3,2)\!:\frac1{20}\)</span>. (a) Verify whether <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent. (b) Compute <span class="math inline">\(P(X\le2\mid Y\ge2)\)</span>. <em>(Ans. Not independent;&nbsp;<span class="math inline">\(7/8\)</span>)</em></p></li>
+<li><p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be a pair of discrete random variables with the joint distribution of Example 1.13 (rows <span class="math inline">\(X=1,2,3\)</span>; columns <span class="math inline">\(Y=1,2,3\)</span>; entries <span class="math inline">\(\frac{5}{27},\frac3{27},\frac3{27}\)</span>; <span class="math inline">\(\frac1{27},\frac3{27},\frac3{27}\)</span>; <span class="math inline">\(\frac2{27},\frac5{27},\frac2{27}\)</span>). Find the marginal distributions of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>. <em>(Ans. <span class="math inline">\(X\)</span>: <span class="math inline">\(\frac{11}{27},\frac7{27},\frac9{27}\)</span>;&nbsp;<span class="math inline">\(Y\)</span>: <span class="math inline">\(\frac8{27},\frac{11}{27},\frac8{27}\)</span>)</em></p></li>
+<li><p>For the bivariate distribution of Example 1.22, determine (a) <span class="math inline">\(P(X=1,Y\le1)\)</span>, (b) <span class="math inline">\(P(X\ge3)\)</span>, (c) <span class="math inline">\(P(X+Y=6)\)</span>, (d) <span class="math inline">\(P(X+Y=5\mid Y=2)\)</span>. <em>(Ans. <span class="math inline">\(\frac1{16}\)</span>;&nbsp;<span class="math inline">\(\frac{13}{16}\)</span>;&nbsp;<span class="math inline">\(\frac{15}{64}\)</span>;&nbsp;<span class="math inline">\(\frac18\)</span>)</em></p></li>
+<li><p>If <span class="math inline">\(f(x,y)=\frac{x+y}{21}\)</span>, <span class="math inline">\(x=1,2,3\)</span>; <span class="math inline">\(y=1,2\)</span>, find the marginal distributions and the conditional distribution of <span class="math inline">\(X\)</span> given <span class="math inline">\(Y=1\)</span>. Are <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent? <em>(Ans. <span class="math inline">\(\frac{2x+3}{21}\)</span>;&nbsp;<span class="math inline">\(\frac{6+3y}{21}\)</span>;&nbsp;<span class="math inline">\(\frac{x+1}{9}\)</span>;&nbsp;No)</em></p></li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+/* Shrink any display equation that is wider than the screen (down to 65%);
+   anything still too wide can be scrolled sideways. */
+(function () {
+  function fit() {
+    document.querySelectorAll('mjx-container[display="true"]').forEach(function (c) {
+      c.style.fontSize = '';
+      var full = c.scrollWidth, box = c.clientWidth;
+      if (box > 0 && full > box) {
+        var s = Math.max(0.65, box / full * 0.98);
+        c.style.fontSize = (s * 100).toFixed(1) + '%';
+      }
+    });
+  }
+  function start() {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(fit);
+    } else { setTimeout(start, 300); }
+  }
+  window.addEventListener('load', start);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 250); });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jerinstat\.github\.io\/probability-theory-ii\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02-expectation.html" class="pagination-link" aria-label="Bivariate Expectation">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Bivariate Expectation</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jerinstat/probability-theory-ii/blob/main/01-bivariate.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jerinstat/probability-theory-ii/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

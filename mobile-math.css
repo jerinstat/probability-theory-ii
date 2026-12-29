@@ -1,0 +1,14 @@
+/* Mobile-friendly equations */
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 768px) {
+  body { overflow-x: hidden; }
+  .callout, table { max-width: 100%; }
+  table { display: block; overflow-x: auto; }
+}
