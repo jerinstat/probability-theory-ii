@@ -6,12 +6,28 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| Video 5 | Expectation of two random variables; addition and multiplication theorems; properties of variance | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1Q0J9mdK9cju36sM9tev90YFV2KZ4viXe/view) |
-| Video 6 | Covariance and its properties | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/12s-0WWhp5fMm9rFBcsbiKqltGQwpdS_e/view) |
-| Video 7 | Correlation coefficient and the Cauchy-Schwarz inequality | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1ENVPAoOerD2cbTy35C9fQsv2tHHlCXVg/view) |
-| Video 8 | Conditional expectation and conditional variance | *coming soon* | [Slides (PDF)](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
+| Video 5 | Expectation of two random variables; addition and multiplication theorems; properties of variance | [Watch video](https://drive.google.com/file/d/1RBfCx2liL5zL-eygeiWZbMRANz0epagK/view) | [Slides (PDF)](https://drive.google.com/file/d/1Q0J9mdK9cju36sM9tev90YFV2KZ4viXe/view) |
+| Video 6 | Covariance and its properties | [Watch video](https://drive.google.com/file/d/1cXkJgxm2T-FSMgqiBjFq0aXnJ_0nwMu9/view) | [Slides (PDF)](https://drive.google.com/file/d/12s-0WWhp5fMm9rFBcsbiKqltGQwpdS_e/view) |
+| Video 7 | Correlation coefficient and the Cauchy-Schwarz inequality | [Watch video](https://drive.google.com/file/d/1ycITecPdCi3HMAVG0J0-SEuCpU6cFiCJ/view) | [Slides (PDF)](https://drive.google.com/file/d/1ENVPAoOerD2cbTy35C9fQsv2tHHlCXVg/view) |
+| Video 8 | Conditional expectation and conditional variance | [Watch video](https://drive.google.com/file/d/1_UIxIEB_2U0zob_SppYvS3HrivoMK8LZ/view) | [Slides (PDF)](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
 
 ::: {.content-visible when-format="html"}
+**Video 5: Expectation of two random variables; addition and multiplication theorems; properties of variance**
+
+<iframe src="https://drive.google.com/file/d/1RBfCx2liL5zL-eygeiWZbMRANz0epagK/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 6: Covariance and its properties**
+
+<iframe src="https://drive.google.com/file/d/1cXkJgxm2T-FSMgqiBjFq0aXnJ_0nwMu9/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 7: Correlation coefficient and the Cauchy-Schwarz inequality**
+
+<iframe src="https://drive.google.com/file/d/1ycITecPdCi3HMAVG0J0-SEuCpU6cFiCJ/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 8: Conditional expectation and conditional variance**
+
+<iframe src="https://drive.google.com/file/d/1_UIxIEB_2U0zob_SppYvS3HrivoMK8LZ/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
 :::
 :::
 <!-- VIDEO-LESSONS-END -->

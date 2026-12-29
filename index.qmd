@@ -46,10 +46,10 @@ The videos play in the browser from Google Drive; no sign-in is needed.
 | Video 2 | The joint distribution function | [Watch](https://drive.google.com/file/d/1p7bRqDa56tHWPz0g86vO9pU7MN3bHbBR/view) | [Slides](https://drive.google.com/file/d/1ejUoWJIJbJKq-yRjebeN_RuYjY5EIv1T/view) |
 | Video 3 | Marginal and conditional distributions | [Watch](https://drive.google.com/file/d/1AiM6ftu6kOfk1as54NYq6TXzN0GsfZdb/view) | [Slides](https://drive.google.com/file/d/1psPRe7w14zCx7lGKJFixzuS1gOH527Md/view) |
 | Video 4 | Independence of random variables, solved problems | [Watch](https://drive.google.com/file/d/1DLHuS4X2-12YnJ__T1pwrgOQS3A0QUTw/view) | [Slides](https://drive.google.com/file/d/1omnZQSK8BNrf4P2yQELPDbe8DydGbkFq/view) |
-| Video 5 | Expectation of two random variables; addition and multiplication theorems; properties of variance | soon | [Slides](https://drive.google.com/file/d/1Q0J9mdK9cju36sM9tev90YFV2KZ4viXe/view) |
-| Video 6 | Covariance and its properties | soon | [Slides](https://drive.google.com/file/d/12s-0WWhp5fMm9rFBcsbiKqltGQwpdS_e/view) |
-| Video 7 | Correlation coefficient and the Cauchy-Schwarz inequality | soon | [Slides](https://drive.google.com/file/d/1ENVPAoOerD2cbTy35C9fQsv2tHHlCXVg/view) |
-| Video 8 | Conditional expectation and conditional variance | soon | [Slides](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
+| Video 5 | Expectation of two random variables; addition and multiplication theorems; properties of variance | [Watch](https://drive.google.com/file/d/1RBfCx2liL5zL-eygeiWZbMRANz0epagK/view) | [Slides](https://drive.google.com/file/d/1Q0J9mdK9cju36sM9tev90YFV2KZ4viXe/view) |
+| Video 6 | Covariance and its properties | [Watch](https://drive.google.com/file/d/1cXkJgxm2T-FSMgqiBjFq0aXnJ_0nwMu9/view) | [Slides](https://drive.google.com/file/d/12s-0WWhp5fMm9rFBcsbiKqltGQwpdS_e/view) |
+| Video 7 | Correlation coefficient and the Cauchy-Schwarz inequality | [Watch](https://drive.google.com/file/d/1ycITecPdCi3HMAVG0J0-SEuCpU6cFiCJ/view) | [Slides](https://drive.google.com/file/d/1ENVPAoOerD2cbTy35C9fQsv2tHHlCXVg/view) |
+| Video 8 | Conditional expectation and conditional variance | [Watch](https://drive.google.com/file/d/1_UIxIEB_2U0zob_SppYvS3HrivoMK8LZ/view) | [Slides](https://drive.google.com/file/d/1Xz35HdnwnYt76ZSZP3WWqIqgEaNVsZaP/view) |
 | PD 05 | Discrete uniform distribution | [Watch](https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/view) | [Slides](https://drive.google.com/file/d/141JzkDN1QJzTrJoDzCStoA2hZgYNfzwj/view) |
 | PD 06 | Geometric distribution (both forms, lack of memory) | [Watch](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
 | Video 9 | Negative binomial and hypergeometric distributions | soon | [Slides](https://drive.google.com/file/d/1t4_PpGjlEclUB0-UfSnauOCiTAl2baal/view) |
