@@ -58,8 +58,8 @@ The videos play in the browser from Google Drive; no sign-in is needed.
 | PD 11 | Beta distribution | [Watch](https://drive.google.com/file/d/1b8conwV2Yfpio6vC25ESokSke9T_lrxq/view) | [Slides](https://drive.google.com/file/d/1jZnlTNCvMmc-H1eH1-jzMv9GnunJIWpX/view) |
 | Video 10 | Beta distribution of the second kind | [Watch](https://drive.google.com/file/d/1B6IR00F5unwIyQlX1LtZVeAyPLenJ9vE/view) | [Slides](https://drive.google.com/file/d/1ezndlw7sRDOoPQTcTa4efs2tIpD5-Yx4/view) |
 | Video 11 | Order statistics | [Watch](https://drive.google.com/file/d/1dL3JLX20jmYJtq7NGzfS1wQ0JnqQjCAh/view) | [Slides](https://drive.google.com/file/d/1DT5nomIXn3KPz8Zy-IqsU3gpoCciwACe/view) |
-| Video 12 | Practicum with R, Part 1: RStudio, skewness and kurtosis | soon | [Slides](https://drive.google.com/file/d/1CNcx5Zg0kLqcjlkneL-mzm30sRo2rfuM/view) |
-| Video 13 | Practicum with R, Part 2: distributions and probabilities | soon | [Slides](https://drive.google.com/file/d/1uRViVf2lFXV6wouGph2rXPRA0DHtW5_w/view) |
+| Video 12 | Practicum with R, Part 1: RStudio, skewness and kurtosis | [Watch](https://drive.google.com/file/d/1pNrTYqC1_2sILlf5TcCNRgymkimRIITL/view) | [Slides](https://drive.google.com/file/d/1CNcx5Zg0kLqcjlkneL-mzm30sRo2rfuM/view) |
+| Video 13 | Practicum with R, Part 2: distributions and probabilities | [Watch](https://drive.google.com/file/d/1BfPmETh0Z5KmDpKoEXkyfjvpriOo80Ze/view) | [Slides](https://drive.google.com/file/d/1uRViVf2lFXV6wouGph2rXPRA0DHtW5_w/view) |
 
 Videos marked *PD* are shared with the Probability Distributions course (IV Semester), and cover the same results as the corresponding sections here.
 
